@@ -1,0 +1,172 @@
+/*
+ * Responsive pass: 320px phones up to wide desktops.
+ * Loaded last so it can correct the section files without touching them.
+ */
+
+/* Never let one stray element make the whole page scroll sideways.
+   `clip` (unlike `hidden`) does not create a scroll container, so the sticky nav keeps working. */
+html,
+body {
+  overflow-x: clip;
+}
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+:where(#view) :where(p, li, h1, h2, h3, h4, td, figcaption, blockquote) {
+  overflow-wrap: break-word;
+}
+:where(#view) table {
+  max-width: 100%;
+}
+
+/* Text selection and focus carry the site's palette. */
+::selection {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- desktop navigation ---------- */
+
+/* The last two dropdowns open towards the left so they stay on screen. */
+nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
+  left: auto;
+  right: 0;
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+  nav.main a {
+    padding-inline: 9px;
+  }
+  nav.main a svg {
+    display: none;
+  }
+}
+
+/* ---------- interview pull quote ---------- */
+
+.art-pull {
+  margin-inline: 0;
+  padding-inline: clamp(6px, 3vw, 40px);
+}
+@media (min-width: 1000px) {
+  .art-pull {
+    margin-inline: -40px;
+  }
+}
+
+/* ---------- tablets ---------- */
+
+@media (max-width: 900px) {
+  .ico.burger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 560px) {
+  /* header: brand shrinks with the screen, controls keep a usable size */
+  .top .wrap {
+    padding-block: 10px;
+  }
+  .brand {
+    flex: 1 1 auto;
+  }
+  .brand img {
+    width: clamp(34px, 11vw, 44px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .brand .nm {
+    font-size: clamp(14px, 4.6vw, 18px);
+  }
+  .tools {
+    flex: none;
+  }
+  .lang button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 4px 9px;
+  }
+
+  /* footer: stack instead of one long row */
+  footer .row1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  footer .fbrand .bridge {
+    width: 110px;
+  }
+  footer .fbrand .org {
+    font-size: 17px;
+  }
+  footer .flinks {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  footer .flinks a {
+    padding-block: 4px;
+  }
+  footer .flinks a:first-child {
+    padding-left: 0;
+  }
+  .social {
+    gap: 10px;
+  }
+  .social a {
+    width: 44px;
+    height: 44px;
+  }
+  footer .row2 {
+    align-items: flex-start;
+  }
+
+  /* church calendar: bigger arrows, Julian date under the day number */
+  .kal {
+    padding: 14px 10px 16px;
+  }
+  .kal-h {
+    gap: 6px;
+  }
+  .kal-h .ico {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .kal-h h2 {
+    font-size: 22px;
+    min-width: 0;
+  }
+
+  /* captions and credits stay readable */
+  .pcred,
+  .attr {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand .tg {
+    display: none;
+  }
+  .kd .kj {
+    position: static;
+    font-size: 9px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .kd {
+    align-items: center;
+    padding: 5px 2px;
+  }
+  .kw {
+    font-size: 11px;
+  }
+}
