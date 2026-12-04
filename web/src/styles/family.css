@@ -247,6 +247,42 @@
   }
 }
 
+/* ---------- photo credits on cards and tiles ---------- */
+
+.cat .ph,
+.card .ph,
+.share .ph,
+.phead .feature,
+.ani-ph {
+  position: relative;
+}
+.cat .hcredit,
+.card .hcredit,
+.share .hcredit,
+.phead .feature .hcredit,
+.ani-ph .hcredit {
+  top: auto;
+  bottom: 6px;
+  right: 6px;
+  max-width: calc(100% - 12px);
+  font-size: 10px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* the real animal, above the hero who is like it */
+.ani {
+  overflow: hidden;
+}
+.ani-ph {
+  margin: -16px -18px 14px;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+}
+
 /* small phones: the tile's thumbnail would squeeze its title onto two lines */
 @media (max-width: 420px) {
   .today .tile img {

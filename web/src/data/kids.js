@@ -131,7 +131,7 @@ export const STORY = {
 export const ANIMALS = [
   {
     h: 'mila',
-    img: 'h3_mila',
+    img: 'ani_koala',
     n: { mk: 'Коала', en: 'Koala' },
     facts: {
       mk: [
@@ -150,7 +150,7 @@ export const ANIMALS = [
   },
   {
     h: 'gorazd',
-    img: 'h3_gorazd',
+    img: 'ani_emu',
     n: { mk: 'Ему', en: 'Emu' },
     facts: {
       mk: [
@@ -169,7 +169,7 @@ export const ANIMALS = [
   },
   {
     h: 'gorjan',
-    img: 'h3_gorjan',
+    img: 'ani_kangaroo',
     n: { mk: 'Кенгур', en: 'Kangaroo' },
     facts: {
       mk: [
@@ -188,7 +188,7 @@ export const ANIMALS = [
   },
   {
     h: 'stefan',
-    img: 'h3_stefan',
+    img: 'ani_wombat',
     n: { mk: 'Вомбат', en: 'Wombat' },
     facts: {
       mk: [

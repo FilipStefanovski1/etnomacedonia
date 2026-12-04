@@ -1,3 +1,4 @@
+import { cr } from '../data/credits.js';
 import { ANIMALS, DRCAT, DREAMS, DRMAIN, HDREAM, HEROES, STORY } from '../data/kids.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
@@ -102,7 +103,7 @@ export function detsko() {
     <p class="muted" style="margin-top:-6px;max-width:70ch">${lang === 'en' ? 'Our heroes are real Australian animals. Here is what they are like in nature.' : 'Нашите херои се вистински австралиски животни. Еве какви се во природата.'}</p>
     <div class="animals">${ANIMALS.map(
       (a) =>
-        `<div class="ani"><div class="ani-h"><span class="story-av" style="${bg(a.img)}"></span><div><h3>${L(a.n)}</h3><p class="muted" style="margin:0;font-size:13.5px">${lang === 'en' ? 'like' : 'како'} <a class="lnk" href="#heroj-${a.h}">${L(HEROES.find((h) => h.id === a.h).name)}</a></p></div></div><ul>${L(
+        `<div class="ani"><div class="ani-ph" style="${bg(a.img)}" role="img" aria-label="${L(a.n)}">${cr(a.img)}</div><div class="ani-h"><span class="story-av" style="${bg(HEROES.find((h) => h.id === a.h).img)}"></span><div><h3>${L(a.n)}</h3><p class="muted" style="margin:0;font-size:13.5px">${lang === 'en' ? 'like' : 'како'} <a class="lnk" href="#heroj-${a.h}">${L(HEROES.find((h) => h.id === a.h).name)}</a></p></div></div><ul>${L(
           a.facts,
         )
           .map((f) => `<li>${f}</li>`)

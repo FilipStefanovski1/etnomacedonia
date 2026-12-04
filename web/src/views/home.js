@@ -1,4 +1,5 @@
 import { HERO, INT } from '../data/articles.js';
+import { cr } from '../data/credits.js';
 import { IMG } from '../data/images.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
@@ -14,7 +15,7 @@ export function intCard(x, withMeta) {
     ? `<span class="soon-tag">${lang === 'en' ? 'Coming soon' : 'Наскоро'}</span>`
     : `${withMeta ? '' : svg('cal')}${lang === 'en' ? x.dateEn : x.date}`;
   const tag = soon ? 'div' : 'a';
-  return `<${tag} class="card${soon ? ' is-soon' : ''}"${soon ? '' : ` href="#int-${x.id}"`}><div class="ph" style="${bg(x.img)}"><span class="badge${withMeta ? ' lt' : ''}">${badge}</span></div>
+  return `<${tag} class="card${soon ? ' is-soon' : ''}"${soon ? '' : ` href="#int-${x.id}"`}><div class="ph" style="${bg(x.img)}"><span class="badge${withMeta ? ' lt' : ''}">${badge}</span>${cr(x.img)}</div>
    <div class="tx"><h3>${L(x.t)}</h3>${withMeta ? `<div class="meta"><span>${svg('pin')}${t(x.loc)}</span><span>${when}</span></div>` : `<div class="sub">${L(x.s)}</div><div class="meta" style="margin-top:6px"><span>${when}</span></div>`}${soon ? '' : `<span class="go">${svg('arr')}</span>`}</div></${tag}>`;
 }
 
@@ -78,7 +79,7 @@ export function home() {
   </section>
   <section class="blk wrap">
     <div class="shead"><h2>${lang === 'en' ? 'Sections' : 'Рубрики'}</h2><span class="rule"></span></div>
-    <div class="grid6">${cats.map(([id, im, p]) => `<a class="cat" href="#${id}"><div class="ph" style="${bg(im)}"></div><div class="tx"><h3>${L(sec(id))} ${svg('arr')}</h3><p${p ? '' : ' class="wotd"'}>${p ? L(p) : wotdLine()}</p></div></a>`).join('')}</div>
+    <div class="grid6">${cats.map(([id, im, p]) => `<a class="cat" href="#${id}"><div class="ph" style="${bg(im)}">${cr(im)}</div><div class="tx"><h3>${L(sec(id))} ${svg('arr')}</h3><p${p ? '' : ' class="wotd"'}>${p ? L(p) : wotdLine()}</p></div></a>`).join('')}</div>
   </section>
   <section class="blk wrap">
     <div class="shead"><h2>${t('interviews')}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
@@ -91,5 +92,5 @@ export function home() {
 }
 
 export function shareBand() {
-  return `<div class="share"><div class="ph" style="${bg('share')}"></div><div><h2>${t('shareT')}</h2><p>${t('shareP')}</p></div><a class="btn ghost" href="#kontakt">${t('contactUs')} ${svg('arr', 'arr')}</a></div>`;
+  return `<div class="share"><div class="ph" style="${bg('share')}">${cr('share')}</div><div><h2>${t('shareT')}</h2><p>${t('shareP')}</p></div><a class="btn ghost" href="#kontakt">${t('contactUs')} ${svg('arr', 'arr')}</a></div>`;
 }
