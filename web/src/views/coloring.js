@@ -420,35 +420,16 @@ export async function savePdf(filename, specs) {
       imgs.push(jpegBytes(await sheetCanvas(...s)));
     }
     const blob = buildPdf(imgs);
-    let dl = null;
-    try {
-      dl = window.claude ? await window.claude.use('downloads') : null;
-    } catch (e) {}
-    if (dl) {
-      try {
-        await dl.save({ filename, data: blob });
-        if (msg) msg.textContent = lang === 'en' ? 'Saved.' : 'Зачувано.';
-      } catch (e) {
-        if (msg)
-          msg.textContent =
-            e && e.code === 'declined'
-              ? ''
-              : lang === 'en'
-                ? 'The file could not be saved here.'
-                : 'Датотеката не можеше да се зачува тука.';
-      }
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        URL.revokeObjectURL(a.href);
-        a.remove();
-      }, 4000);
-      if (msg) msg.textContent = '';
-    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 4000);
+    if (msg) msg.textContent = '';
   } finally {
     btns.forEach((b) => (b.disabled = false));
   }
