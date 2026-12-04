@@ -103,39 +103,6 @@ nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
     padding: 4px 9px;
   }
 
-  /* footer: stack instead of one long row */
-  footer .row1 {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-  footer .fbrand .bridge {
-    width: 110px;
-  }
-  footer .fbrand .org {
-    font-size: 17px;
-  }
-  footer .flinks {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  footer .flinks a {
-    padding-block: 4px;
-  }
-  footer .flinks a:first-child {
-    padding-left: 0;
-  }
-  .social {
-    gap: 10px;
-  }
-  .social a {
-    width: 44px;
-    height: 44px;
-  }
-  footer .row2 {
-    align-items: flex-start;
-  }
-
   /* church calendar: bigger arrows, Julian date under the day number */
   .kal {
     padding: 14px 10px 16px;

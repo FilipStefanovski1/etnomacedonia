@@ -3,7 +3,7 @@ import { applyLang, lang, setLang } from './lib/i18n.js';
 import { toast } from './lib/util.js';
 import { route } from './router.js';
 import { loadEvents } from './views/events.js';
-import { drawer } from './views/layout.js';
+import { drawer, renderFooter } from './views/layout.js';
 import { openSearch, runSearch } from './views/search.js';
 
 document.getElementById('lang-mk').onclick = () => {
@@ -12,6 +12,7 @@ document.getElementById('lang-mk').onclick = () => {
     localStorage.setItem('em-lang', lang);
   } catch (e) {}
   applyLang();
+  renderFooter();
   route();
 };
 
@@ -21,6 +22,7 @@ document.getElementById('lang-en').onclick = () => {
     localStorage.setItem('em-lang', lang);
   } catch (e) {}
   applyLang();
+  renderFooter();
   route();
 };
 
@@ -111,6 +113,7 @@ window.addEventListener('hashchange', () => {
 });
 
 applyLang();
+renderFooter();
 
 route();
 
@@ -120,7 +123,7 @@ loadEvents();
   const b = document.createElement('button');
   b.id = 'totop';
   b.type = 'button';
-  b.innerHTML = '&#8593;';
+  b.innerHTML = '<svg aria-hidden="true" style="width:20px;height:20px;transform:rotate(-90deg)"><use href="#i-arr"/></svg>';
   const lab = () => {
     const s = lang === 'en' ? 'Back to top' : 'Назад на врвот';
     b.setAttribute('aria-label', s);
