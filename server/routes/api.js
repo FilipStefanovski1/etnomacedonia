@@ -57,7 +57,7 @@ api.post('/subscribe', formLimit, async (c) => {
 const notice = (title, text) => `<!doctype html><html lang="mk"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>
 <style>body{font:17px/1.6 Georgia,serif;background:#f7f1e6;color:#2b1d14;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px}
-main{max-width:30rem;background:#fff;border-top:6px solid #8e1520;padding:28px 32px;border-radius:10px}h1{color:#8e1520;font-size:24px;margin:0 0 8px}a{color:#8e1520}</style>
+main{max-width:30rem;background:#fff;border:1px solid #e6dccb;padding:28px 32px;border-radius:10px}h1{color:#8e1520;font-size:24px;margin:0 0 8px}a{color:#8e1520}</style>
 <main><h1>${escapeHtml(title)}</h1><p>${text}</p><p><a href="/">Етно Македонија · Etno Macedonia</a></p></main></html>`;
 
 api.get('/subscribe/confirm', (c) => {
