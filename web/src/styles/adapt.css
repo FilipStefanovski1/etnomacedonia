@@ -39,7 +39,14 @@ nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
   left: auto;
   right: 0;
 }
-@media (max-width: 1240px) and (min-width: 901px) {
+/* Below this width the eight menu items no longer fit on one row: the burger menu takes over.
+   (Safari lets a trackpad pan into clipped overflow, so the row must truly fit, not just be clipped.) */
+@media (max-width: 1080px) {
+  nav.main {
+    display: none;
+  }
+}
+@media (max-width: 1240px) and (min-width: 1081px) {
   nav.main a {
     padding-inline: 9px;
   }
