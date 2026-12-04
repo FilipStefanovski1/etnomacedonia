@@ -1,0 +1,189 @@
+/* билтен */
+.news {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+}
+.news-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 18px 32px;
+  align-items: center;
+  padding-block: 26px;
+}
+.news h2 {
+  font-size: 22px;
+}
+.news-tx p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.news-f {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.news-f input[type='email'] {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gold-soft);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.news-c {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.news-c input {
+  margin-top: 3px;
+  accent-color: var(--wine);
+}
+/* пребарување */
+.gs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgba(60, 20, 10, 0.18);
+  max-height: 85vh;
+  overflow: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.gs-in {
+  padding-block: 18px 22px;
+}
+.gs-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1.5px solid var(--gold-soft);
+  padding-bottom: 10px;
+}
+.gs-bar > svg {
+  width: 24px;
+  height: 24px;
+  color: var(--wine);
+  flex-shrink: 0;
+}
+.gs-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--ink);
+  outline: none;
+}
+.gs-bar .ico {
+  font-size: 30px;
+  line-height: 1;
+}
+.gs-res {
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px 28px;
+}
+.gs-g h3 {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  font-family: var(--display);
+  margin: 10px 0 6px;
+}
+.gs-g a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.gs-g a:hover,
+.gs-g a:focus-visible {
+  background: #f6e9dc;
+}
+.gs-g b {
+  display: block;
+  font-family: var(--display);
+  color: var(--wine-ink);
+  font-weight: 600;
+}
+.gs-g span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+/* датум-блок */
+.dblock {
+  flex-shrink: 0;
+  width: 52px;
+  border: 1.5px solid var(--wine);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.dblock b {
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--wine-ink);
+  line-height: 1.15;
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dblock i {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  background: var(--wine);
+  color: #fff;
+  padding: 2px 0;
+  font-weight: 600;
+}
+.dblock.big {
+  width: 74px;
+}
+.dblock.big b {
+  font-size: 34px;
+}
+.dblock small {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 0 4px;
+}
+.evs {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.ev {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  max-width: 760px;
+}
+.ev h3 {
+  font-size: 20px;
+}
+.ev p {
+  margin: 4px 0 0;
+}
+@media (max-width: 700px) {
+  .news-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,226 @@
+import crypto from 'node:crypto';
+import { Hono } from 'hono';
+import { db } from '../db.js';
+import { config } from '../config.js';
+import { sendMail, notifyEditors } from '../lib/mail.js';
+import { calendar } from '../lib/ics.js';
+import { field, isEmail, langOf, ok, fail, isBot, rateLimit, escapeHtml } from '../lib/http.js';
+import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
+
+export const api = new Hono();
+
+const formLimit = rateLimit({ windowMs: 10 * 60_000, max: 8 });
+const token = () => crypto.randomBytes(24).toString('base64url');
+
+api.get('/health', (c) => ok(c));
+
+/* ---------- newsletter (double opt-in) ---------- */
+
+const NEWS = {
+  mk: {
+    subject: 'Потврдете ја пријавата за билтенот на Етно Македонија',
+    body: (link, out) =>
+      `Здраво,\n\nНекој (се надеваме вие) ја пријави оваа адреса за билтенот на Етно Македонија.\nЗа да ја потврдите пријавата, отворете ја врската:\n\n${link}\n\nАко не сте се пријавиле вие, игнорирајте ја оваа порака.\n\nОдјава во секое време: ${out}\n`,
+  },
+  en: {
+    subject: 'Confirm your Etno Macedonia newsletter subscription',
+    body: (link, out) =>
+      `Hello,\n\nSomeone (hopefully you) signed this address up for the Etno Macedonia newsletter.\nTo confirm, open this link:\n\n${link}\n\nIf it was not you, ignore this email.\n\nUnsubscribe at any time: ${out}\n`,
+  },
+};
+
+api.post('/subscribe', formLimit, async (c) => {
+  const b = await c.req.parseBody();
+  if (isBot(b)) return ok(c);
+  const email = field(b.email, 190).toLowerCase();
+  const lang = langOf(b.lang);
+  if (!isEmail(email)) return fail(c, 'invalid_email');
+
+  const row = db.prepare('SELECT token, status FROM subscribers WHERE email = ?').get(email);
+  if (row?.status === 'active') return ok(c, { status: 'already' });
+  const tk = row?.token || token();
+  if (row) db.prepare("UPDATE subscribers SET status = 'pending', lang = ? WHERE email = ?").run(lang, email);
+  else db.prepare('INSERT INTO subscribers (email, lang, token) VALUES (?, ?, ?)').run(email, lang, tk);
+
+  const link = `${config.siteUrl}/api/subscribe/confirm?token=${tk}`;
+  const out = `${config.siteUrl}/api/unsubscribe?token=${tk}`;
+  try {
+    await sendMail({ to: email, subject: NEWS[lang].subject, text: NEWS[lang].body(link, out) });
+  } catch (err) {
+    console.error('[subscribe] mail failed:', err.message);
+    return fail(c, 'mail_failed', 502);
+  }
+  return ok(c, { status: 'pending' });
+});
+
+/** A tiny standalone page for the links people click in emails. */
+const notice = (title, text) => `<!doctype html><html lang="mk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>
+<style>body{font:17px/1.6 Georgia,serif;background:#f7f1e6;color:#2b1d14;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px}
+main{max-width:30rem;background:#fff;border-top:6px solid #8e1520;padding:28px 32px;border-radius:10px}h1{color:#8e1520;font-size:24px;margin:0 0 8px}a{color:#8e1520}</style>
+<main><h1>${escapeHtml(title)}</h1><p>${text}</p><p><a href="/">Етно Македонија · Etno Macedonia</a></p></main></html>`;
+
+api.get('/subscribe/confirm', (c) => {
+  const tk = c.req.query('token') || '';
+  const r = db
+    .prepare(
+      "UPDATE subscribers SET status = 'active', confirmed_at = datetime('now') WHERE token = ? AND status != 'unsubscribed'",
+    )
+    .run(tk);
+  if (!r.changes) return c.html(notice('Врската не важи', 'The link is not valid or has expired.'), 404);
+  return c.html(
+    notice(
+      'Пријавата е потврдена',
+      'Благодариме! Ќе ги добивате новите приказни еднаш месечно.<br>Thank you, you are subscribed.',
+    ),
+  );
+});
+
+api.get('/unsubscribe', (c) => {
+  const tk = c.req.query('token') || '';
+  const r = db.prepare("UPDATE subscribers SET status = 'unsubscribed' WHERE token = ?").run(tk);
+  if (!r.changes) return c.html(notice('Врската не важи', 'The link is not valid.'), 404);
+  return c.html(
+    notice('Одјавени сте', 'Нема повеќе да добивате билтен од нас.<br>You have been unsubscribed.'),
+  );
+});
+
+/* ---------- contact form ---------- */
+
+api.post('/contact', formLimit, async (c) => {
+  const b = await c.req.parseBody();
+  if (isBot(b)) return ok(c);
+  const m = {
+    first: field(b.first, 80),
+    last: field(b.last, 80),
+    email: field(b.email, 190),
+    msg: field(b.msg, 3000),
+    lang: langOf(b.lang),
+  };
+  if (!m.first || !m.last || !m.msg || !isEmail(m.email)) return fail(c, 'missing_fields');
+  db.prepare('INSERT INTO messages (first_name, last_name, email, body, lang) VALUES (?, ?, ?, ?, ?)').run(
+    m.first,
+    m.last,
+    m.email,
+    m.msg,
+    m.lang,
+  );
+  notifyEditors(
+    `Нова порака од ${m.first} ${m.last}`,
+    `${m.msg}\n\n${m.first} ${m.last} <${m.email}>`,
+    m.email,
+  );
+  return ok(c);
+});
+
+/* ---------- dictionary error reports ---------- */
+
+api.post('/report', formLimit, async (c) => {
+  const b = await c.req.parseBody();
+  if (isBot(b)) return ok(c);
+  const word = field(b.word, 120);
+  const msg = field(b.message, 2000);
+  const email = field(b.email, 190);
+  if (!word || !msg) return fail(c, 'missing_fields');
+  if (email && !isEmail(email)) return fail(c, 'invalid_email');
+  db.prepare('INSERT INTO reports (word, direction, body, email, lang) VALUES (?, ?, ?, ?, ?)').run(
+    word,
+    b.dir === 'en' ? 'en' : 'mk',
+    msg,
+    email || null,
+    langOf(b.lang),
+  );
+  notifyEditors(`Пријава за грешка: ${word}`, msg, email || undefined);
+  return ok(c);
+});
+
+/* ---------- events ---------- */
+
+const approved = () =>
+  db
+    .prepare("SELECT data FROM events WHERE status = 'approved' ORDER BY day")
+    .all()
+    .map((r) => JSON.parse(r.data));
+
+api.get('/events', (c) => {
+  c.header('Cache-Control', 'public, max-age=300');
+  return c.json(approved());
+});
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+api.post('/events', formLimit, async (c) => {
+  const b = await c.req.parseBody();
+  if (isBot(b)) return ok(c);
+  const title = field(b.title, 140);
+  const date = field(b.date, 10);
+  const from = field(b.from, 5);
+  const to = field(b.to, 5);
+  const email = field(b.email, 190);
+  const url = field(b.url, 300);
+  if (!title || !DATE_RE.test(date) || !isEmail(email)) return fail(c, 'missing_fields');
+  if ((from && !TIME_RE.test(from)) || (to && !TIME_RE.test(to))) return fail(c, 'invalid_time');
+  if (url && !/^https?:\/\//i.test(url)) return fail(c, 'invalid_url');
+
+  const slug = title
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 40);
+  const id = `${slug || 'event'}-${date}-${crypto.randomBytes(3).toString('hex')}`;
+  const cat = field(b.cat, 30);
+  const st = field(b.st, 5);
+  const text = (v, max) => field(v, max) || undefined;
+  const ev = {
+    id,
+    d: date,
+    from: from || undefined,
+    to: to || undefined,
+    st: EV_ST[st] ? st : undefined,
+    cats: EV_CATS[cat] ? [cat] : [],
+    t: { mk: title, en: title },
+    desc: b.desc ? { mk: field(b.desc, 1000), en: field(b.desc, 1000) } : undefined,
+    venue: text(b.venue, 140),
+    addr: text(b.addr, 200),
+    city: text(b.city, 80),
+    org: text(b.org, 140),
+    url: url || undefined,
+  };
+  db.prepare('INSERT INTO events (id, day, data, status, submitter_email) VALUES (?, ?, ?, ?, ?)').run(
+    id,
+    date,
+    JSON.stringify(ev),
+    'pending',
+    email,
+  );
+  notifyEditors(
+    `Предлог настан: ${title}`,
+    `${title}\n${date} ${from}${to ? '–' + to : ''}\n${ev.venue || ''} ${ev.city || ''}\n\nОдобри во админ панелот: ${config.siteUrl}/admin/events`,
+    email,
+  );
+  return ok(c);
+});
+
+api.get('/calendar.ics', (c) => {
+  c.header('Content-Type', 'text/calendar; charset=utf-8');
+  c.header('Cache-Control', 'public, max-age=900');
+  return c.body(calendar(approved(), config.siteUrl));
+});
+
+api.get('/events/:file', (c) => {
+  const id = c.req.param('file').replace(/\.ics$/, '');
+  const row = db.prepare("SELECT data FROM events WHERE id = ? AND status = 'approved'").get(id);
+  if (!row) return c.notFound();
+  const e = JSON.parse(row.data);
+  c.header('Content-Type', 'text/calendar; charset=utf-8');
+  c.header('Content-Disposition', `attachment; filename="${id}.ics"`);
+  return c.body(calendar([e], config.siteUrl));
+});
+
+api.notFound((c) => fail(c, 'not_found', 404));
+api.onError((err, c) => {
+  console.error('[api]', err);
+  return fail(c, 'server_error', 500);
+});

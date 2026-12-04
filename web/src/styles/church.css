@@ -1,0 +1,543 @@
+/* црковен календар */
+.kal {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 18px 20px;
+  margin-top: 10px;
+}
+.kal-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.kal-h h2 {
+  font-size: 26px;
+  min-width: 9ch;
+  text-align: center;
+}
+.kal-h .ico {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--wine);
+  padding: 0 10px;
+}
+.kal-h .ico[disabled] {
+  opacity: 0.25;
+}
+.kal-p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 2px 0 12px;
+}
+.kal-p b {
+  color: var(--wine-ink);
+}
+.kg {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.kw {
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--wine-ink);
+  padding: 4px 0;
+}
+.kw.sun {
+  color: var(--wine);
+}
+.kd {
+  position: relative;
+  min-height: 92px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px 7px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 0;
+}
+.kd.empty {
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+.kd .kn {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.kd .kj {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.kd .kf {
+  font-size: 11.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.kd .fd {
+  position: absolute;
+  bottom: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.kd.great {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+.kd.great .kj {
+  color: #f2d9b0;
+}
+.kd.great .kn {
+  color: #fff;
+}
+.kd.great .fd {
+  background: #f2d9b0;
+}
+.kd.red .kn,
+.kd.red .kf {
+  color: var(--wine);
+  font-weight: 600;
+}
+.kd.zad {
+  background: #f3eee8;
+}
+.kd.zad .kf {
+  color: var(--muted);
+}
+.kd.sun .kf {
+  color: var(--ink);
+}
+.kd.today {
+  box-shadow: 0 0 0 2px var(--gold) inset;
+}
+.kd.sel {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+.kal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 12px 2px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.kal-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.lg.great {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+.lg.red {
+  background: #fff;
+  border-color: var(--wine);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 7px var(--wine);
+}
+.lg.zad {
+  background: #f3eee8;
+}
+.lg.fast {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 0;
+}
+.kday {
+  background: var(--cream);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-top: 16px;
+  max-width: 760px;
+}
+.kday h3 {
+  font-size: 22px;
+}
+.kday h3 small {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--muted);
+}
+.kfe {
+  margin-top: 10px;
+}
+.kfe b {
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--wine-ink);
+}
+.kfe.great b {
+  color: var(--wine);
+}
+.kfe p {
+  margin: 4px 0 0;
+  max-width: 68ch;
+}
+@media (max-width: 640px) {
+  .kd {
+    min-height: 58px;
+    padding: 4px;
+  }
+  .kd .kf {
+    display: none;
+  }
+  .kd .kn {
+    font-size: 15px;
+  }
+  .kd .kj {
+    font-size: 9.5px;
+    top: 4px;
+    right: 4px;
+  }
+  .kg {
+    gap: 3px;
+  }
+}
+.kal-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 10px;
+}
+.kal-wrap .kal {
+  margin-top: 0;
+}
+.kday {
+  margin-top: 0;
+  position: sticky;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+}
+.kday-h {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.ksec {
+  border-top: 1px dashed var(--gold-soft);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.ksl {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+.kfe {
+  margin-top: 6px;
+}
+.kfe.saint b,
+.kfe.civil b {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+.kfe.zad b {
+  color: var(--muted);
+}
+.kfe.sun b {
+  color: var(--wine-ink);
+}
+.kal-list {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  margin-top: 22px;
+}
+.kl-h {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.kl-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 14px;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 9px 4px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.kl-row:hover {
+  background: #fbf3ea;
+}
+.kl-d b {
+  font-family: var(--display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+}
+.kl-d i {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.kl-row.red .kl-d b,
+.kl-row.sunday .kl-d b {
+  color: var(--wine);
+}
+.kl-i {
+  line-height: 1.45;
+}
+.kl-i .great {
+  color: var(--wine);
+  font-weight: 700;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.kl-i .red {
+  color: var(--wine);
+  font-weight: 600;
+}
+.kl-i .sun {
+  color: var(--wine);
+}
+.kl-i .zad {
+  color: var(--muted);
+  font-style: italic;
+}
+.kl-i .sep {
+  color: var(--muted);
+}
+.kl-row .fd {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  align-self: center;
+}
+@media (max-width: 900px) {
+  .kal-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kday {
+    position: static;
+  }
+}
+/* Оче наш и молитвеник */
+.ochenash {
+  padding-block: 34px 4px;
+}
+.on-in {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.on-in .divorn {
+  width: 100%;
+  max-width: 420px;
+}
+.on-in h2 {
+  font-size: clamp(26px, 3vw, 32px);
+}
+.on-t {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.7;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.mol-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+.mol-toc a {
+  border: 1.5px solid var(--gold-soft);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-family: var(--display);
+  color: var(--wine-ink);
+}
+.mol-toc a:hover {
+  border-color: var(--wine);
+}
+.prayer {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px 26px;
+  margin-top: 16px;
+  max-width: 760px;
+  scroll-margin-top: 80px;
+}
+.prayer h2 {
+  font-size: 28px;
+  margin: 4px 0 10px;
+}
+.pr-mk {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.75;
+  margin: 0;
+}
+.pr-en {
+  color: var(--muted);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+.prayer details {
+  margin-top: 12px;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.prayer summary {
+  cursor: pointer;
+  color: var(--wine);
+  font-family: var(--display);
+}
+/* парохии */
+.par-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin: 22px 0 8px;
+}
+.par-q {
+  flex: 1;
+  min-width: 220px;
+  max-width: 420px;
+}
+.par-q input {
+  font-size: 16px;
+  padding: 9px 14px 9px 42px;
+}
+.pars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.par {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  display: grid;
+  gap: 4px;
+}
+.par.ok {
+  border-top: 3px solid var(--gold);
+}
+.par-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.par-city {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  font-weight: 700;
+  font-family: var(--display);
+}
+.par-v {
+  font-size: 12px;
+  color: #3f7a4a;
+  white-space: nowrap;
+}
+.par h4 {
+  font-family: var(--display);
+  font-size: 19px;
+  color: var(--wine-ink);
+  margin: 2px 0 0;
+  line-height: 1.25;
+}
+.par dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 10px 0 4px;
+  font-size: 14.5px;
+}
+.par dt {
+  color: var(--muted);
+}
+.par dd {
+  margin: 0;
+}
+.par dd a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.par-pend {
+  margin: 6px 0 2px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+.srcl {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 90ch;
+  margin: 18px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.srcl .lnk {
+  color: var(--muted);
+}
