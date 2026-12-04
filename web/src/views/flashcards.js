@@ -133,7 +133,7 @@ export function fcDraw(play) {
       <button class="evbtn" id="fc-again">${lang === 'en' ? 'Again' : 'Повтори'}</button>
       <button class="evbtn more" id="fc-know">${lang === 'en' ? 'I know it' : 'Знам'} ✓</button>
       <button class="evbtn" id="fc-shuf">${lang === 'en' ? 'Shuffle' : 'Измешај'}</button>${!d.abc && document.getElementById('d-q') ? `<button class="evbtn" id="fc-dict">${svg('search')}${lang === 'en' ? 'In the dictionary' : 'Во речникот'}</button>` : ''}</div>
-    <div class="fc-prog"><i style="width:${Math.round((kn / d.w.length) * 100)}%"></i></div>
+    <div class="fc-prog"><i style="transform:scaleX(${(kn / d.w.length).toFixed(3)})"></i></div>
     <p class="fc-pl">${d.abc ? (lang === 'en' ? `You know ${kn} of ${d.w.length} letters` : `Знаеш ${kn} од ${d.w.length} букви`) : lang === 'en' ? `You know ${kn} of ${d.w.length} words` : `Знаеш ${kn} од ${d.w.length} збора`}${kn ? ` · <button class="lnk" id="fc-reset" style="font:inherit">${lang === 'en' ? 'start over' : 'почни одново'}</button>` : ''}</p>`;
   const go = (n) => {
     st.fcI = (st.fcI + n + d.w.length) % d.w.length;

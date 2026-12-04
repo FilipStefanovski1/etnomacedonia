@@ -32,7 +32,7 @@ section.blk {
 }
 .card,
 .cat {
-  border-radius: 16px;
+  border-radius: var(--r);
 }
 .card:hover,
 .cat:hover {
@@ -61,12 +61,12 @@ section.blk {
   line-height: 1.22;
 }
 .card .sub {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 .card .meta {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 .badge {
   top: 14px;
@@ -77,7 +77,8 @@ section.blk {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
-  padding: 4px 12px;
+  padding: 4px 10px;
+  border-radius: 3px;
 }
 .grid6 {
   gap: 18px;
@@ -93,7 +94,7 @@ section.blk {
   display: none;
 }
 .cat p {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--muted);
   margin-top: 6px;
@@ -103,12 +104,12 @@ section.blk {
   padding-block: 0 60px;
 }
 .tile {
-  border-radius: 16px;
+  border-radius: var(--r);
   padding: 18px 22px;
   min-height: 96px;
 }
 .radio .bar {
-  border-radius: 16px;
+  border-radius: var(--r);
 }
 @media (max-width: 560px) {
   .shead h2 {

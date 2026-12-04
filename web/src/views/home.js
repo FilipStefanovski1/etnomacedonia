@@ -34,6 +34,8 @@ export function radioBar() {
 
 export function home() {
   const cats = [
+    ['zivot', 'c_food', { mk: 'Рецепт на неделата: тавче гравче', en: 'Recipe of the week: tavče gravče' }],
+    ['detsko', 'c_kids', { mk: 'Нови авантури со нашите херои', en: 'New adventures with our heroes' }],
     [
       'kultura',
       'c_costume',
@@ -44,7 +46,6 @@ export function home() {
       'c_people',
       { mk: 'Наши луѓе во Австралија: животни приказни', en: 'Our people in Australia: life stories' },
     ],
-    ['zivot', 'c_food', { mk: 'Рецепт на неделата: тавче гравче', en: 'Recipe of the week: tavče gravče' }],
     [
       'religija',
       'c_church',
@@ -54,7 +55,6 @@ export function home() {
       },
     ],
     ['recnik', 'c_dict', null],
-    ['detsko', 'c_kids', { mk: 'Нови авантури со нашите херои', en: 'New adventures with our heroes' }],
   ];
   return `
   <section class="hero">
@@ -64,29 +64,30 @@ export function home() {
           h,
           i,
         ) => `<div class="slide" data-slide="${i}">${h.fit ? `<div class="bg fit"><img src="${IMG[h.img]}" alt=""></div>` : `<div class="bg" style="${bg(h.img)}"></div>`}${h.credit ? `<span class="hcredit">${L(h.credit)}</span>` : ''}
-      <div class="wrap"><div class="eyebrow">${t('main')}</div><h1>${L(h.h)}</h1><p class="lead">${L(h.p)}</p>
+      <div class="wrap"><h1>${L(h.h)}</h1><p class="lead">${L(h.p)}</p>
       <a class="btn" href="${h.href}">${t('more')} ${svg('arr', 'arr')}</a></div></div>`,
       )
       .join('')}
   </section>
-  ${radioBar()}
+  <section class="wrap today" aria-label="${lang === 'en' ? 'This week' : 'Оваа недела'}">
+  <div class="strip">
+    <a class="tile" href="#kalendar">${svg('cal')}<div class="tx"><h3>${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h3><p>${homeFeastLine()}</p></div><img src="${IMG.saint}" alt=""></a>
+    ${homeEventTile()}
+    <a class="tile" href="#ambasada">${svg('embassy')}<div class="tx"><h3>${lang === 'en' ? 'Embassy and consulates' : 'Амбасада и конзулати'}</h3><p>${lang === 'en' ? 'Canberra, Melbourne, Sydney and Perth: contacts and consular services' : 'Канбера, Мелбурн, Сиднеј и Перт: контакти и конзуларни услуги'}</p></div>${svg('arr', 'arr')}</a>
+  </div>
+  </section>
+  <section class="blk wrap">
+    <div class="shead"><h2>${lang === 'en' ? 'Sections' : 'Рубрики'}</h2><span class="rule"></span></div>
+    <div class="grid6">${cats.map(([id, im, p]) => `<a class="cat" href="#${id}"><div class="ph" style="${bg(im)}"></div><div class="tx"><h3>${L(sec(id))} ${svg('arr')}</h3><p${p ? '' : ' class="wotd"'}>${p ? L(p) : wotdLine()}</p></div></a>`).join('')}</div>
+  </section>
   <section class="blk wrap">
     <div class="shead"><h2>${t('interviews')}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
     <div class="grid3">${INT.slice(0, 3)
       .map((x) => intCard({ ...x, type: 'interview' }, false))
       .join('')}</div>
   </section>
-  <div class="wrap homeorn" aria-hidden="true"><div class="divorn">${svg('orn')}</div></div>
-  <section class="blk wrap">
-    <div class="shead"><h2>${lang === 'en' ? 'Sections' : 'Рубрики'}</h2><span class="rule"></span></div>
-    <div class="grid6">${cats.map(([id, im, p]) => `<a class="cat" href="#${id}"><div class="ph" style="${bg(im)}"></div><div class="tx"><h3>${L(sec(id))} ${svg('arr')}</h3><p${p ? '' : ' class="wotd"'}>${p ? L(p) : wotdLine()}</p></div></a>`).join('')}</div>
-  </section>
-  <div class="wrap shead" style="margin:60px auto 24px"><h2>${lang === 'en' ? 'Current' : 'Тековно'}</h2><span class="rule"></span></div>
-  <div class="wrap strip" style="padding-top:0">
-    <a class="tile" href="#kalendar">${svg('cal')}<div class="tx"><h3>${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h3><p>${homeFeastLine()}</p></div><img src="${IMG.saint}" alt=""></a>
-    ${homeEventTile()}
-    <a class="tile" href="#ambasada">${svg('embassy')}<div class="tx"><h3>${lang === 'en' ? 'Embassy and consulates' : 'Амбасада и конзулати'}</h3><p>${lang === 'en' ? 'Canberra, Melbourne, Sydney and Perth: contacts and consular services' : 'Канбера, Мелбурн, Сиднеј и Перт: контакти и конзуларни услуги'}</p></div>${svg('arr', 'arr')}</a>
-  </div>`;
+  ${radioBar()}
+`;
 }
 
 export function shareBand() {

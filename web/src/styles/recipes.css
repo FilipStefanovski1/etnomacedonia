@@ -42,7 +42,7 @@
   top: auto;
   bottom: 5px;
   right: 7px;
-  font-size: 8.5px;
+  font-size: 11px;
 }
 .rfig {
   margin: 0 0 22px;
@@ -102,7 +102,6 @@
   font-weight: 700;
 }
 .rhead .lead {
-  font-style: italic;
   font-size: 18px;
   margin: 14px 0 10px;
   max-width: 60ch;
@@ -189,10 +188,9 @@
 }
 .serve {
   margin-top: 26px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 var(--r) var(--r) 0;
+  background: #fbf1de;
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--r);
   padding: 16px 20px;
 }
 .serve h2 {

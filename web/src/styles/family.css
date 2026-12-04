@@ -1,0 +1,280 @@
+/*
+ * Family pass: the site is read by parents on phones, by grandparents, and by children.
+ * Home leads with what families come back for; the kids' corner gets a voice of its own.
+ */
+
+/* ---------- reading comfort ---------- */
+
+.phead .intro,
+.lead {
+  font-style: normal;
+}
+
+/* ---------- home: this week, right under the hero ---------- */
+
+.today .strip {
+  padding-block: 28px 8px;
+}
+
+/* Recipes and the kids' corner lead the sections. */
+.grid6 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.grid6 .cat {
+  grid-column: span 3;
+}
+.grid6 .cat:nth-child(-n + 2) {
+  grid-column: span 6;
+}
+.grid6 .cat:nth-child(-n + 2) .ph {
+  aspect-ratio: 16 / 6;
+}
+.grid6 .cat:nth-child(-n + 2) h3 {
+  font-size: 22px;
+}
+@media (max-width: 1100px) {
+  .grid6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .grid6 .cat,
+  .grid6 .cat:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 900px) {
+  .grid6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid6 .cat {
+    grid-column: span 1;
+  }
+  .grid6 .cat:nth-child(-n + 2) {
+    grid-column: span 2;
+  }
+  .grid6 .cat .ph {
+    aspect-ratio: 16 / 9;
+  }
+  .grid6 .cat:nth-child(-n + 2) .ph {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* ---------- home hero on phones: photo above, words on paper ---------- */
+
+@media (max-width: 760px) {
+  .slide .bg,
+  .slide .bg.fit {
+    position: relative;
+    inset: auto;
+    height: clamp(190px, 50vw, 300px);
+  }
+  .slide .bg::after {
+    display: none;
+  }
+  .slide .bg.fit img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero .wrap {
+    padding-block: 22px 30px;
+  }
+  .hero h1 {
+    margin-top: 0;
+  }
+  .grid3 .card .ph {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---------- announced stories that are not written yet ---------- */
+
+.card.is-soon {
+  cursor: default;
+}
+.card.is-soon:hover {
+  transform: none;
+  box-shadow: none;
+}
+.card.is-soon .ph {
+  filter: saturate(0.55);
+}
+.soon-tag {
+  color: var(--gold-ink);
+  font-weight: 600;
+}
+
+/* ---------- kids' corner: rounder letters, a colour per hero ---------- */
+
+.kids {
+  --kc: var(--wine);
+  font-family: var(--kid);
+  font-size: 18px;
+}
+.kids h1,
+.kids h2,
+.kids h3,
+.kids .hero-role,
+.kids .btn {
+  font-family: var(--kid);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.kids h1 {
+  font-size: clamp(34px, 5vw, 48px);
+}
+.kids .muted,
+.kids .hero-tx .muted,
+.kids .ani p,
+.kids .ani li {
+  font-size: 16px;
+}
+.kids .hero-vals {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.kids .hero-c,
+.kids .story-c {
+  border-color: color-mix(in srgb, var(--kc) 30%, var(--line));
+  background: color-mix(in srgb, var(--kc) 7%, var(--paper));
+  border-radius: 18px;
+}
+.kids .hero-c h3,
+.kids .story-c h3,
+.kids .story-c .hero-vals,
+.kids .hero-role,
+.kids .hero-h1,
+.kids .story-c .lnk,
+.kids .hero-c .lnk {
+  color: var(--kc);
+}
+.kids .hero-ph {
+  border-bottom-color: var(--kc);
+}
+
+/* the three things a child can do, first */
+.kplay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0 8px;
+}
+.kplay a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: center;
+  padding: 20px 22px;
+  min-height: 112px;
+  border-radius: 18px;
+  background: var(--kc);
+  color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--kc) 35%, transparent);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s;
+}
+.kplay a:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--kc) 40%, transparent);
+}
+.kplay a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.kp-ic {
+  grid-row: span 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--kc);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 22px;
+}
+.kp-ic svg {
+  width: 30px;
+  height: 30px;
+}
+.kplay b {
+  font-size: 22px;
+  line-height: 1.15;
+  align-self: end;
+}
+.kplay small {
+  font-size: 16px;
+  opacity: 0.92;
+  align-self: start;
+}
+
+/* the cross-stitch banner shows the whole alphabet on every screen */
+.kids-banner {
+  min-height: 0;
+  aspect-ratio: 145 / 48;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 760px) {
+  .kplay {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .kplay a {
+    min-height: 84px;
+    padding: 14px 18px;
+  }
+  .kp-ic {
+    width: 52px;
+    height: 52px;
+  }
+  .kplay b {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kplay a,
+  .kplay a:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* small phones: the tile's thumbnail would squeeze its title onto two lines */
+@media (max-width: 420px) {
+  .today .tile img {
+    display: none;
+  }
+}
+
+/* hero cards in two narrow columns on phones */
+@media (max-width: 560px) {
+  .kids .heroes {
+    gap: 10px;
+  }
+  .kids .hero-tx {
+    padding: 12px 12px 14px;
+  }
+  .kids .hero-tx h3 {
+    font-size: 22px;
+  }
+  .kids .hero-role {
+    font-size: 16px;
+    line-height: 1.25;
+    hyphens: auto;
+  }
+  .kids .hero-vals {
+    font-size: 12.5px;
+  }
+  .kids .hero-tx .muted,
+  .kids .hero-c .lnk {
+    font-size: 15px;
+  }
+}

@@ -8,8 +8,11 @@ import { crumb } from './layout.js';
 
 export const heroById = (id) => HEROES.find((h) => 'heroj-' + h.id === id);
 
+/** Each hero has an own colour, used for their card, name and story. */
+export const HERO_C = { gorjan: '#b4531d', mila: '#b23a63', gorazd: '#13756a', stefan: '#2b5c9c' };
+
 export function heroCard(h) {
-  return `<a class="hero-c" href="#heroj-${h.id}"><div class="hero-ph" style="${bg(h.img)}"></div>
+  return `<a class="hero-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}"><div class="hero-ph" style="${bg(h.img)}"></div>
     <div class="hero-tx"><h3>${L(h.name)}</h3><p class="hero-role">${L(h.role)}</p><p class="hero-vals">${L(h.vals)}</p><p class="muted">${L(h.theme)}</p>
     <span class="lnk">${lang === 'en' ? 'Meet ' + L(h.name) : h.id === 'mila' ? 'Запознај ја Мила' : 'Запознај го ' + L(h.name)} →</span></div></a>`;
 }
@@ -27,7 +30,7 @@ export function drBrowse(q) {
     .map((c) => {
       const g = it.filter(([d, i]) => (d[4] || DRMAIN[i]) === c);
       return g.length
-        ? `<h4 class="dr-ct">${L(DRCAT[c])}</h4><div class="dr-list">${g.map(([d, i]) => `<button type="button" data-dream="${i}" aria-pressed="${i === st.drI}"><span aria-hidden="true">${d[0]}</span>${drLabel(d)}</button>`).join('')}</div>`
+        ? `<h3 class="dr-ct">${L(DRCAT[c])}</h3><div class="dr-list">${g.map(([d, i]) => `<button type="button" data-dream="${i}" aria-pressed="${i === st.drI}"><span aria-hidden="true">${d[0]}</span>${drLabel(d)}</button>`).join('')}</div>`
         : '';
     })
     .join('');
@@ -84,10 +87,14 @@ document.addEventListener('input', (e) => {
 
 export function detsko() {
   const s = sec('detsko');
-  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
-     <p class="intro">${lang === 'en' ? 'Meet our four heroes from Australia. Play, learn Macedonian words and colour letters with them.' : 'Запознајте ги нашите четири херои од Австралија. Со нив играме, учиме македонски зборови и боиме букви.'}</p>
-     <div class="divorn">${svg('orn')}</div></div>
+  return `<div class="wrap kids"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
+     <p class="intro">${lang === 'en' ? 'Meet our four heroes from Australia. Play, learn Macedonian words and colour letters with them.' : 'Запознајте ги нашите четири херои од Австралија. Со нив играме, учиме македонски зборови и боиме букви.'}</p></div>
      <div class="feature kids-banner" style="${bg('kbanner')}"></div></div>
+    <nav class="kplay" aria-label="${lang === 'en' ? 'Play' : 'Играј'}">
+      <a href="#fc" style="--kc:#b4531d"><span class="kp-ic" aria-hidden="true">АБ</span><b>${lang === 'en' ? 'Alphabet cards' : 'Картички со азбуката'}</b><small>${lang === 'en' ? 'Listen and repeat' : 'Слушни и повтори'}</small></a>
+      <a href="#boenki" style="--kc:#13756a"><span class="kp-ic" aria-hidden="true">${svg('brush')}</span><b>${lang === 'en' ? 'Colouring pages' : 'Боенки'}</b><small>${lang === 'en' ? 'On screen or printed' : 'На екран или испечатени'}</small></a>
+      <a href="#prikazni" style="--kc:#b23a63"><span class="kp-ic" aria-hidden="true">${svg('book')}</span><b>${lang === 'en' ? 'Stories' : 'Приказни'}</b><small>${lang === 'en' ? 'With our four heroes' : 'Со нашите четири херои'}</small></a>
+    </nav>
     <div class="shead" style="margin-top:18px"><h2>${lang === 'en' ? 'Our heroes' : 'Нашите херои'}</h2><span class="rule"></span></div>
     <div class="heroes">${HEROES.map(heroCard).join('')}</div>
     ${dreamSec()}
@@ -101,15 +108,11 @@ export function detsko() {
           .map((f) => `<li>${f}</li>`)
           .join('')}</ul></div>`,
     ).join('')}</div>
-    <div class="shead" style="margin-top:30px"><h2>${lang === 'en' ? 'Play and learn' : 'Играј и учи'}</h2><span class="rule"></span></div>
-    <div class="kidtiles">
-      <a class="tile" href="#boenki"><span class="dblock" aria-hidden="true"><b>А</b><i>${lang === 'en' ? 'ABC' : 'АБВ'}</i></span><div class="tx"><h3>${lang === 'en' ? 'Colouring pages' : 'Боенки'}</h3><p>${lang === 'en' ? 'Colour the Macedonian alphabet and words from our dictionary, on screen or printed as PDF.' : 'Обои ја македонската азбука и зборови од речникот, на екран или испечатени како PDF.'}</p></div>${svg('arr', 'arr')}</a>
-    </div>
     ${fcSection(['azbuka'], true)}
-    <div class="shead" style="margin-top:30px"><h2>${lang === 'en' ? 'Stories with our heroes' : 'Приказни со нашите херои'}</h2><span class="rule"></span></div>
+    <div class="shead" id="prikazni" style="margin-top:30px"><h2>${lang === 'en' ? 'Stories with our heroes' : 'Приказни со нашите херои'}</h2><span class="rule"></span></div>
     <div class="stories">${HEROES.map((h) => {
       const st = STORY[h.id];
-      return `<a class="story-c" href="#heroj-${h.id}"><div class="story-av" style="${bg(h.img)}"></div><p class="hero-vals">${L(h.name)}</p><h3>${L(st.t)}</h3><p>${(lang === 'en' ? st.en : st.mk).split('\n')[0]}</p><span class="lnk">${lang === 'en' ? 'Read the story' : 'Прочитај ја приказната'} →</span></a>`;
+      return `<a class="story-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}"><div class="story-av" style="${bg(h.img)}"></div><p class="hero-vals">${L(h.name)}</p><h3>${L(st.t)}</h3><p>${(lang === 'en' ? st.en : st.mk).split('\n')[0]}</p><span class="lnk">${lang === 'en' ? 'Read the story' : 'Прочитај ја приказната'} →</span></a>`;
     }).join('')}</div>
     ${shareBand()}</div>`;
 }
@@ -117,7 +120,7 @@ export function detsko() {
 export function heroPage(h) {
   const s = sec('detsko'),
     others = HEROES.filter((x) => x !== h);
-  return `<div class="wrap"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#detsko">${L(s)}</a> / ${L(h.name)}</div>
+  return `<div class="wrap kids" style="--kc:${HERO_C[h.id]}"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#detsko">${L(s)}</a> / ${L(h.name)}</div>
     <div class="hero-head"><div class="hero-big" style="${bg(h.full)}" role="img" aria-label="${L(h.name)}"></div>
       <div><p class="eyebrow">${L(h.role)}</p><h1 class="hero-h1">${L(h.name)}</h1><p class="hero-vals big">${L(h.vals)}</p>
         <p class="intro" style="margin-top:14px">${h.intro.mk}</p><p class="muted" lang="en">${h.intro.en}</p>

@@ -10,11 +10,12 @@
   --gold-soft: #e7c886;
   --gold-ink: #8a6420;
   --ink: #2d1d18;
-  --muted: #6b5650;
+  --muted: #5c4842;
   --display: 'Playfair Display', 'Times New Roman', Georgia, serif;
   --body: 'Lora', Georgia, 'Times New Roman', serif;
   --mark: 'Cinzel', 'Playfair Display', Georgia, serif;
-  --r: 14px;
+  --r: 10px;
+  --kid: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
   color-scheme: light;
 }
 * {
@@ -24,11 +25,12 @@ html {
   scroll-behavior: smooth;
 }
 body {
+  margin: 0;
   background: var(--cream);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
 }
 a {
   color: inherit;
@@ -400,8 +402,12 @@ nav.main li.has-sub:focus-within .caret {
   right: 12px;
   top: 8px;
   z-index: 2;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(30, 14, 10, 0.55);
+  color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   letter-spacing: 0.02em;
 }
@@ -463,7 +469,6 @@ nav.main li.has-sub:focus-within .caret {
   max-width: 15ch;
 }
 .hero p.lead {
-  font-style: italic;
   font-size: 19px;
   max-width: 30ch;
   margin: 0 0 22px;
@@ -491,7 +496,6 @@ nav.main li.has-sub:focus-within .caret {
   color: var(--wine);
   border: 1.5px solid var(--wine);
   box-shadow: none;
-  border-radius: 999px;
 }
 .btn.ghost:hover {
   background: var(--wine);
