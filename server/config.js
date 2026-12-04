@@ -10,7 +10,8 @@ export const config = {
   isProd: env.NODE_ENV === 'production',
   /** Public URL of the site, used in email links. No trailing slash. */
   siteUrl: (env.SITE_URL || 'http://localhost:5173').replace(/\/$/, ''),
-  dataDir: path.resolve(root, env.DATA_DIR || 'data'),
+  // Vercel functions can only write to /tmp, which is wiped whenever the function restarts.
+  dataDir: path.resolve(root, env.DATA_DIR || (env.VERCEL ? '/tmp/etno-data' : 'data')),
   distDir: path.join(root, 'dist'),
 
   adminPassword: env.ADMIN_PASSWORD || '',

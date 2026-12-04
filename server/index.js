@@ -1,23 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
-import { compress } from 'hono/compress';
-import { secureHeaders } from 'hono/secure-headers';
-import { logger } from 'hono/logger';
 import { config } from './config.js';
-import { api } from './routes/api.js';
-import { admin } from './routes/admin.js';
-
-const app = new Hono();
-
-app.use('*', logger());
-app.use('*', secureHeaders({ contentSecurityPolicy: undefined, crossOriginEmbedderPolicy: false }));
-app.use('*', compress());
-
-app.route('/api', api);
-app.route('/admin', admin);
+import { app } from './app.js';
 
 // The built frontend (npm run build -> dist/). In dev, Vite serves it instead.
 const distRel = path.relative(process.cwd(), config.distDir) || '.';
