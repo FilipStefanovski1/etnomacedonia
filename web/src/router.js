@@ -11,7 +11,7 @@ import { bindEv, nastani } from './views/events.js';
 import { bindFc } from './views/flashcards.js';
 import { home } from './views/home.js';
 import { detsko, heroById, heroPage, makeQuiz } from './views/kids.js';
-import { drawer, renderNav } from './views/layout.js';
+import { drawer, renderNav } from './views/nav.js';
 import { contact, generic, subpage } from './views/pages.js';
 import { drawPar, parohii } from './views/parishes.js';
 import { artPage, lugje } from './views/people.js';

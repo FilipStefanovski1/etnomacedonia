@@ -6,7 +6,8 @@ import { PAR } from '../data/parishes.js';
 import { REC } from '../data/recipes.js';
 import { S } from '../data/sections.js';
 import { L, lang } from '../lib/i18n.js';
-import { esc, isLat, norm, toCyr } from '../lib/util.js';
+import { esc, isLat, norm, svg, toCyr } from '../lib/util.js';
+import { homeFeastLine } from './calendar.js';
 import { route } from '../router.js';
 import { st } from '../state.js';
 import { lemma, loadDict, resolve, shortGloss } from './dictionary.js';
@@ -31,6 +32,8 @@ export function siteItems() {
   return it;
 }
 
+const GICON = { dict: 'abc', int: 'mic', rec: 'pot', kul: 'brush', sec: 'pin' };
+
 export const fold2 = (x) => norm(x).normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export async function runSearch(v) {
@@ -38,7 +41,21 @@ export async function runSearch(v) {
     q = fold2(v),
     box = document.getElementById('gs-res');
   if (q.length < 2) {
-    box.innerHTML = `<p class="muted">${lang === 'en' ? 'Search interviews, recipes, dances, instruments, crafts and the dictionary.' : 'Пребарувај интервјуа, рецепти, ора, инструменти, занаети и речник.'}</p>`;
+    const en = lang === 'en';
+    const qa = [
+      ['#kalendar', 'cal', en ? 'Church calendar' : 'Црковен календар', homeFeastLine()],
+      ['#recnik', 'abc', en ? 'Dictionary' : 'Речник', en ? 'Macedonian and English, with sound' : 'Македонски и англиски, со изговор'],
+      ['#zivot', 'pot', en ? 'Recipes' : 'Рецепти', en ? `${REC.length} recipes from every region` : `${REC.length} рецепти од сите краеви`],
+      ['#nastani', 'people', en ? 'Events' : 'Настани', en ? 'Gatherings across Australia' : 'Собири низ Австралија'],
+      ['#ambasada', 'embassy', en ? 'Embassy and consulates' : 'Амбасада и конзулати', en ? 'Contacts and consular services' : 'Контакти и конзуларни услуги'],
+    ];
+    box.innerHTML = `<div class="pal-g"><h3>${en ? 'Go to' : 'Оди на'}</h3>${qa
+      .map(([h, ic, t, d]) => `<a href="${h}"><span class="itile">${svg(ic)}</span><span class="pal-t"><b>${t}</b><span>${d}</span></span></a>`)
+      .join('')}</div><p class="pal-hint">${
+      en
+        ? 'Type a recipe, a word in Macedonian or English, a dance, a saint or a town.'
+        : 'Напишете рецепт, збор на македонски или англиски, оро, светец или град.'
+    }</p>`;
     return;
   }
   const qc = isLat(v) ? fold2(toCyr(v)) : q;
@@ -91,16 +108,17 @@ export async function runSearch(v) {
       .filter((g) => groups[g])
       .map(
         (g) =>
-          `<div class="gs-g"><h3>${L(GS_G[g])}</h3>${groups[g]
+          `<div class="pal-g"><h3>${L(GS_G[g])}</h3>${groups[g]
             .slice(0, 6)
             .map(
               (h) =>
-                `<a href="${h.href}"${h.q ? ` data-dq="${esc(h.q)}" data-dd="${h.dd || 'mk'}"` : ''}><b>${esc(h.title)}</b><span>${esc(h.sub).slice(0, 110)}</span></a>`,
+                `<a href="${h.href}"${h.q ? ` data-dq="${esc(h.q)}" data-dd="${h.dd || 'mk'}"` : ''}><span class="itile">${svg(GICON[g])}</span><span class="pal-t"><b>${esc(h.title)}</b><span>${esc(h.sub).slice(0, 110)}</span></span></a>`,
             )
             .join('')}</div>`,
       )
       .join('') ||
-    `<p class="muted">${lang === 'en' ? `Nothing found for “${esc(v)}”.` : `Нема резултати за „${esc(v)}“.`}</p>`;
+    `<p class="pal-empty">${lang === 'en' ? `Nothing found for “${esc(v)}”. Try a shorter word, or the English spelling.` : `Нема резултати за „${esc(v)}“. Обидете се со пократок збор или на англиски.`}</p>`;
+  activate(0);
   box.querySelectorAll('[data-dq]').forEach((a) =>
     a.addEventListener('click', () => {
       st.dQuery = a.dataset.dq;
@@ -116,9 +134,50 @@ export function openSearch(open) {
   document.getElementById('scrim').hidden = !open;
   if (open) {
     const q = document.getElementById('gs-q');
-    q.placeholder = lang === 'en' ? 'Search Etno Macedonia…' : 'Пребарај низ Етно Македонија…';
+    const narrow = innerWidth < 560;
+    q.placeholder =
+      lang === 'en'
+        ? narrow
+          ? 'Recipes, words, feasts…'
+          : 'Search recipes, words, feasts, dances…'
+        : narrow
+          ? 'Рецепти, зборови, празници…'
+          : 'Пребарај рецепти, зборови, празници, ора…';
+    document.getElementById('gs-close').setAttribute('aria-label', lang === 'en' ? 'Close' : 'Затвори');
     q.value = '';
     runSearch('');
     setTimeout(() => q.focus(), 30);
   }
+}
+
+/* keyboard: arrows move through results, Enter opens the highlighted one */
+let act = -1;
+function activate(i) {
+  const items = [...document.querySelectorAll('#gs-res a')];
+  items.forEach((a) => a.classList.remove('act'));
+  if (!items.length) return (act = -1);
+  act = (i + items.length) % items.length;
+  items[act].classList.add('act');
+  items[act].scrollIntoView({ block: 'nearest' });
+}
+
+export function bindSearchKeys() {
+  document.getElementById('gs-q').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      activate(act + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (e.key === 'Enter') {
+      const a = document.querySelectorAll('#gs-res a')[Math.max(act, 0)];
+      if (a) {
+        e.preventDefault();
+        a.click();
+      }
+    }
+  });
+  document.getElementById('gs').addEventListener('click', (e) => {
+    if (e.target.id === 'gs') openSearch(false);
+  });
+  document.getElementById('gs-res').addEventListener('click', (e) => {
+    if (e.target.closest('a')) openSearch(false);
+  });
 }

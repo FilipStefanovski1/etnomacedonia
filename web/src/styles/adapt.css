@@ -32,28 +32,8 @@ iframe {
   outline-offset: 2px;
 }
 
-/* ---------- desktop navigation ---------- */
-
-/* The last two dropdowns open towards the left so they stay on screen. */
-nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
-  left: auto;
-  right: 0;
-}
 /* Below this width the eight menu items no longer fit on one row: the burger menu takes over.
    (Safari lets a trackpad pan into clipped overflow, so the row must truly fit, not just be clipped.) */
-@media (max-width: 1080px) {
-  nav.main {
-    display: none;
-  }
-}
-@media (max-width: 1240px) and (min-width: 1081px) {
-  nav.main a {
-    padding-inline: 9px;
-  }
-  nav.main a svg {
-    display: none;
-  }
-}
 
 /* ---------- interview pull quote ---------- */
 
@@ -69,39 +49,9 @@ nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
 
 /* ---------- tablets ---------- */
 
-@media (max-width: 900px) {
-  .ico.burger {
-    min-width: 44px;
-    min-height: 44px;
-  }
-}
-
 /* ---------- phones ---------- */
 
 @media (max-width: 560px) {
-  /* header: brand shrinks with the screen, controls keep a usable size */
-  .top .wrap {
-    padding-block: 10px;
-  }
-  .brand {
-    flex: 1 1 auto;
-  }
-  .brand img {
-    width: clamp(34px, 11vw, 44px);
-    height: auto;
-    aspect-ratio: 1;
-  }
-  .brand .nm {
-    font-size: clamp(14px, 4.6vw, 18px);
-  }
-  .tools {
-    flex: none;
-  }
-  .lang button {
-    min-height: 40px;
-    min-width: 40px;
-    padding: 4px 9px;
-  }
 
   /* church calendar: bigger arrows, Julian date under the day number */
   .kal {
@@ -127,9 +77,7 @@ nav.main li.has-sub:nth-last-child(-n + 2) ul.sub {
 }
 
 @media (max-width: 420px) {
-  .brand .tg {
-    display: none;
-  }
+
   .kd .kj {
     position: static;
     font-size: 9px;

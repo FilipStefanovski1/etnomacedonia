@@ -3,8 +3,9 @@ import { applyLang, lang, setLang } from './lib/i18n.js';
 import { toast } from './lib/util.js';
 import { route } from './router.js';
 import { loadEvents } from './views/events.js';
-import { drawer, renderFooter } from './views/layout.js';
-import { openSearch, runSearch } from './views/search.js';
+import { renderFooter } from './views/layout.js';
+import { bindNav, drawer } from './views/nav.js';
+import { bindSearchKeys, openSearch, runSearch } from './views/search.js';
 
 document.getElementById('lang-mk').onclick = () => {
   setLang('mk');
@@ -26,7 +27,17 @@ document.getElementById('lang-en').onclick = () => {
   route();
 };
 
+bindNav();
+bindSearchKeys();
+
 document.getElementById('btn-menu').onclick = () => drawer(true);
+
+document.getElementById('drawerlist').addEventListener('click', (e) => {
+  if (e.target.closest('[data-open-search]')) {
+    drawer(false);
+    openSearch(true);
+  } else if (e.target.closest('a')) drawer(false);
+});
 
 document.getElementById('btn-close').onclick = () => drawer(false);
 
@@ -39,6 +50,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     drawer(false);
     openSearch(false);
+    return;
+  }
+  const typing = e.target.closest?.('input, textarea, select, [contenteditable="true"]');
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+    e.preventDefault();
+    openSearch(true);
   }
 });
 
