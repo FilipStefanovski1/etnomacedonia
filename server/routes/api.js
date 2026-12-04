@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { Hono } from 'hono';
-import { db } from '../db.js';
+import { db, now } from '../db.js';
 import { config } from '../config.js';
-import { sendMail, notifyEditors } from '../lib/mail.js';
+import { sendMail, notifyEditors, mailEnabled } from '../lib/mail.js';
 import { calendar } from '../lib/ics.js';
 import { field, isEmail, langOf, ok, fail, isBot, rateLimit, escapeHtml } from '../lib/http.js';
 import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
@@ -36,11 +36,26 @@ api.post('/subscribe', formLimit, async (c) => {
   const lang = langOf(b.lang);
   if (!isEmail(email)) return fail(c, 'invalid_email');
 
-  const row = db.prepare('SELECT token, status FROM subscribers WHERE email = ?').get(email);
+  const row = await db.get('SELECT token, status FROM subscribers WHERE email = ?', email);
   if (row?.status === 'active') return ok(c, { status: 'already' });
   const tk = row?.token || token();
-  if (row) db.prepare("UPDATE subscribers SET status = 'pending', lang = ? WHERE email = ?").run(lang, email);
-  else db.prepare('INSERT INTO subscribers (email, lang, token) VALUES (?, ?, ?)').run(email, lang, tk);
+
+  // Without an email server there is no way to send the confirmation link, so the checkbox
+  // consent on the form counts as the confirmation. With SMTP configured it is double opt-in.
+  const status = mailEnabled ? 'pending' : 'active';
+  const confirmed = mailEnabled ? null : now();
+  if (row) await db.run('UPDATE subscribers SET status = ?, lang = ?, confirmed_at = ? WHERE email = ?', status, lang, confirmed, email);
+  else
+    await db.run(
+      'INSERT INTO subscribers (email, lang, token, status, created_at, confirmed_at) VALUES (?, ?, ?, ?, ?, ?)',
+      email,
+      lang,
+      tk,
+      status,
+      now(),
+      confirmed,
+    );
+  if (!mailEnabled) return ok(c, { status: 'active' });
 
   const link = `${config.siteUrl}/api/subscribe/confirm?token=${tk}`;
   const out = `${config.siteUrl}/api/unsubscribe?token=${tk}`;
@@ -60,13 +75,13 @@ const notice = (title, text) => `<!doctype html><html lang="mk"><meta charset="u
 main{max-width:30rem;background:#fff;border:1px solid #e6dccb;padding:28px 32px;border-radius:10px}h1{color:#8e1520;font-size:24px;margin:0 0 8px}a{color:#8e1520}</style>
 <main><h1>${escapeHtml(title)}</h1><p>${text}</p><p><a href="/">Етно Македонија · Etno Macedonia</a></p></main></html>`;
 
-api.get('/subscribe/confirm', (c) => {
+api.get('/subscribe/confirm', async (c) => {
   const tk = c.req.query('token') || '';
-  const r = db
-    .prepare(
-      "UPDATE subscribers SET status = 'active', confirmed_at = datetime('now') WHERE token = ? AND status != 'unsubscribed'",
-    )
-    .run(tk);
+  const r = await db.run(
+    "UPDATE subscribers SET status = 'active', confirmed_at = ? WHERE token = ? AND status != 'unsubscribed'",
+    now(),
+    tk,
+  );
   if (!r.changes) return c.html(notice('Врската не важи', 'The link is not valid or has expired.'), 404);
   return c.html(
     notice(
@@ -76,9 +91,9 @@ api.get('/subscribe/confirm', (c) => {
   );
 });
 
-api.get('/unsubscribe', (c) => {
+api.get('/unsubscribe', async (c) => {
   const tk = c.req.query('token') || '';
-  const r = db.prepare("UPDATE subscribers SET status = 'unsubscribed' WHERE token = ?").run(tk);
+  const r = await db.run("UPDATE subscribers SET status = 'unsubscribed' WHERE token = ?", tk);
   if (!r.changes) return c.html(notice('Врската не важи', 'The link is not valid.'), 404);
   return c.html(
     notice('Одјавени сте', 'Нема повеќе да добивате билтен од нас.<br>You have been unsubscribed.'),
@@ -98,14 +113,16 @@ api.post('/contact', formLimit, async (c) => {
     lang: langOf(b.lang),
   };
   if (!m.first || !m.last || !m.msg || !isEmail(m.email)) return fail(c, 'missing_fields');
-  db.prepare('INSERT INTO messages (first_name, last_name, email, body, lang) VALUES (?, ?, ?, ?, ?)').run(
+  await db.run(
+    'INSERT INTO messages (first_name, last_name, email, body, lang, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     m.first,
     m.last,
     m.email,
     m.msg,
     m.lang,
+    now(),
   );
-  notifyEditors(
+  await notifyEditors(
     `Нова порака од ${m.first} ${m.last}`,
     `${m.msg}\n\n${m.first} ${m.last} <${m.email}>`,
     m.email,
@@ -123,28 +140,27 @@ api.post('/report', formLimit, async (c) => {
   const email = field(b.email, 190);
   if (!word || !msg) return fail(c, 'missing_fields');
   if (email && !isEmail(email)) return fail(c, 'invalid_email');
-  db.prepare('INSERT INTO reports (word, direction, body, email, lang) VALUES (?, ?, ?, ?, ?)').run(
+  await db.run(
+    'INSERT INTO reports (word, direction, body, email, lang, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     word,
     b.dir === 'en' ? 'en' : 'mk',
     msg,
     email || null,
     langOf(b.lang),
+    now(),
   );
-  notifyEditors(`Пријава за грешка: ${word}`, msg, email || undefined);
+  await notifyEditors(`Пријава за грешка: ${word}`, msg, email || undefined);
   return ok(c);
 });
 
 /* ---------- events ---------- */
 
-const approved = () =>
-  db
-    .prepare("SELECT data FROM events WHERE status = 'approved' ORDER BY day")
-    .all()
-    .map((r) => JSON.parse(r.data));
+const approved = async () =>
+  (await db.all("SELECT data FROM events WHERE status = 'approved' ORDER BY day")).map((r) => JSON.parse(r.data));
 
-api.get('/events', (c) => {
+api.get('/events', async (c) => {
   c.header('Cache-Control', 'public, max-age=300');
-  return c.json(approved());
+  return c.json(await approved());
 });
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -188,14 +204,16 @@ api.post('/events', formLimit, async (c) => {
     org: text(b.org, 140),
     url: url || undefined,
   };
-  db.prepare('INSERT INTO events (id, day, data, status, submitter_email) VALUES (?, ?, ?, ?, ?)').run(
+  await db.run(
+    'INSERT INTO events (id, day, data, status, submitter_email, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     id,
     date,
     JSON.stringify(ev),
     'pending',
     email,
+    now(),
   );
-  notifyEditors(
+  await notifyEditors(
     `Предлог настан: ${title}`,
     `${title}\n${date} ${from}${to ? '–' + to : ''}\n${ev.venue || ''} ${ev.city || ''}\n\nОдобри во админ панелот: ${config.siteUrl}/admin/events`,
     email,
@@ -203,15 +221,15 @@ api.post('/events', formLimit, async (c) => {
   return ok(c);
 });
 
-api.get('/calendar.ics', (c) => {
+api.get('/calendar.ics', async (c) => {
   c.header('Content-Type', 'text/calendar; charset=utf-8');
   c.header('Cache-Control', 'public, max-age=900');
-  return c.body(calendar(approved(), config.siteUrl));
+  return c.body(calendar(await approved(), config.siteUrl));
 });
 
-api.get('/events/:file', (c) => {
+api.get('/events/:file', async (c) => {
   const id = c.req.param('file').replace(/\.ics$/, '');
-  const row = db.prepare("SELECT data FROM events WHERE id = ? AND status = 'approved'").get(id);
+  const row = await db.get("SELECT data FROM events WHERE id = ? AND status = 'approved'", id);
   if (!row) return c.notFound();
   const e = JSON.parse(row.data);
   c.header('Content-Type', 'text/calendar; charset=utf-8');

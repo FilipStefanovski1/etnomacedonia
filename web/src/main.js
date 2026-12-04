@@ -69,23 +69,46 @@ document.getElementById('news-f').addEventListener('submit', async (e) => {
       body: new URLSearchParams({ email: em.value, lang }),
     });
     const j = await r.json();
-    if (!j.ok) throw 0;
-    toast(
-      lang === 'en'
-        ? 'Almost done: please confirm via the link we sent to your email.'
-        : 'Уште еден чекор: потврдете преку врската што ви ја испративме на е-пошта.',
-    );
+    if (!j.ok) throw j.error || 0;
+    const msg = {
+      pending: [
+        'Almost done: please confirm via the link we sent to your email.',
+        'Уште еден чекор: потврдете преку врската што ви ја испративме на е-пошта.',
+      ],
+      active: ["You're on the list. The next letter comes at the start of the month.", 'Пријавени сте. Следното писмо стигнува на почетокот на месецот.'],
+      already: ['This address is already subscribed.', 'Оваа адреса е веќе пријавена.'],
+    }[j.status] || ['Thank you!', 'Ви благодариме!'];
+    toast(lang === 'en' ? msg[0] : msg[1]);
     e.target.reset();
-  } catch (_) {
+  } catch (err) {
     toast(
-      lang === 'en'
-        ? 'Subscription is not available yet. Please try again later.'
-        : 'Пријавата за билтен уште не е достапна. Обидете се подоцна.',
+      err === 'invalid_email'
+        ? lang === 'en'
+          ? 'Please enter a valid email address.'
+          : 'Внесете важечка е-пошта.'
+        : lang === 'en'
+          ? 'Something went wrong on our side. Please try again in a few minutes.'
+          : 'Нешто не тргна од наша страна. Обидете се повторно за неколку минути.',
     );
   }
 });
 
-window.addEventListener('hashchange', route);
+// A hash that names an element on the current page (e.g. #predlog) scrolls to it instead of
+// being treated as a page; the address bar keeps the page's own hash so reload and share still work.
+let pageHash = location.hash || '#home';
+window.addEventListener('hashchange', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (el && document.getElementById('view').contains(el)) {
+    history.replaceState(null, '', pageHash);
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const focusable = el.querySelector('input, select, textarea, button');
+    if (focusable) setTimeout(() => focusable.focus({ preventScroll: true }), 400);
+    return;
+  }
+  pageHash = location.hash || '#home';
+  route();
+});
 
 applyLang();
 

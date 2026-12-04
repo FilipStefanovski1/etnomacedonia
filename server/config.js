@@ -9,7 +9,11 @@ export const config = {
   port: Number(env.API_PORT || env.PORT) || 3000,
   isProd: env.NODE_ENV === 'production',
   /** Public URL of the site, used in email links. No trailing slash. */
-  siteUrl: (env.SITE_URL || 'http://localhost:5173').replace(/\/$/, ''),
+  siteUrl: (
+    env.SITE_URL ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    'http://localhost:5173'
+  ).replace(/\/$/, ''),
   // Vercel functions can only write to /tmp, which is wiped whenever the function restarts.
   dataDir: path.resolve(root, env.DATA_DIR || (env.VERCEL ? '/tmp/etno-data' : 'data')),
   distDir: path.join(root, 'dist'),

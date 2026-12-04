@@ -8,8 +8,14 @@ import { homeEventTile } from './events.js';
 
 export function intCard(x, withMeta) {
   const badge = x.type === 'interview' ? t('interview') : t('story');
-  return `<a class="card" href="${x.id ? '#int-' + x.id : '#lugje'}"><div class="ph" style="${bg(x.img)}"><span class="badge${withMeta ? ' lt' : ''}">${badge}</span></div>
-   <div class="tx"><h3>${L(x.t)}</h3>${withMeta ? `<div class="meta"><span>${svg('pin')}${t(x.loc)}</span><span>${lang === 'en' ? x.dateEn : x.date}</span></div>` : `<div class="sub">${L(x.s)}</div><div class="meta" style="margin-top:6px"><span>${svg('cal')}${lang === 'en' ? x.dateEn : x.date}</span></div>`}<span class="go">${svg('arr')}</span></div></a>`;
+  // Stories that are announced but not written yet: not a link, and no publish date.
+  const soon = !x.id;
+  const when = soon
+    ? `<span class="soon-tag">${lang === 'en' ? 'Coming soon' : 'Наскоро'}</span>`
+    : `${withMeta ? '' : svg('cal')}${lang === 'en' ? x.dateEn : x.date}`;
+  const tag = soon ? 'div' : 'a';
+  return `<${tag} class="card${soon ? ' is-soon' : ''}"${soon ? '' : ` href="#int-${x.id}"`}><div class="ph" style="${bg(x.img)}"><span class="badge${withMeta ? ' lt' : ''}">${badge}</span></div>
+   <div class="tx"><h3>${L(x.t)}</h3>${withMeta ? `<div class="meta"><span>${svg('pin')}${t(x.loc)}</span><span>${when}</span></div>` : `<div class="sub">${L(x.s)}</div><div class="meta" style="margin-top:6px"><span>${when}</span></div>`}${soon ? '' : `<span class="go">${svg('arr')}</span>`}</div></${tag}>`;
 }
 
 export function radioBar() {

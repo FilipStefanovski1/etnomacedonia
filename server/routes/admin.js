@@ -86,25 +86,25 @@ admin.post('/logout', (c) => {
 
 /* ---------- dashboard ---------- */
 
-const count = (sql) => db.prepare(sql).get().n;
+const count = async (sql) => Number((await db.get(sql)).n);
 
-admin.get('/', (c) => {
+admin.get('/', async (c) => {
   const s = [
     [
       '/admin/events?s=pending',
       'настани чекаат одобрување',
-      count("SELECT count(*) n FROM events WHERE status='pending'"),
+      await count("SELECT count(*) n FROM events WHERE status='pending'"),
     ],
-    ['/admin/messages', 'непрочитани пораки', count('SELECT count(*) n FROM messages WHERE is_read=0')],
+    ['/admin/messages', 'непрочитани пораки', await count('SELECT count(*) n FROM messages WHERE is_read=0')],
     [
       '/admin/reports',
       'отворени пријави за речникот',
-      count('SELECT count(*) n FROM reports WHERE resolved=0'),
+      await count('SELECT count(*) n FROM reports WHERE resolved=0'),
     ],
     [
       '/admin/subscribers',
       'активни претплатници',
-      count("SELECT count(*) n FROM subscribers WHERE status='active'"),
+      await count("SELECT count(*) n FROM subscribers WHERE status='active'"),
     ],
   ];
   return c.html(
@@ -119,9 +119,9 @@ admin.get('/', (c) => {
 
 const STATUS = { pending: 'Чекаат', approved: 'Објавени', rejected: 'Одбиени' };
 
-admin.get('/events', (c) => {
+admin.get('/events', async (c) => {
   const s = STATUS[c.req.query('s')] ? c.req.query('s') : 'pending';
-  const rows = db.prepare('SELECT * FROM events WHERE status = ? ORDER BY day').all(s);
+  const rows = await db.all('SELECT * FROM events WHERE status = ? ORDER BY day', s);
   const tabs = Object.entries(STATUS)
     .map(([k, l]) => `<a href="?s=${k}"${k === s ? ' aria-current="page"' : ''}>${l}</a>`)
     .join('');
@@ -149,15 +149,15 @@ admin.get('/events', (c) => {
 admin.post('/events/:id', async (c) => {
   const id = c.req.param('id');
   const { status } = await c.req.parseBody();
-  if (status === 'delete') db.prepare('DELETE FROM events WHERE id = ?').run(id);
-  else if (STATUS[status]) db.prepare('UPDATE events SET status = ? WHERE id = ?').run(status, id);
+  if (status === 'delete') await db.run('DELETE FROM events WHERE id = ?', id);
+  else if (STATUS[status]) await db.run('UPDATE events SET status = ? WHERE id = ?', status, id);
   return c.redirect(c.req.header('referer') || '/admin/events');
 });
 
 /* ---------- messages ---------- */
 
-admin.get('/messages', (c) => {
-  const rows = db.prepare('SELECT * FROM messages ORDER BY id DESC LIMIT 200').all();
+admin.get('/messages', async (c) => {
+  const rows = await db.all('SELECT * FROM messages ORDER BY id DESC LIMIT 200');
   const list = rows
     .map(
       (
@@ -170,15 +170,15 @@ admin.get('/messages', (c) => {
   return c.html(page('Пораки', `<h1>Пораки</h1>${list || '<p class="meta">Нема пораки.</p>'}`));
 });
 
-admin.post('/messages/:id', (c) => {
-  db.prepare('UPDATE messages SET is_read = 1 - is_read WHERE id = ?').run(Number(c.req.param('id')));
+admin.post('/messages/:id', async (c) => {
+  await db.run('UPDATE messages SET is_read = 1 - is_read WHERE id = ?', Number(c.req.param('id')));
   return c.redirect('/admin/messages');
 });
 
 /* ---------- dictionary reports ---------- */
 
-admin.get('/reports', (c) => {
-  const rows = db.prepare('SELECT * FROM reports ORDER BY resolved, id DESC LIMIT 300').all();
+admin.get('/reports', async (c) => {
+  const rows = await db.all('SELECT * FROM reports ORDER BY resolved, id DESC LIMIT 300');
   const list = rows
     .map(
       (
@@ -191,17 +191,15 @@ admin.get('/reports', (c) => {
   return c.html(page('Речник', `<h1>Пријави за речникот</h1>${list || '<p class="meta">Нема пријави.</p>'}`));
 });
 
-admin.post('/reports/:id', (c) => {
-  db.prepare('UPDATE reports SET resolved = 1 - resolved WHERE id = ?').run(Number(c.req.param('id')));
+admin.post('/reports/:id', async (c) => {
+  await db.run('UPDATE reports SET resolved = 1 - resolved WHERE id = ?', Number(c.req.param('id')));
   return c.redirect('/admin/reports');
 });
 
 /* ---------- newsletter ---------- */
 
-admin.get('/subscribers', (c) => {
-  const rows = db
-    .prepare('SELECT email, lang, status, created_at, confirmed_at FROM subscribers ORDER BY id DESC')
-    .all();
+admin.get('/subscribers', async (c) => {
+  const rows = await db.all('SELECT email, lang, status, created_at, confirmed_at FROM subscribers ORDER BY id DESC');
   const tr = rows
     .map(
       (r) =>
@@ -217,10 +215,8 @@ admin.get('/subscribers', (c) => {
   );
 });
 
-admin.get('/subscribers.csv', (c) => {
-  const rows = db
-    .prepare("SELECT email, lang, confirmed_at FROM subscribers WHERE status = 'active' ORDER BY email")
-    .all();
+admin.get('/subscribers.csv', async (c) => {
+  const rows = await db.all("SELECT email, lang, confirmed_at FROM subscribers WHERE status = 'active' ORDER BY email");
   const csv = [
     'email,lang,confirmed_at',
     ...rows.map((r) =>
