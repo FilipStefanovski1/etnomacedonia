@@ -20,7 +20,7 @@ Then open http://localhost:8000/#recept-kachamak
 
 - `index.html` — the whole site (HTML, CSS, JS)
 - `assets/img/`, `assets/audio/` — images and pronunciation audio
-- `img/rec/` — recipe photos (add: kachamak.jpg, babina-chorba.jpg, pashino-kofte.jpg, prilepski-shirden.jpg, shtipska-pastrmajlija.jpg, tavche-gravche.jpg, turli-tava.jpg, zelnik.jpg — credits are in `index.html`, Wikimedia Commons, CC BY-SA 4.0)
+- `img/rec/` — recipe photos from Wikimedia Commons (authors and licenses credited on each recipe page)
 - `img/int/` — interview photos (kitanoski.jpg, kitanoski-wide.jpg)
 
 ## Not working on GitHub Pages
