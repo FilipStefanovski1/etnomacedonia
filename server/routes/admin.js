@@ -1,9 +1,12 @@
 import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { getSignedCookie, setSignedCookie, deleteCookie } from 'hono/cookie';
-import { db } from '../db.js';
+import { db, now } from '../db.js';
 import { config } from '../config.js';
 import { escapeHtml as h, rateLimit } from '../lib/http.js';
+import { fetchPage, readEvent } from '../lib/fetchpage.js';
+import { checkAll, checkOne } from '../lib/watch.js';
+import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
 
 /** Editors' panel: messages, dictionary reports, event review, newsletter list. */
 export const admin = new Hono();
@@ -33,9 +36,14 @@ button.primary{background:var(--wine);color:#fff}form.inline{display:inline}
 .tabs{display:flex;gap:6px;margin:0 0 14px}.tabs a{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff}.tabs a[aria-current]{background:var(--ink);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stats a{display:block;text-decoration:none;color:inherit}.stats b{display:block;font-size:30px;color:var(--wine);font-family:Georgia,serif}
 input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;width:100%;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}.grid .w{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--muted)}label input,label select,label textarea{display:block;width:100%;margin-top:3px;font:15px/1.4 system-ui,sans-serif;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{min-height:90px;resize:vertical}.note{background:#fff8e6;border:1px solid #ecd9a8;border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px}.note ul{margin:4px 0 0;padding-left:18px}
+.warn{background:#fdecec;border-color:#e7b4b4;color:#7a1414}.import{display:flex;gap:8px}.import input{flex:1;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.added{margin:8px 0 0;padding-left:18px}.added li{margin:2px 0}.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line)}.badge.changed{background:var(--wine);color:#fff}.badge.error{background:#f3c1c1;color:#7a1414}
 table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:14px}
 </style></head><body>
-${nav ? `<header><b>Етно Македонија · админ</b><a href="/admin">Преглед</a><a href="/admin/events">Настани</a><a href="/admin/messages">Пораки</a><a href="/admin/reports">Речник</a><a href="/admin/subscribers">Билтен</a><form class="inline" method="post" action="/admin/logout"><button>Одјава</button></form></header>` : ''}
+${nav ? `<header><b>Етно Македонија · админ</b><a href="/admin">Преглед</a><a href="/admin/events">Настани</a><a href="/admin/watch">Следење</a><a href="/admin/messages">Пораки</a><a href="/admin/reports">Речник</a><a href="/admin/subscribers">Билтен</a><form class="inline" method="post" action="/admin/logout"><button>Одјава</button></form></header>` : ''}
 <main>${body}</main></body></html>`;
 
 /* ---------- auth ---------- */
@@ -95,6 +103,11 @@ admin.get('/', async (c) => {
       'настани чекаат одобрување',
       await count("SELECT count(*) n FROM events WHERE status='pending'"),
     ],
+    [
+      '/admin/watch',
+      'организации со нови објави',
+      await count("SELECT count(*) n FROM watch WHERE status='changed'"),
+    ],
     ['/admin/messages', 'непрочитани пораки', await count('SELECT count(*) n FROM messages WHERE is_read=0')],
     [
       '/admin/reports',
@@ -135,15 +148,185 @@ admin.get('/events', async (c) => {
         <div class="meta">${h(e.d)} ${h(e.from || '')}${e.to ? '–' + h(e.to) : ''} · ${h([t(e.venue), e.addr, t(e.city), e.st].filter(Boolean).join(', '))}</div>
         ${e.desc ? `<pre>${h(t(e.desc))}</pre>` : ''}
         <div class="meta">${e.org ? 'Организатор: ' + h(e.org) + ' · ' : ''}${e.url ? `<a href="${h(e.url)}" target="_blank" rel="noopener">${h(e.url)}</a> · ` : ''}${r.submitter_email ? 'Предложил: ' + h(r.submitter_email) : 'од сајтот'}</div>
-        <div class="row" style="margin-top:8px">${s !== 'approved' ? act('approved', 'Објави', true) : ''}${s !== 'rejected' ? act('rejected', 'Одбиј') : ''}${act('delete', 'Избриши')}</div></div>`;
+        <div class="row" style="margin-top:8px"><a class="btn" href="/admin/events/${encodeURIComponent(r.id)}/edit">Уреди</a>${s !== 'approved' ? act('approved', 'Објави', true) : ''}${s !== 'rejected' ? act('rejected', 'Одбиј') : ''}${act('delete', 'Избриши')}</div></div>`;
     })
     .join('');
   return c.html(
     page(
       'Настани',
-      `<h1>Настани</h1><nav class="tabs">${tabs}</nav>${list || '<p class="meta">Нема настани тука.</p>'}`,
+      `<h1>Настани</h1>${importBox()}<nav class="tabs">${tabs}</nav>${list || '<p class="meta">Нема настани тука.</p>'}`,
     ),
   );
+});
+
+/* ---------- import from a link, and the event editor ---------- */
+
+const importBox = (val = '') => `<form class="card import" method="post" action="/admin/import">
+  <input type="url" name="url" required placeholder="Залепете линк: TryBooking, Humanitix, Eventbrite, Facebook, сајт на клуб или црква…" value="${h(val)}" aria-label="Линк до настанот">
+  <button class="primary">Увези</button><a class="btn" href="/admin/events/new">Внеси рачно</a></form>`;
+
+const T = (v, k = 'mk') => (typeof v === 'string' ? v : v?.[k] || '');
+
+function eventForm(e = {}, { id = '', notes = [], warn = '', error = '', dupe = '' } = {}) {
+  const sel = (name, opts, cur) =>
+    `<select name="${name}">${opts.map(([v, l]) => `<option value="${h(v)}"${v === cur ? ' selected' : ''}>${h(l)}</option>`).join('')}</select>`;
+  const inp = (name, label, val, attrs = '') =>
+    `<label>${label}<input name="${name}" value="${h(val ?? '')}" ${attrs}></label>`;
+  return `${error ? `<div class="note warn">${h(error)}</div>` : ''}
+  ${warn ? `<div class="note warn"><b>Внимание.</b> ${h(warn)}</div>` : ''}
+  ${dupe ? `<div class="note warn">Настан со истиот линк веќе постои: <a href="/admin/events/${encodeURIComponent(dupe)}/edit">отвори го</a>.</div>` : ''}
+  ${notes.length ? `<div class="note"><b>Проверете пред да зачувате:</b><ul>${notes.map((n) => `<li>${h(n)}</li>`).join('')}</ul></div>` : ''}
+  <form class="card" method="post" action="/admin/save-event"><input type="hidden" name="id" value="${h(id)}">
+  <div class="grid">
+    ${inp('t_mk', 'Наслов (македонски)', T(e.t), 'class="w" maxlength="140"')}
+    ${inp('t_en', 'Наслов (англиски)', T(e.t, 'en'), 'maxlength="140"')}
+    ${inp('d', 'Датум', e.d, 'type="date" required')}
+    ${inp('from', 'Почеток', e.from, 'type="time"')}
+    ${inp('to', 'Крај', e.to, 'type="time"')}
+    <label>Држава / сојуз${sel('st', [['', '—'], ...Object.keys(EV_ST).map((k) => [k, k])], e.st || '')}</label>
+    <label>Категорија${sel(
+      'cat',
+      Object.entries(EV_CATS).map(([k, v]) => [k, v.mk]),
+      (e.cats || [])[0] || 'zaednica',
+    )}</label>
+    ${inp('venue', 'Место', T(e.venue), 'maxlength="140"')}
+    ${inp('addr', 'Адреса', e.addr, 'maxlength="200"')}
+    ${inp('city_mk', 'Град (македонски)', T(e.city), 'maxlength="80"')}
+    ${inp('city_en', 'Град (англиски)', T(e.city, 'en'), 'maxlength="80"')}
+    ${inp('org', 'Организатор', e.org, 'maxlength="140"')}
+    ${inp('url', 'Линк', e.url, 'type="url" maxlength="300"')}
+    <label class="w">Опис (македонски)<textarea name="desc_mk" maxlength="1000">${h(T(e.desc))}</textarea></label>
+    <label class="w">Опис (англиски)<textarea name="desc_en" maxlength="1000">${h(T(e.desc, 'en'))}</textarea></label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="primary" name="status" value="approved">Објави</button>
+  <button name="status" value="pending">Зачувај како нацрт</button><a class="btn" href="/admin/events">Откажи</a></div></form>`;
+}
+
+admin.post('/import', rateLimit({ windowMs: 60_000, max: 20 }), async (c) => {
+  const { url } = await c.req.parseBody();
+  let draft;
+  let error = '';
+  try {
+    const page = await fetchPage(url);
+    draft = readEvent(page.html, page.url);
+  } catch (err) {
+    error = `Не успеав да ја прочитам страницата (${err.name === 'TimeoutError' ? 'не одговори навреме' : err.message}). Многу сајтови, како Facebook, не дозволуваат автоматско читање: пополнете ги полињата рачно.`;
+    draft = { url: String(url || ''), notes: [] };
+  }
+  const dupe =
+    draft.url &&
+    (await db.get('SELECT id FROM events WHERE data LIKE ?', `%"url":"${draft.url.replace(/[%_"]/g, '')}"%`))
+      ?.id;
+  const e = {
+    t: { mk: draft.title || '', en: draft.title || '' },
+    desc: { mk: draft.desc || '', en: draft.desc || '' },
+    d: draft.date,
+    from: draft.from,
+    to: draft.to,
+    st: draft.st,
+    cats: [draft.cat || 'zaednica'],
+    venue: draft.venue,
+    addr: draft.addr,
+    city: { mk: draft.city || '', en: draft.city || '' },
+    org: draft.org,
+    url: draft.url,
+  };
+  const notes = [
+    ...(draft.notes || []),
+    ...(draft.title ? ['Насловот и описот се копирани од страницата: преведете ги на македонски.'] : []),
+  ];
+  return c.html(
+    page(
+      'Увоз',
+      `<h1>Нов настан од линк</h1>${importBox(draft.url)}${eventForm(e, { notes, warn: draft.warn, error, dupe })}`,
+    ),
+  );
+});
+
+admin.get('/events/new', (c) =>
+  c.html(page('Нов настан', `<h1>Нов настан</h1>${eventForm({ cats: ['zaednica'] })}`)),
+);
+
+admin.get('/events/:id/edit', async (c) => {
+  const row = await db.get('SELECT * FROM events WHERE id = ?', c.req.param('id'));
+  if (!row) return c.redirect('/admin/events');
+  return c.html(
+    page('Уреди настан', `<h1>Уреди настан</h1>${eventForm(JSON.parse(row.data), { id: row.id })}`),
+  );
+});
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+admin.post('/save-event', async (c) => {
+  const b = await c.req.parseBody();
+  const f = (k, max = 300) => (typeof b[k] === 'string' ? b[k].trim().slice(0, max) : '');
+  const pair = (mk, en, max) => {
+    const m = f(mk, max);
+    const e = f(en, max);
+    return m || e ? { mk: m || e, en: e || m } : undefined;
+  };
+  const t = pair('t_mk', 't_en', 140);
+  const d = f('d', 10);
+  const from = f('from', 5);
+  const to = f('to', 5);
+  const url = f('url');
+  const errors = [
+    !t && 'Внесете наслов.',
+    !DATE_RE.test(d) && 'Внесете датум.',
+    ((from && !TIME_RE.test(from)) || (to && !TIME_RE.test(to))) && 'Времето не е во ред.',
+    url && !/^https?:\/\//i.test(url) && 'Линкот мора да почнува со http:// или https://.',
+  ].filter(Boolean);
+  let id = f('id', 120);
+  const existing = id ? await db.get('SELECT id FROM events WHERE id = ?', id) : null;
+  if (!existing) {
+    const slug = (t?.en || t?.mk || 'event')
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[^\p{L}\p{N}]+/gu, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 40);
+    id = `${slug || 'event'}-${d}-${crypto.randomBytes(3).toString('hex')}`;
+  }
+  const ev = {
+    id,
+    d,
+    from: from || undefined,
+    to: to || undefined,
+    st: EV_ST[f('st', 5)] ? f('st', 5) : undefined,
+    cats: EV_CATS[f('cat', 30)] ? [f('cat', 30)] : ['zaednica'],
+    t,
+    desc: pair('desc_mk', 'desc_en', 1000),
+    venue: f('venue', 140) || undefined,
+    addr: f('addr', 200) || undefined,
+    city: pair('city_mk', 'city_en', 80),
+    org: f('org', 140) || undefined,
+    url: url || undefined,
+  };
+  if (errors.length)
+    return c.html(
+      page('Настан', `<h1>Настан</h1>${eventForm(ev, { id: existing ? id : '', error: errors.join(' ') })}`),
+      400,
+    );
+  const status = b.status === 'approved' ? 'approved' : 'pending';
+  if (existing)
+    await db.run(
+      'UPDATE events SET day = ?, data = ?, status = ? WHERE id = ?',
+      d,
+      JSON.stringify(ev),
+      status,
+      id,
+    );
+  else
+    await db.run(
+      'INSERT INTO events (id, day, data, status, created_at) VALUES (?, ?, ?, ?, ?)',
+      id,
+      d,
+      JSON.stringify(ev),
+      status,
+      now(),
+    );
+  return c.redirect(`/admin/events?s=${status}`);
 });
 
 admin.post('/events/:id', async (c) => {
@@ -152,6 +335,92 @@ admin.post('/events/:id', async (c) => {
   if (status === 'delete') await db.run('DELETE FROM events WHERE id = ?', id);
   else if (STATUS[status]) await db.run('UPDATE events SET status = ? WHERE id = ?', status, id);
   return c.redirect(c.req.header('referer') || '/admin/events');
+});
+
+/* ---------- watchlist ---------- */
+
+const W_STATUS = { new: 'уште непроверена', ok: 'без промени', changed: 'нови објави', error: 'грешка' };
+
+admin.get('/watch', async (c) => {
+  const rows = await db.all(
+    "SELECT id, url, label, added, status, error, checked_at, changed_at FROM watch ORDER BY CASE status WHEN 'changed' THEN 0 WHEN 'error' THEN 1 ELSE 2 END, label",
+  );
+  const list = rows
+    .map((r) => {
+      const added = r.status === 'changed' && r.added ? JSON.parse(r.added) : [];
+      return `<div class="card${r.status === 'ok' ? '' : ''}">
+      <div class="row"><b>${h(r.label)}</b><span class="badge ${r.status}">${W_STATUS[r.status]}</span></div>
+      <div class="meta"><a href="${h(r.url)}" target="_blank" rel="noopener">${h(r.url)}</a>${r.checked_at ? ' · проверено ' + h(r.checked_at) + ' UTC' : ''}${r.error ? ' · ' + h(r.error) : ''}</div>
+      ${added.length ? `<div class="meta" style="margin-top:8px">Нов текст на страницата:</div><ul class="added">${added.map((l) => `<li>${h(l.slice(0, 220))}</li>`).join('')}</ul>` : ''}
+      <div class="row" style="margin-top:8px">
+        ${r.status === 'changed' ? `<form class="inline" method="post" action="/admin/import"><input type="hidden" name="url" value="${h(r.url)}"><button class="primary">Увези настан од страницата</button></form><form class="inline" method="post" action="/admin/watch/${r.id}/seen"><button>Прегледано</button></form>` : ''}
+        <form class="inline" method="post" action="/admin/watch/${r.id}/check"><button>Провери сега</button></form>
+        <form class="inline" method="post" action="/admin/watch/${r.id}/delete" onsubmit="return confirm('Да се отстрани од следење?')"><button>Отстрани</button></form>
+      </div></div>`;
+    })
+    .join('');
+  const msg = c.req.query('m');
+  return c.html(
+    page(
+      'Следење',
+      `<h1>Следење на организации</h1>
+      <p class="meta">Секоја недела ги проверуваме овие страници. Кога ќе се појави нов текст, ја означуваме страницата и ви го покажуваме новото, за да го увезете настанот.</p>
+      ${msg ? `<div class="note">${h(msg)}</div>` : ''}
+      <form class="card import" method="post" action="/admin/watch"><input type="url" name="url" required placeholder="Линк до страница со настани на клуб, црква, училиште…" aria-label="Линк"><input name="label" required placeholder="Име на организацијата" aria-label="Име" style="max-width:260px"><button class="primary">Додај</button></form>
+      <form method="post" action="/admin/watch/run" style="margin:0 0 14px"><button>Провери ги сите сега</button></form>
+      ${list || '<p class="meta">Нема страници за следење.</p>'}`,
+    ),
+  );
+});
+
+admin.post('/watch', async (c) => {
+  const b = await c.req.parseBody();
+  const url = typeof b.url === 'string' ? b.url.trim().slice(0, 300) : '';
+  const label = typeof b.label === 'string' ? b.label.trim().slice(0, 120) : '';
+  if (!/^https?:\/\//i.test(url) || !label)
+    return c.redirect('/admin/watch?m=' + encodeURIComponent('Внесете линк и име.'));
+  await db.run(
+    'INSERT INTO watch (url, label, created_at) VALUES (?, ?, ?) ON CONFLICT (url) DO NOTHING',
+    url,
+    label,
+    now(),
+  );
+  const row = await db.get('SELECT * FROM watch WHERE url = ?', url);
+  const r = await checkOne(row);
+  return c.redirect(
+    '/admin/watch?m=' +
+      encodeURIComponent(
+        r === 'error'
+          ? 'Додадено, но страницата не се отвора засега.'
+          : 'Додадено. Од следната проверка ќе ги гледаме промените.',
+      ),
+  );
+});
+
+admin.post('/watch/run', rateLimit({ windowMs: 60_000, max: 3 }), async (c) => {
+  const r = await checkAll();
+  return c.redirect(
+    '/admin/watch?m=' +
+      encodeURIComponent(
+        `Проверено: ${r.changed} со нови објави, ${r.unchanged + r.first} без промени, ${r.error} со грешка.`,
+      ),
+  );
+});
+
+admin.post('/watch/:id/check', async (c) => {
+  const row = await db.get('SELECT * FROM watch WHERE id = ?', Number(c.req.param('id')));
+  if (row) await checkOne(row);
+  return c.redirect('/admin/watch');
+});
+
+admin.post('/watch/:id/seen', async (c) => {
+  await db.run("UPDATE watch SET status='ok', added=NULL WHERE id = ?", Number(c.req.param('id')));
+  return c.redirect('/admin/watch');
+});
+
+admin.post('/watch/:id/delete', async (c) => {
+  await db.run('DELETE FROM watch WHERE id = ?', Number(c.req.param('id')));
+  return c.redirect('/admin/watch');
 });
 
 /* ---------- messages ---------- */
@@ -199,7 +468,9 @@ admin.post('/reports/:id', async (c) => {
 /* ---------- newsletter ---------- */
 
 admin.get('/subscribers', async (c) => {
-  const rows = await db.all('SELECT email, lang, status, created_at, confirmed_at FROM subscribers ORDER BY id DESC');
+  const rows = await db.all(
+    'SELECT email, lang, status, created_at, confirmed_at FROM subscribers ORDER BY id DESC',
+  );
   const tr = rows
     .map(
       (r) =>
@@ -216,7 +487,9 @@ admin.get('/subscribers', async (c) => {
 });
 
 admin.get('/subscribers.csv', async (c) => {
-  const rows = await db.all("SELECT email, lang, confirmed_at FROM subscribers WHERE status = 'active' ORDER BY email");
+  const rows = await db.all(
+    "SELECT email, lang, confirmed_at FROM subscribers WHERE status = 'active' ORDER BY email",
+  );
   const csv = [
     'email,lang,confirmed_at',
     ...rows.map((r) =>

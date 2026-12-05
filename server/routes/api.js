@@ -6,6 +6,7 @@ import { sendMail, notifyEditors, mailEnabled } from '../lib/mail.js';
 import { calendar } from '../lib/ics.js';
 import { field, isEmail, langOf, ok, fail, isBot, rateLimit, escapeHtml } from '../lib/http.js';
 import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
+import { checkAll } from '../lib/watch.js';
 
 export const api = new Hono();
 
@@ -44,7 +45,14 @@ api.post('/subscribe', formLimit, async (c) => {
   // consent on the form counts as the confirmation. With SMTP configured it is double opt-in.
   const status = mailEnabled ? 'pending' : 'active';
   const confirmed = mailEnabled ? null : now();
-  if (row) await db.run('UPDATE subscribers SET status = ?, lang = ?, confirmed_at = ? WHERE email = ?', status, lang, confirmed, email);
+  if (row)
+    await db.run(
+      'UPDATE subscribers SET status = ?, lang = ?, confirmed_at = ? WHERE email = ?',
+      status,
+      lang,
+      confirmed,
+      email,
+    );
   else
     await db.run(
       'INSERT INTO subscribers (email, lang, token, status, created_at, confirmed_at) VALUES (?, ?, ?, ?, ?, ?)',
@@ -156,7 +164,9 @@ api.post('/report', formLimit, async (c) => {
 /* ---------- events ---------- */
 
 const approved = async () =>
-  (await db.all("SELECT data FROM events WHERE status = 'approved' ORDER BY day")).map((r) => JSON.parse(r.data));
+  (await db.all("SELECT data FROM events WHERE status = 'approved' ORDER BY day")).map((r) =>
+    JSON.parse(r.data),
+  );
 
 api.get('/events', async (c) => {
   c.header('Cache-Control', 'public, max-age=300');
@@ -235,6 +245,18 @@ api.get('/events/:file', async (c) => {
   c.header('Content-Type', 'text/calendar; charset=utf-8');
   c.header('Content-Disposition', `attachment; filename="${id}.ics"`);
   return c.body(calendar([e], config.siteUrl));
+});
+
+/* ---------- weekly watchlist check (Vercel Cron) ---------- */
+
+api.get('/cron/watch', async (c) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return fail(c, 'cron_disabled', 503);
+  const auth = c.req.header('authorization') || '';
+  const a = crypto.createHash('sha256').update(auth).digest();
+  const b = crypto.createHash('sha256').update(`Bearer ${secret}`).digest();
+  if (!crypto.timingSafeEqual(a, b)) return fail(c, 'unauthorized', 401);
+  return ok(c, await checkAll());
 });
 
 api.notFound((c) => fail(c, 'not_found', 404));

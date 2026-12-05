@@ -55,7 +55,30 @@ const SCHEMA = (pg) => `
     created_at      TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS events_status_day ON events(status, day);
+  CREATE TABLE IF NOT EXISTS watch (
+    id         ${pg ? 'SERIAL' : 'INTEGER'} PRIMARY KEY,
+    url        TEXT NOT NULL UNIQUE,
+    label      TEXT NOT NULL,
+    hash       TEXT,
+    body       TEXT,
+    added      TEXT,
+    status     TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','ok','changed','error')),
+    error      TEXT,
+    checked_at TEXT,
+    changed_at TEXT,
+    created_at TEXT NOT NULL
+  );
 `;
+
+/** Pages of diaspora organisations that post events but publish no feed. Editors can add more. */
+const SEED_WATCH = [
+  ['https://moya.org.au/events/', 'MOYA, Мелбурн'],
+  ['https://www.macedonia2025.com/en/events', 'Macedonia2025'],
+  ['https://macedonianhistory.ca/', 'Канадско македонско историско друштво'],
+  ['https://stnedela.org/', 'Црква Св. Недела, Дурам (Канада)'],
+  ['https://umdiaspora.org/', 'Обединета македонска дијаспора'],
+  ['https://www.sbs.com.au/language/macedonian/mk', 'СБС на македонски'],
+];
 
 async function postgres(url) {
   const { neon } = await import('@neondatabase/serverless');
@@ -71,7 +94,11 @@ async function postgres(url) {
     get: async (q, ...p) => (await exec(q, p)).rows[0],
     run: async (q, ...p) => ({ changes: (await exec(q, p)).rowCount ?? 0 }),
     script: async (s) => {
-      for (const stmt of s.split(';').map((x) => x.trim()).filter(Boolean)) await sql.query(stmt);
+      for (const stmt of s
+        .split(';')
+        .map((x) => x.trim())
+        .filter(Boolean))
+        await sql.query(stmt);
     },
   };
 }
@@ -107,6 +134,15 @@ async function open() {
       );
     console.log(`[db] seeded ${SEED_EVENTS.length} events`);
   }
+  const w = await d.get('SELECT count(*) AS n FROM watch');
+  if (Number(w.n) === 0)
+    for (const [url, label] of SEED_WATCH)
+      await d.run(
+        'INSERT INTO watch (url, label, created_at) VALUES (?, ?, ?) ON CONFLICT (url) DO NOTHING',
+        url,
+        label,
+        now(),
+      );
   console.log(`[db] using ${d.kind}`);
   return d;
 }
