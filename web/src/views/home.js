@@ -1,11 +1,17 @@
-import { HERO, INT } from '../data/articles.js';
+import { INT } from '../data/articles.js';
+import { FASTL, KMON } from '../data/church.js';
 import { cr } from '../data/credits.js';
+import { WOTDG } from '../data/dictionary.js';
 import { IMG } from '../data/images.js';
-import { L, lang, sec, t } from '../lib/i18n.js';
-import { bg, svg } from '../lib/util.js';
-import { homeFeastLine } from './calendar.js';
-import { wotdLine } from './dictionary.js';
-import { homeEventTile } from './events.js';
+import { HEROES } from '../data/kids.js';
+import { REC } from '../data/recipes.js';
+import { L, lang, t } from '../lib/i18n.js';
+import { bg, esc, svg } from '../lib/util.js';
+import { DAY, dayRows, fastOf, homeFeastLine, shortFeast, todayUTC } from './calendar.js';
+import { wotd } from './dictionary.js';
+import { evMon, evNext, evT, LS } from './events.js';
+import { sayBtn } from './flashcards.js';
+import { HERO_C } from './kids.js';
 
 export function intCard(x, withMeta) {
   const badge = x.type === 'interview' ? t('interview') : t('story');
@@ -33,61 +39,125 @@ export function radioBar() {
   </div></div>`;
 }
 
-export function home() {
-  const cats = [
-    ['zivot', 'c_food', { mk: 'Рецепт на неделата: тавче гравче', en: 'Recipe of the week: tavče gravče' }],
-    ['detsko', 'c_kids', { mk: 'Нови авантури со нашите херои', en: 'New adventures with our heroes' }],
-    [
-      'kultura',
-      'c_costume',
-      { mk: 'Приказната зад македонските носии', en: 'The story behind Macedonian costumes' },
-    ],
-    [
-      'lugje',
-      'c_people',
-      { mk: 'Наши луѓе во Австралија: животни приказни', en: 'Our people in Australia: life stories' },
-    ],
-    [
-      'religija',
-      'c_church',
-      {
-        mk: 'Манастирите во Македонија',
-        en: 'The monasteries of Macedonia',
-      },
-    ],
-    ['recnik', 'c_dict', null],
+/* ---------- home: a daily dashboard ---------- */
+
+const DOW = {
+  mk: ['Недела', 'Понеделник', 'Вторник', 'Среда', 'Четврток', 'Петок', 'Сабота'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+};
+
+function greeting(en) {
+  const h = new Date().getHours();
+  if (h < 11) return en ? 'Good morning' : 'Добро утро';
+  if (h < 18) return en ? 'Good afternoon' : 'Добар ден';
+  return en ? 'Good evening' : 'Добра вечер';
+}
+
+const monthName = (m) => L(KMON)[m].toLowerCase();
+
+function todayHead(en) {
+  const td = todayUTC(),
+    d = new Date(td),
+    jul = new Date(td - 13 * DAY),
+    { fs } = dayRows(td),
+    main = fs.find((f) => f.lvl === 'great' || f.lvl === 'red') || fs.find((f) => f.lvl === 'saint' || f.lvl === 'zad'),
+    fast = fastOf(td);
+  const date = `${DOW[en ? 'en' : 'mk'][d.getUTCDay()]}, ${d.getUTCDate()} ${monthName(d.getUTCMonth())} ${d.getUTCFullYear()}`;
+  const church = `${en ? 'Church calendar' : 'Црковен календар'}: ${jul.getUTCDate()} ${monthName(jul.getUTCMonth())}`;
+  const chips = [
+    main ? `<a class="tchip feast" href="#kalendar">${svg('church')}${esc(shortFeast(L(main)))}</a>` : '',
+    `<a class="tchip ${fast === 'fast' ? 'fast' : ''}" href="#kalendar">${svg('cal')}${L(FASTL[fast] || FASTL.free)}</a>`,
+  ].join('');
+  const quick = [
+    ['#kalendar', 'cal', en ? 'Calendar' : 'Календар'],
+    ['#recnik', 'abc', en ? 'Dictionary' : 'Речник'],
+    ['#zivot', 'pot', en ? 'Recipes' : 'Рецепти'],
+    ['#nastani', 'people', en ? 'Events' : 'Настани'],
+    ['#detsko', 'heart', en ? "Kids' corner" : 'Детско катче'],
   ];
-  return `
-  <section class="hero">
-    ${HERO.slice(0, 1)
+  return `<section class="today-head"><div class="wrap th-in">
+    <div class="th-tx">
+      <p class="th-date">${date}<span>${church}</span></p>
+      <h1 class="th-h">${greeting(en)}</h1>
+      <p class="th-lead">${en ? 'Culture, people and stories of Macedonians in Australia and around the world, close to home every day.' : 'Култура, луѓе и приказни на Македонците во Австралија и светот, секој ден блиску до дома.'}</p>
+      <div class="th-chips">${chips}</div>
+      <button type="button" class="th-search" data-open-search>${svg('search')}<span>${en ? 'What are you looking for? A recipe, a word, a feast…' : 'Што барате? Рецепт, збор, празник…'}</span><kbd>/</kbd></button>
+      <nav class="th-quick" aria-label="${en ? 'Quick links' : 'Брзи врски'}">${quick.map(([h, i, l]) => `<a href="${h}">${svg(i)}<span>${l}</span></a>`).join('')}</nav>
+    </div>
+    <figure class="th-ph"><img src="${IMG.h_kaneo_full}" alt="${en ? 'The church of St John at Kaneo above Lake Ohrid' : 'Црквата Св. Јован Канео над Охридското Езеро'}" fetchpriority="high"><figcaption>${en ? 'St John at Kaneo, Ohrid' : 'Св. Јован Канео, Охрид'}<span>${en ? 'Photo: kallerna, CC BY-SA 4.0' : 'Фото: Калерна, CC BY-SA 4.0'}</span></figcaption></figure>
+  </div></section>`;
+}
+
+function widgets(en) {
+  const w = wotd(),
+    g = WOTDG[w];
+  const r = REC.find((x) => x.id === 'tavche-gravche') || REC[0];
+  const ev = evNext();
+  const evCard = ev
+    ? (() => {
+        const t = evT(ev);
+        return `<a class="wg wg-ev" href="#nastani"><div class="wg-top"><span class="wg-k">${svg('people')}${en ? 'Next event' : 'Следен настан'}</span></div>
+          <div class="ev-row"><span class="ev-date"><b>${new Date(t).getUTCDate()}</b><i>${evMon(t, 1)}</i></span><p class="wg-t">${esc(LS(ev.t))}</p></div>
+          <p class="wg-s">${esc(LS(ev.city))}</p><span class="wg-go">${en ? 'All events' : 'Сите настани'} ${svg('arr')}</span></a>`;
+      })()
+    : `<a class="wg wg-ev" href="#nastani"><div class="wg-top"><span class="wg-k">${svg('people')}${en ? 'Events' : 'Настани'}</span></div>
+        <p class="wg-t">${en ? 'Know of a dance, dinner or church fête?' : 'Знаете забава, вечера или црковен собир?'}</p>
+        <p class="wg-s">${en ? 'Suggest it and we will add it to the calendar for the whole community.' : 'Предложете го и ќе го додадеме во календарот за целата заедница.'}</p>
+        <span class="wg-go">${en ? 'Suggest an event' : 'Предложи настан'} ${svg('arr')}</span></a>`;
+  return `<section class="wrap blk dash" aria-labelledby="dash-h">
+    <div class="shead"><h2 id="dash-h">${en ? 'Today for you' : 'Денес за вас'}</h2><span class="rule"></span></div>
+    <div class="wgrid">
+      <a class="wg wg-feast" href="#kalendar"><div class="wg-ic" style="${bg('saint')}" role="img" aria-label="${en ? 'Icon of St Clement of Ohrid' : 'Икона на Св. Климент Охридски'}"></div>
+        <div><span class="wg-k">${svg('church')}${en ? 'Church calendar' : 'Црковен календар'}</span><p class="wg-t">${homeFeastLine()}</p><span class="wg-go">${en ? 'Open the calendar' : 'Отвори го календарот'} ${svg('arr')}</span></div></a>
+      <div class="wg wg-word"><div class="wg-top"><span class="wg-k">${svg('abc')}${en ? 'Word of the day' : 'Збор на денот'}</span></div>
+        <p class="ww" lang="mk">${esc(w)}</p><p class="wg-s">${esc(g[0])}</p>
+        <div class="ww-act">${sayBtn(w)}</div>
+        <a class="wg-go" href="#recnik">${en ? 'Open the dictionary' : 'Отвори го речникот'} ${svg('arr')}</a></div>
+      <a class="wg wg-rec" href="#recept-${r.id}"><div class="wg-ph" style="${bg('c_food')}">${cr('c_food')}</div>
+        <div class="wg-body"><span class="wg-k">${svg('pot')}${en ? 'Recipe of the week' : 'Рецепт на неделата'}</span><p class="wg-t">${esc(L(r.t))}</p><p class="wg-s">${esc(L(r.region))}</p></div></a>
+      ${evCard}
+    </div></section>`;
+}
+
+function explore(en) {
+  const sp = [
+    ['#lugje', 'book', 'c_people', en ? 'Stories' : 'Приказни', en ? 'Interviews, life stories, culture and tradition' : 'Интервјуа, животни приказни, култура и традиција'],
+    ['#zivot', 'pot', 'c_food', en ? 'Kitchen' : 'Кујна', en ? `${REC.length} family recipes, step by step` : `${REC.length} семејни рецепти, чекор по чекор`],
+    ['#religija', 'church', 'c_church', en ? 'Faith' : 'Вера', en ? 'Church calendar, prayer book and parishes' : 'Црковен календар, молитвеник и парохии'],
+    ['#recnik', 'abc', 'c_kids', en ? 'Learn' : 'Учи', en ? 'Dictionary with sound, kids’ corner and cards' : 'Речник со изговор, детско катче и картички'],
+    ['#nastani', 'people', 'dancers', en ? 'Community' : 'Заедница', en ? 'Events, embassy and consulates, radio' : 'Настани, амбасада и конзулати, радио'],
+  ];
+  return `<section class="wrap blk" aria-labelledby="ex-h">
+    <div class="shead"><h2 id="ex-h">${en ? 'Explore' : 'Истражи'}</h2><span class="rule"></span></div>
+    <div class="xgrid">${sp
       .map(
-        (
-          h,
-          i,
-        ) => `<div class="slide" data-slide="${i}">${h.fit ? `<div class="bg fit"><img src="${IMG[h.img]}" alt=""></div>` : `<div class="bg" style="${bg(h.img)}"></div>`}${h.credit ? `<span class="hcredit">${L(h.credit)}</span>` : ''}
-      <div class="wrap"><h1>${L(h.h)}</h1><p class="lead">${L(h.p)}</p>
-      <a class="btn" href="${h.href}">${t('more')} ${svg('arr', 'arr')}</a></div></div>`,
+        ([h, ic, im, t, d]) =>
+          `<a class="xt" href="${h}"><div class="xt-ph" style="${bg(im)}">${cr(im)}</div><div class="xt-tx"><span class="itile">${svg(ic)}</span><span class="xt-w"><b>${t}</b><span>${d}</span></span>${svg('chev', 'xt-c')}</div></a>`,
       )
-      .join('')}
-  </section>
-  <section class="wrap today" aria-label="${lang === 'en' ? 'This week' : 'Оваа недела'}">
-  <div class="strip">
-    <a class="tile" href="#kalendar">${svg('cal')}<div class="tx"><h3>${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h3><p>${homeFeastLine()}</p></div><img src="${IMG.saint}" alt=""></a>
-    ${homeEventTile()}
-    <a class="tile" href="#ambasada">${svg('embassy')}<div class="tx"><h3>${lang === 'en' ? 'Embassy and consulates' : 'Амбасада и конзулати'}</h3><p>${lang === 'en' ? 'Canberra, Melbourne, Sydney and Perth: contacts and consular services' : 'Канбера, Мелбурн, Сиднеј и Перт: контакти и конзуларни услуги'}</p></div>${svg('arr', 'arr')}</a>
-  </div>
-  </section>
+      .join('')}</div></section>`;
+}
+
+function kidsBand(en) {
+  return `<section class="wrap blk"><a class="kband" href="#detsko">
+    <div class="kb-tx"><h2>${en ? 'For the little ones' : 'За најмалите'}</h2>
+      <p>${en ? 'Four heroes from Australia teach Macedonian words, the alphabet and stories to read together.' : 'Четири херои од Австралија учат македонски зборови, азбука и приказни за читање заедно.'}</p>
+      <span class="kb-go">${en ? "Open the kids' corner" : 'Отвори го детското катче'} ${svg('arr')}</span></div>
+    <div class="kb-heroes">${HEROES.map((h) => `<span class="kb-h" style="--kc:${HERO_C[h.id]}"><span class="kb-av" style="${bg(h.img)}"></span><b>${L(h.name)}</b></span>`).join('')}</div>
+  </a></section>`;
+}
+
+export function home() {
+  const en = lang === 'en';
+  return `${todayHead(en)}
+  ${widgets(en)}
+  ${explore(en)}
   <section class="blk wrap">
-    <div class="shead"><h2>${lang === 'en' ? 'Sections' : 'Рубрики'}</h2><span class="rule"></span></div>
-    <div class="grid6">${cats.map(([id, im, p]) => `<a class="cat" href="#${id}"><div class="ph" style="${bg(im)}">${cr(im)}</div><div class="tx"><h3>${L(sec(id))} ${svg('arr')}</h3><p${p ? '' : ' class="wotd"'}>${p ? L(p) : wotdLine()}</p></div></a>`).join('')}</div>
-  </section>
-  <section class="blk wrap">
-    <div class="shead"><h2>${t('interviews')}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
+    <div class="shead"><h2>${en ? 'Stories from our community' : 'Приказни од нашата заедница'}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
     <div class="grid3">${INT.slice(0, 3)
       .map((x) => intCard({ ...x, type: 'interview' }, false))
       .join('')}</div>
   </section>
-  ${radioBar()}
+  ${kidsBand(en)}
 `;
 }
 

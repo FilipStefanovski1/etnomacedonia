@@ -32,11 +32,14 @@ bindSearchKeys();
 
 document.getElementById('btn-menu').onclick = () => drawer(true);
 
-document.getElementById('drawerlist').addEventListener('click', (e) => {
+document.addEventListener('click', (e) => {
   if (e.target.closest('[data-open-search]')) {
     drawer(false);
     openSearch(true);
-  } else if (e.target.closest('a')) drawer(false);
+  }
+});
+document.getElementById('drawerlist').addEventListener('click', (e) => {
+  if (e.target.closest('a')) drawer(false);
 });
 
 document.getElementById('btn-close').onclick = () => drawer(false);
