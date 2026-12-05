@@ -6,6 +6,7 @@ import { config } from '../config.js';
 import { escapeHtml as h, rateLimit } from '../lib/http.js';
 import { fetchPage, readEvent } from '../lib/fetchpage.js';
 import { checkAll, checkOne } from '../lib/watch.js';
+import { mailEnabled, sendMail } from '../lib/mail.js';
 import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
 
 /** Editors' panel: messages, dictionary reports, event review, newsletter list. */
@@ -123,9 +124,37 @@ admin.get('/', async (c) => {
   return c.html(
     page(
       'Преглед',
-      `<h1>Преглед</h1><div class="stats">${s.map(([u, l, n]) => `<a class="card" href="${u}"><b>${n}</b>${l}</a>`).join('')}</div>`,
+      `<h1>Преглед</h1><div class="stats">${s.map(([u, l, n]) => `<a class="card" href="${u}"><b>${n}</b>${l}</a>`).join('')}</div>${mailCard(c.req.query('m'), c.req.query('err'))}`,
     ),
   );
+});
+
+/** Where editor emails go, and a button that proves they arrive. */
+function mailCard(msg, err) {
+  const { mail } = config;
+  const state = !mailEnabled
+    ? 'Е-поштата не е поставена: известувањата само се запишуваат во логот. Поставете SMTP_HOST, SMTP_USER и SMTP_PASS.'
+    : !mail.notify
+      ? 'SMTP е поставен, но NOTIFY_EMAIL е празно, па известувања не се праќаат.'
+      : `Известувањата одат на <b>${h(mail.notify)}</b>, испратени од ${h(mail.from)}.`;
+  return `<div class="card" style="margin-top:16px"><h2 style="margin:0 0 6px;font-size:1.05rem">Е-пошта</h2><p class="meta" style="margin:0 0 10px">${state}</p>
+  ${msg ? `<div class="note">${h(msg)}</div>` : ''}${err ? `<div class="note warn">${h(err)}</div>` : ''}
+  ${mailEnabled && mail.notify ? '<form method="post" action="/admin/test-mail"><button>Испрати пробна порака</button></form>' : ''}</div>`;
+}
+
+admin.post('/test-mail', rateLimit({ windowMs: 60_000, max: 3 }), async (c) => {
+  const to = config.mail.notify;
+  if (!mailEnabled || !to) return c.redirect('/admin');
+  try {
+    await sendMail({
+      to,
+      subject: '[Etno Macedonia] Пробна порака',
+      text: `Е-поштата на сајтот работи. Вака ќе пристигнуваат известувањата за нови настани, пораки и промени кај организациите.\n\n${config.siteUrl}/admin`,
+    });
+    return c.redirect(`/admin?m=${encodeURIComponent(`Испратено на ${to}. Проверете го сандачето (и спам).`)}`);
+  } catch (e) {
+    return c.redirect(`/admin?err=${encodeURIComponent(`Не успеа: ${String(e.message).slice(0, 160)}`)}`);
+  }
 });
 
 /* ---------- events ---------- */
