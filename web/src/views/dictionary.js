@@ -227,7 +227,7 @@ export function recnik() {
   return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
      <p class="intro">${lang === 'en' ? 'A free Macedonian–English dictionary. Search in either direction, in Cyrillic, Latin or English, including inflected forms.' : 'Бесплатен македонско-англиски речник. Пребарувај во двете насоки, на кирилица, латиница или англиски, и по облици на зборот.'}</p>
      <div class="divorn">${svg('orn')}</div></div>
-     <div class="dside"><div class="k">${lang === 'en' ? 'Word of the day' : 'Збор на денот'}</div><div class="w"><button class="lnk" data-mk="${w}" style="font:inherit;color:inherit">${w}</button></div>
+     <div class="dside"><div class="k">${lang === 'en' ? 'Word of the day' : 'Збор на денот'}</div><div class="w"><button class="lnk" data-mk="${w}" style="font:inherit;color:inherit">${w}</button>${sayBtn(w, { card: false })}</div>
        <p>${esc(wg[0])} <span class="tag" style="margin-left:4px">${posLabel({ p: wg[1], g: wg[2] })}</span></p></div></div>
     <div class="dict"><div class="band" aria-hidden="true"></div><div class="inner">
       <div class="dbar">

@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "node --run dev:api & vite",
     "dev:api": "API_PORT=3000 node --watch --env-file-if-exists=.env server/index.js",
-    "build": "node scripts/build-dict.mjs && vite build",
+    "build": "vite build",
+    "build:dict": "node scripts/build-dict.mjs",
     "start": "node --env-file-if-exists=.env server/index.js",
     "format": "prettier --write web server",
     "dict": "node scripts/build-dict.mjs"

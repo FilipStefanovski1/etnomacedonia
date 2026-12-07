@@ -9,7 +9,7 @@
  *   manifest.json            which shards exist: { m: [...], f: [...], e: [...], r: [...] }
  *   m-<hex>.json             lemma -> [entry]               (Macedonian headwords, by first letter)
  *   f-<hex>-<hex>.json       inflected form -> [lemma]      (by first two letters)
- *   e-<hex>.json             english -> [[mk, pos, g|a]]    (English to Macedonian)
+ *   e-<hex>.json             english -> [[mk, pos, g|a, meaning]] (English to Macedonian)
  *   r-<hex>.json             folded latin -> [mk]           (people typing Macedonian in Latin letters)
  */
 import fs from 'node:fs';
@@ -83,7 +83,7 @@ const fold = (v) =>
 
 const lemmas = new Map(); // norm(word) -> [entry]
 const forms = new Map(); // form -> Set(lemma)
-const english = new Map(); // en -> [[mk, pos, g|a]]
+const english = new Map(); // en -> [[mk, pos, g|a, meaning]]
 
 function addEntry(e) {
   const k = norm(e.w);
@@ -98,7 +98,8 @@ function addEnglish(gloss, mk, pos, ga) {
     en = norm(en.replace(/\(.*?\)/g, '')).replace(/^to /, '');
     if (!en || en.split(' ').length > 3) continue;
     const rows = english.get(en) || [];
-    if (!rows.some((r) => r[0] === mk)) rows.push([mk, pos, ga || '']);
+    // The full meaning goes along, so "uncle" can show which uncle each word is.
+    if (!rows.some((r) => r[0] === mk)) rows.push([mk, pos, ga || '', gloss.length > 90 ? gloss.slice(0, 88) + '…' : gloss]);
     english.set(en, rows);
   }
 }

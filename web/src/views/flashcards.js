@@ -1,5 +1,6 @@
 import { AZB_AUDIO, FC } from '../data/flashcards.js';
 import { ABC } from '../data/kids.js';
+import { VOICE, VOICE_NAME } from '../data/voice.js';
 import { L, lang } from '../lib/i18n.js';
 import { esc, svg } from '../lib/util.js';
 import { st } from '../state.js';
@@ -24,10 +25,17 @@ export function fcVoice(word) {
   return null;
 }
 
-export function sayBtn(word) {
-  const v = fcVoice(word);
-  if (!v) return '';
-  return `<button class="hw-play" data-say="${esc(word)}" aria-label="${lang === 'en' ? 'Play pronunciation' : 'Слушни изговор'}">${svg('play')}</button><button class="lnk hw-fc" data-fcgo="${esc(word)}">${lang === 'en' ? 'practise on a card' : 'вежбај на картичка'}</button>`;
+/** A recorded pronunciation if a flashcard has one, otherwise the AI voice clip, if any. */
+export const sayUrl = (word) => fcVoice(word)?.src || VOICE[word] || null;
+
+export function sayBtn(word, { card = true } = {}) {
+  const src = sayUrl(word);
+  if (!src) return '';
+  const ai = !fcVoice(word);
+  const play = `<button class="hw-play" data-say="${esc(word)}" aria-label="${lang === 'en' ? 'Play pronunciation' : 'Слушни изговор'}">${svg('play')}</button>`;
+  if (ai)
+    return `${play}${VOICE_NAME ? `<span class="hw-voice">${lang === 'en' ? `voice: ${esc(VOICE_NAME)} (AI)` : `глас: ${esc(VOICE_NAME)} (ВИ)`}</span>` : ''}`;
+  return `${play}${card ? `<button class="lnk hw-fc" data-fcgo="${esc(word)}">${lang === 'en' ? 'practise on a card' : 'вежбај на картичка'}</button>` : ''}`;
 }
 
 export function fcGo(word) {
@@ -46,11 +54,11 @@ export function fcGo(word) {
 document.addEventListener('click', (e) => {
   const s = e.target.closest('[data-say]');
   if (s) {
-    const v = fcVoice(s.dataset.say);
-    if (v) {
+    const src = sayUrl(s.dataset.say);
+    if (src) {
       try {
         if (st.fcAudio) st.fcAudio.pause();
-        st.fcAudio = new Audio(v.src);
+        st.fcAudio = new Audio(src);
         st.fcAudio.play().catch(() => {});
       } catch (_) {}
     }
