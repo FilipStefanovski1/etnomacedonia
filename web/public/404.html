@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Страницата не е пронајдена · Етно Македонија</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8e1520">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Lora:wght@400;500&family=Cinzel:wght@500;600&display=swap">
+<style>
+  :root {
+    --cream: #fdf6ef;
+    --paper: #fffaf5;
+    --wine: #8e1520;
+    --wine-deep: #6f0f18;
+    --gold: #c99a3b;
+    --gold-ink: #8a6420;
+    --ink: #2d1d18;
+    --muted: #6f5a50;
+    --line: #ead9c6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #fff3e2 0%, transparent 60%),
+      var(--cream);
+    color: var(--ink);
+    font: 17px/1.6 Lora, Georgia, serif;
+    text-align: center;
+  }
+  main { max-width: 34rem; width: 100%; }
+  .sun {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 26px;
+    display: block;
+  }
+  .code {
+    font: 600 13px/1 Cinzel, Georgia, serif;
+    letter-spacing: .32em;
+    color: var(--gold-ink);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font: 600 clamp(30px, 6vw, 42px)/1.15 'Playfair Display', Georgia, serif;
+    color: var(--wine);
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .en-h { font: italic 500 19px/1.4 'Playfair Display', Georgia, serif; color: var(--muted); margin: 0 0 22px; }
+  .say {
+    margin: 0 auto 26px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    max-width: 26rem;
+  }
+  .say q { font: italic 500 20px/1.4 'Playfair Display', Georgia, serif; color: var(--ink); quotes: '„' '“'; }
+  .say small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+  p.lead { margin: 0 0 26px; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  a.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--wine);
+    color: var(--wine);
+    font: 500 15px/1 Lora, Georgia, serif;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+  }
+  a.btn:hover, a.btn:focus-visible { background: var(--wine); color: var(--paper); }
+  a.btn.main { background: var(--wine); color: var(--paper); }
+  a.btn.main:hover, a.btn.main:focus-visible { background: var(--wine-deep); border-color: var(--wine-deep); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .brand { margin-top: 34px; font: 500 12px/1 Cinzel, Georgia, serif; letter-spacing: .22em; color: var(--gold-ink); }
+  .brand a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <img class="sun" src="/icons/icon.svg" alt="" width="112" height="112">
+  <p class="code">404</p>
+  <h1>Оваа страница ја нема</h1>
+  <p class="en-h">This page isn't here</p>
+  <div class="say">
+    <q>Кој бара, наоѓа.</q>
+    <small>Who seeks, finds. Let's help you find your way home.</small>
+  </div>
+  <p class="lead">Можеби врската е стара или адресата е погрешно напишана.<br>The link may be old, or the address mistyped.</p>
+  <nav aria-label="Каде понатаму · Where next">
+    <a class="btn main" href="/">Почетна · Home</a>
+    <a class="btn" href="/#recnik">Речник · Dictionary</a>
+    <a class="btn" href="/#detsko">Детско катче · Kids</a>
+    <a class="btn" href="/#kontakt">Контакт · Contact</a>
+  </nav>
+  <p class="brand"><a href="/">ЕТНО МАКЕДОНИЈА</a></p>
+</main>
+</body>
+</html>

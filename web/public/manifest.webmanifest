@@ -1,0 +1,15 @@
+{
+  "name": "Етно Македонија",
+  "short_name": "Етно МК",
+  "description": "Култура, луѓе и приказни за Македонците ширум светот.",
+  "lang": "mk",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf6ef",
+  "theme_color": "#8e1520",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
