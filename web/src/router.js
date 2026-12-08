@@ -3,7 +3,7 @@ import { SUBPAGES } from './data/culture.js';
 import { L, lang, sec, t } from './lib/i18n.js';
 import { svg, toast } from './lib/util.js';
 import { st } from './state.js';
-import { drawDay, drawKal, drawMonthList, kalendar, todayUTC } from './views/calendar.js';
+import { drawDay, drawKal, drawMonthList, kalendar, todayUTC, wirePosti } from './views/calendar.js';
 import { bindBoenki, boenki } from './views/coloring.js';
 import { bindDict, recnik } from './views/dictionary.js';
 import { ambasada } from './views/embassy.js';
@@ -161,6 +161,11 @@ export function route() {
     drawKal();
     drawDay();
     drawMonthList();
+    wirePosti(() => {
+      drawKal();
+      drawDay();
+      drawMonthList();
+    });
   }
   window.scrollTo({ top: 0 });
 }

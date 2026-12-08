@@ -1,4 +1,4 @@
-import { FASTL, FEAST_INFO, FIXED, KDOW, KMON, MOVABLE, SUNNAMES } from '../data/church.js';
+import { FAST_FROM, FAST_KIND, FAST_TO, FASTK, FASTL, FEAST_INFO, FIXED, KDOW, KMON, MOVABLE, SUNNAMES } from '../data/church.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { st } from '../state.js';
 import { lk, srcLine } from './layout.js';
@@ -98,6 +98,85 @@ export function nextFeast(from) {
   return null;
 }
 
+/** Kind of fast (strict, oil, fish) where the parish chart gives it, else null. */
+export const fastKind = (t) => FAST_KIND[ymd(t)] || null;
+
+const PI = {
+  strict:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5c-.9 1.2.9 2.1 0 3.4M12 2.5c-.9 1.2.9 2.1 0 3.4M15.5 2.5c-.9 1.2.9 2.1 0 3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2.5 10h19a9.5 8 0 0 1-19 0z" fill="currentColor"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  oil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1.8h4v3.4l1.9 3V21a1.2 1.2 0 0 1-1.2 1.2H9.3A1.2 1.2 0 0 1 8.1 21V8.2l1.9-3z" fill="currentColor"/><path d="M9.6 4.2h4.8" stroke="var(--pt)" stroke-width="1"/></svg>',
+  fish: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12c3.2-4.8 10-5.6 14.3-1.6L21.5 7v10l-5.7-3.4C11.5 17.6 4.7 16.8 1.5 12z" fill="currentColor"/><circle cx="6.6" cy="11.2" r="1.2" fill="var(--pt)"/></svg>',
+  xmas: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.3 6.2 6.2-2.3-2.3 6.6 4.3 0-4.3 2.4 2.3 6.2-6.2-2.3L12 22.5l-2.3-6.2-6.2 2.3 2.3-6.2L1.5 12l4.3-.3-2.3-6.6 6.2 2.3z" fill="currentColor"/></svg>',
+};
+
+/** The Christmas fast as a chart, shown from a month before it starts until it ends. */
+export function postiChart(td = todayUTC()) {
+  const from = Date.parse(FAST_FROM + 'T00:00:00Z'),
+    to = Date.parse(FAST_TO + 'T00:00:00Z'),
+    xmas = to + DAY;
+  if (td < from - 31 * DAY || td > xmas) return '';
+  const en = lang === 'en',
+    mons = [];
+  for (let t = from; t <= xmas; t += DAY) {
+    const d = new Date(t),
+      key = d.getUTCFullYear() * 12 + d.getUTCMonth();
+    if (!mons.length || mons.at(-1).key !== key) mons.push({ key, m: d.getUTCMonth(), y: d.getUTCFullYear(), days: [] });
+    mons.at(-1).days.push(t);
+  }
+  const dows = L(KDOW).map((x) => x.slice(0, 3));
+  const tile = (t) => {
+    const k = t === xmas ? 'xmas' : fastKind(t),
+      d = new Date(t),
+      lab = t === xmas ? (en ? 'Christmas' : 'Божиќ') : L(FASTK[k]),
+      full = `${d.getUTCDate()} ${L(KMON)[d.getUTCMonth()].toLowerCase()}: ${lab}`;
+    return `<button class="pt pt-${k}${t === td ? ' is-today' : ''}${t < td ? ' is-past' : ''}" data-t="${t}" title="${full}" aria-label="${full}"><span class="pt-n">${d.getUTCDate()}</span>${PI[k]}${t === td ? `<span class="pt-td">${en ? 'today' : 'денес'}</span>` : ''}</button>`;
+  };
+  const months = mons
+    .map(({ m, days }) => {
+      const lead = (new Date(days[0]).getUTCDay() + 6) % 7;
+      return `<div class="pt-mon"><span>${L(KMON)[m].toUpperCase()}</span></div>
+        <div class="pt-grid">${'<span class="pt-gap"></span>'.repeat(lead)}${days.map(tile).join('')}</div>`;
+    })
+    .join('');
+  const now = td >= from && td <= to ? fastKind(td) : null,
+    todayLine = now
+      ? `<p class="pt-now">${en ? 'Today' : 'Денес'}: <b>${L(FASTK[now])}</b> <span>(${L(FASTK[now].d)})</span></p>`
+      : td === xmas
+        ? `<p class="pt-now"><b>${en ? 'Christ is born!' : 'Христос се роди!'}</b></p>`
+        : '';
+  const legend = ['strict', 'oil', 'fish']
+    .map((k) => `<span><i class="pt pt-${k}">${PI[k]}</i><b>${L(FASTK[k])}</b><small>${L(FASTK[k].d)}</small></span>`)
+    .join('');
+  return `<section class="posti" aria-labelledby="posti-h">
+    <div class="pt-frame">
+      <h2 id="posti-h">${en ? 'Christmas fast' : 'Божиќни пости'} <span>${new Date(from).getUTCFullYear()}</span></h2>
+      <p class="pt-sub">${en ? '28 November – 6 January · Christmas on 7 January' : '28 ноември – 6 јануари · Божиќ на 7 јануари'}</p>
+      <div class="pt-paper">
+        ${todayLine}
+        <div class="pt-grid pt-dows" aria-hidden="true">${dows.map((x) => `<span>${x}</span>`).join('')}</div>
+        ${months}
+      </div>
+      <div class="pt-legend">${legend}</div>
+    </div>
+  </section>`;
+}
+
+/** Tapping a day on the fasting chart opens that day in the calendar below. */
+export function wirePosti(redraw) {
+  document.querySelectorAll('.posti button.pt').forEach(
+    (b) =>
+      (b.onclick = () => {
+        const t = +b.dataset.t,
+          d = new Date(t);
+        st.calY = d.getUTCFullYear();
+        st.calM = d.getUTCMonth();
+        st.calSel = t;
+        redraw();
+        document.getElementById('kal-day')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }),
+  );
+}
+
 export function todayUTC() {
   const n = new Date();
   return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
@@ -119,8 +198,9 @@ export function kalendar() {
   return `<div class="wrap"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#religija">${L(s)}</a> / ${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</div>
    <h1 style="font-size:clamp(32px,4.2vw,46px)">${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h1>
    <p class="intro" style="max-width:68ch">${lang === 'en' ? 'Great feasts, holy days, memorial Saturdays and fasting periods of the Macedonian Orthodox Church for 2026 and 2027. Dates follow the Julian church calendar, shown in the civil (new-style) calendar.' : 'Големите празници, црвените букви, задушниците и постите на Македонската православна црква за 2026 и 2027 година. Датумите се по Јулијанскиот црковен календар, прикажани по граѓанскиот (новиот) календар.'}</p>
+   ${postiChart(td)}
    <div class="kal-wrap"><div><div class="kal" id="kal"></div>
-   <div class="kal-legend"><span><i class="lg great"></i>${lang === 'en' ? 'Great feast' : 'Голем празник'}</span><span><i class="lg red"></i>${lang === 'en' ? 'Holy day (red letter)' : 'Црвена буква'}</span><span><i class="lg zad"></i>${lang === 'en' ? 'Memorial Saturday' : 'Задушница'}</span><span><i class="lg fast"></i>${lang === 'en' ? 'Fasting day' : 'Постен ден'}</span></div>
+   <div class="kal-legend"><span><i class="lg great"></i>${lang === 'en' ? 'Great feast' : 'Голем празник'}</span><span><i class="lg red"></i>${lang === 'en' ? 'Holy day (red letter)' : 'Црвена буква'}</span><span><i class="lg zad"></i>${lang === 'en' ? 'Memorial Saturday' : 'Задушница'}</span><span><i class="lg fast"></i>${lang === 'en' ? 'Fasting day' : 'Постен ден'}</span>${postiChart(td) ? ['strict', 'oil', 'fish'].map((k) => `<span><i class="lg fast k-${k}"></i>${L(FASTK[k])}</span>`).join('') : ''}</div>
    </div><div id="kal-day"></div></div>
    <div class="kal-list" id="kal-list"></div>
    ${srcLine([lk('https://www.m-p-c.org', 'Македонски празничен црковен календар (m-p-c.org)'), lk('https://pravoslavenkalendar.mk/', 'pravoslavenkalendar.mk')])}
@@ -147,7 +227,7 @@ export function drawKal() {
         fs[0],
       fa = fastOf(t),
       jul = new Date(t - 13 * DAY).getUTCDate();
-    cells += `<button class="kd ${top ? top.lvl : ''} ${t === td ? 'today' : ''} ${st.calSel === t ? 'sel' : ''}" data-t="${t}"><span class="kn">${d}</span><span class="kj">${jul}</span>${fa === 'fast' ? '<i class="fd" title="' + L(FASTL.fast) + '"></i>' : ''}${top ? `<span class="kf">${shortFeast(L(top))}</span>` : ''}</button>`;
+    cells += `<button class="kd ${top ? top.lvl : ''} ${t === td ? 'today' : ''} ${st.calSel === t ? 'sel' : ''}" data-t="${t}"><span class="kn">${d}</span><span class="kj">${jul}</span>${fa === 'fast' ? '<i class="fd' + (fastKind(t) ? ' k-' + fastKind(t) : '') + '" title="' + (fastKind(t) ? L(FASTK[fastKind(t)]) : L(FASTL.fast)) + '"></i>' : ''}${top ? `<span class="kf">${shortFeast(L(top))}</span>` : ''}</button>`;
   }
   const canPrev = !(st.calY === 2026 && st.calM === 0),
     canNext = !(st.calY === 2027 && st.calM === 11);
@@ -243,7 +323,7 @@ export function drawDay() {
           ? ''
           : `<p class="muted" style="margin:4px 0 0">${lang === 'en' ? 'No great feast on this day.' : 'На овој ден нема голем празник.'}</p>`)
       }</div>
-    <div class="ksec"><p class="ksl">${lang === 'en' ? 'Fasting' : 'Пост'}</p><span class="tag" style="margin-left:0">${L(FASTL[fa])}</span></div>
+    <div class="ksec"><p class="ksl">${lang === 'en' ? 'Fasting' : 'Пост'}</p><span class="tag" style="margin-left:0">${fastKind(t) ? L(FASTK[fastKind(t)]) : L(FASTL[fa])}</span>${fastKind(t) ? ` <span class="muted">· ${L(FASTK[fastKind(t)].d)}</span>` : ''}</div>
     ${info.length ? `<div class="ksec"><p class="ksl">${lang === 'en' ? 'About the feast' : 'За празникот'}</p>${info.map((f) => `<p style="margin:4px 0 0;max-width:68ch">${lang === 'en' ? FEAST_INFO[f.info][1] : FEAST_INFO[f.info][0]}</p>`).join('')}</div>` : ''}
   </div>`;
 }

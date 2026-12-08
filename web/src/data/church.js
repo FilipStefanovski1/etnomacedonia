@@ -246,3 +246,26 @@ export const SUNNAMES = {
   49: ['Педесетница', 'Pentecost'],
   56: ['Недела на сите светии', 'Sunday of All Saints'],
 };
+
+/** Kind of fast on each day of the Christmas fast, from the parish chart „Божиќни пости 2026“. */
+const S = 'strict',
+  O = 'oil',
+  F = 'fish';
+const XMAS_2026 = {
+  start: '2026-11-28',
+  // 28 Nov 2026 to 6 Jan 2027, one entry per day.
+  days: [F, F, S, O, S, O, F, F, F, O, F, O, O, F, F, F, S, O, S, O, O, F, F, S, O, S, O, O, O, O, S, O, O, O, S, O, O, S, O, S],
+};
+export const FAST_KIND = {};
+{
+  const t0 = Date.parse(XMAS_2026.start + 'T00:00:00Z');
+  XMAS_2026.days.forEach((k, i) => (FAST_KIND[new Date(t0 + i * 864e5).toISOString().slice(0, 10)] = k));
+}
+export const FAST_FROM = XMAS_2026.start;
+export const FAST_TO = '2027-01-06';
+
+export const FASTK = {
+  strict: { mk: 'Строг пост', en: 'Strict fast', d: { mk: 'на вода, без масло', en: 'water only, no oil' } },
+  oil: { mk: 'Пост на масло', en: 'Fast with oil', d: { mk: 'посно, со масло', en: 'lenten food cooked with oil' } },
+  fish: { mk: 'Пост на риба', en: 'Fast with fish', d: { mk: 'посно, дозволена риба', en: 'lenten food, fish allowed' } },
+};

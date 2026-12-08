@@ -541,3 +541,221 @@
 .srcl .lnk {
   color: var(--muted);
 }
+
+/* ---------- Christmas fast chart ---------- */
+
+.posti {
+  --p-strict: var(--wine);
+  --p-oil: #b48479;
+  --p-fish: #3a1512;
+  max-width: 720px;
+  margin: 8px 0 40px;
+}
+.pt-frame {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #a51c28 0%, transparent 70%),
+    var(--wine);
+  border-radius: 18px;
+  padding: clamp(18px, 3.4vw, 30px) clamp(12px, 3vw, 28px) clamp(16px, 3vw, 24px);
+  box-shadow: 0 18px 40px -24px rgba(70, 10, 10, 0.55);
+}
+.posti h2 {
+  margin: 0;
+  text-align: center;
+  font: 600 clamp(22px, 4.4vw, 34px) / 1.1 var(--mark);
+  letter-spacing: 0.12em;
+  color: #fbeedd;
+}
+.posti h2 span {
+  color: var(--gold-soft);
+}
+.pt-sub {
+  margin: 8px 0 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #f0d6c4;
+}
+.pt-paper {
+  background: linear-gradient(180deg, #fbf1e1, #f4e3c8);
+  border-radius: 10px;
+  padding: clamp(12px, 2.6vw, 22px) clamp(8px, 2.4vw, 22px) clamp(16px, 3vw, 26px);
+  box-shadow:
+    inset 0 0 0 1.5px var(--gold),
+    inset 0 0 0 5px #fbf1e1,
+    inset 0 0 0 6px var(--gold-soft);
+}
+.pt-now {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pt-now b {
+  color: var(--wine);
+}
+.pt-now span {
+  color: var(--muted);
+}
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(4px, 1.1vw, 9px);
+}
+.pt-dows span {
+  text-align: center;
+  font: 600 clamp(10px, 1.9vw, 13px) / 1 var(--mark);
+  letter-spacing: 0.06em;
+  color: var(--wine);
+  padding-bottom: 4px;
+}
+.pt-mon {
+  display: flex;
+  justify-content: center;
+  margin: clamp(12px, 2.4vw, 18px) 0 clamp(8px, 1.6vw, 12px);
+}
+.pt-mon span {
+  min-width: min(62%, 300px);
+  padding: 8px 34px;
+  text-align: center;
+  background: var(--wine);
+  color: #fbeedd;
+  font: 600 clamp(12px, 2.2vw, 15px) / 1 var(--mark);
+  letter-spacing: 0.22em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  box-shadow: inset 0 2px 0 var(--gold), inset 0 -2px 0 var(--gold);
+}
+.pt {
+  --pt: var(--p-oil);
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: clamp(4px, 0.9vw, 7px);
+  background: var(--pt);
+  color: #fff;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+}
+.pt-strict {
+  --pt: var(--p-strict);
+}
+.pt-fish {
+  --pt: var(--p-fish);
+}
+.pt-xmas {
+  --pt: var(--gold);
+}
+.pt svg {
+  width: 46%;
+  height: 46%;
+  margin-top: 12%;
+}
+.pt-n {
+  position: absolute;
+  top: 6%;
+  left: 9%;
+  font: 600 clamp(11px, 2.3vw, 17px) / 1 'Playfair Display', Georgia, serif;
+}
+button.pt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 14px -8px rgba(60, 10, 10, 0.6);
+}
+button.pt:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.pt.is-past {
+  opacity: 0.8;
+}
+.pt.is-past .pt-n {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.pt.is-today {
+  box-shadow:
+    0 0 0 3px #fbf1e1,
+    0 0 0 6px var(--gold);
+  z-index: 1;
+}
+.pt-td {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translate(-50%, 55%);
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #2b1d14;
+  font: 600 10px/1.2 var(--ui, system-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pt-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, max-content));
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 18px;
+}
+.pt-legend span {
+  display: grid;
+  grid-template-columns: 34px auto;
+  column-gap: 10px;
+  align-items: center;
+  color: #fbeedd;
+}
+.pt-legend i.pt {
+  grid-row: span 2;
+  width: 34px;
+  cursor: default;
+  box-shadow: 0 0 0 1.5px rgba(251, 238, 221, 0.5);
+}
+.pt-legend i.pt svg {
+  margin-top: 0;
+  width: 60%;
+  height: 60%;
+}
+.pt-legend b {
+  font: 600 14px/1.2 var(--ui, system-ui);
+}
+.pt-legend small {
+  font-size: 12px;
+  color: #f0d6c4;
+}
+
+/* the fast dot in the month grid, coloured by the kind of fast */
+.kd .fd.k-strict {
+  background: var(--wine);
+}
+.kd .fd.k-oil {
+  background: #b48479;
+}
+.kd .fd.k-fish {
+  background: #3a1512;
+}
+.kd.great .fd.k-strict,
+.kd.great .fd.k-fish {
+  background: #f2d9b0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.pt:hover {
+    transform: none;
+  }
+}
+.lg.fast.k-strict {
+  background: var(--wine);
+}
+.lg.fast.k-oil {
+  background: #b48479;
+}
+.lg.fast.k-fish {
+  background: #3a1512;
+}
