@@ -2,7 +2,8 @@ import nodemailer from 'nodemailer';
 import { config } from '../config.js';
 
 const { mail } = config;
-const transport = mail.host
+// All three are needed to log in; with any missing, email counts as off instead of failing every send.
+const transport = mail.host && mail.user && mail.pass
   ? nodemailer.createTransport({
       host: mail.host,
       port: mail.port,

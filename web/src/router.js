@@ -116,7 +116,7 @@ export function route() {
     const c = document.getElementById('art-copy');
     if (c)
       c.onclick = () => {
-        const u = 'https://etnomacedonia.com/#int-' + art.id;
+        const u = location.origin + '/#int-' + art.id;
         try {
           navigator.clipboard.writeText(u).then(
             () => toast(lang === 'en' ? 'Link copied' : 'Линкот е копиран'),

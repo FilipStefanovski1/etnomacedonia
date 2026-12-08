@@ -48,7 +48,7 @@ export function relMosaic() {
 }
 
 export function artPage(a) {
-  const url = 'https://etnomacedonia.com/#int-' + a.id,
+  const url = location.origin + '/#int-' + a.id,
     enc = encodeURIComponent(url);
   let qn = 0;
   const body = a.blocks

@@ -90,7 +90,9 @@ On a Premium or Single plan there is no Node.js; you would need to upgrade.
    `NODE_ENV=production`, `SITE_URL=https://etnomacedonia.com`, `ADMIN_PASSWORD`, `SESSION_SECRET`,
    `DATA_DIR` (a folder outside the app folder, so redeploys keep the database),
    and the `SMTP_*` / `MAIL_FROM` / `NOTIFY_EMAIL` values from your Hostinger mailbox.
-4. Point the domain **etnomacedonia.com** at the app and turn on SSL.
+4. Point the domain **etnomacedonia.com** at the app and turn on SSL. Then change
+   `etnomacedonia.vercel.app` back to `etnomacedonia.com` in `web/index.html`, `web/public/robots.txt`
+   and `web/public/sitemap.xml` (they point at the Vercel address until the domain moves).
 5. Every push to `main` can redeploy automatically (turn on auto-deploy in the app settings).
 
 ## Getting found on Google
