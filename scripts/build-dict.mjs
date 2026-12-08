@@ -221,7 +221,13 @@ function writeShards(prefix, map, keyFn) {
   const shards = {};
   for (const [k, v] of map) (shards[keyFn(k)] ||= {})[k] = v;
   for (const [id, data] of Object.entries(shards))
-    fs.writeFileSync(path.join(OUT, `${prefix}-${id}.json`), JSON.stringify(data));
+    // The site writes the country's name as Macedonia, never North Macedonia.
+    const json = JSON.stringify(data)
+      .replaceAll('Republic of North Macedonia', 'Republic of Macedonia')
+      .replaceAll('North Macedonian', 'Macedonian')
+      .replaceAll('North Macedonia', 'Macedonia')
+      .replaceAll('Северна Македонија', 'Македонија');
+    fs.writeFileSync(path.join(OUT, `${prefix}-${id}.json`), json);
   return Object.keys(shards).sort();
 }
 

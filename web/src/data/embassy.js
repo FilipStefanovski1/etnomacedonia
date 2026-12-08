@@ -1,7 +1,7 @@
 export const MIS = [
   {
     k: 'emb',
-    t: { mk: 'Амбасада на Република Северна Македонија', en: 'Embassy of the Republic of North Macedonia' },
+    t: { mk: 'Амбасада на Република Македонија', en: 'Embassy of the Republic of Macedonia' },
     city: { mk: 'Канбера', en: 'Canberra' },
     head: { mk: 'Н.Е. г. Стојанче Китаноски, амбасадор', en: 'H.E. Mr Stojanche Kitanoski, Ambassador' },
     addr: '25 Cobbadah Street, O’Malley ACT 2606',

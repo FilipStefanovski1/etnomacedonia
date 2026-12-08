@@ -1,5 +1,5 @@
 import { PAR, STATES } from '../data/parishes.js';
-import { L, lang, sec, t } from '../lib/i18n.js';
+import { L, clergyEn, lang, sec, t } from '../lib/i18n.js';
 import { norm, svg } from '../lib/util.js';
 import { st } from '../state.js';
 import { lk, srcLine } from './layout.js';
@@ -37,10 +37,10 @@ export function drawPar() {
             .map(
               (p) => `<div class="par${p.v ? ' ok' : ''}">
       <div class="par-h"><span class="par-city">${lang === 'en' ? p.city : p.cmk}</span>${p.v ? `<span class="par-v">✓ ${lang === 'en' ? 'Checked' : 'Проверено'}</span>` : ''}</div>
-      <h4>${p.mon ? '' : lang === 'en' ? 'Church ' : 'Црква '}${p.mk}</h4><p class="muted" style="margin:0;font-size:13.5px">${p.en}</p>
+      <h4>${lang === 'en' ? p.en : (p.mon ? '' : 'Црква ') + p.mk}</h4><p class="muted" style="margin:0;font-size:13.5px">${lang === 'en' ? p.mk : p.en}</p>
       <dl>${p.addr ? `<dt>${lang === 'en' ? 'Address' : 'Адреса'}</dt><dd>${p.addr}</dd>` : ''}
         ${p.ph.length ? `<dt>${lang === 'en' ? 'Phone' : 'Телефон'}</dt><dd>${p.ph.map((n) => `<a href="tel:${n.replace(/[^+\d]/g, '')}">${n}</a>`).join('<br>')}</dd>` : ''}
-        ${p.pr ? `<dt>${p.mon ? (lang === 'en' ? 'Abbot/Abbess' : 'Старешина') : lang === 'en' ? 'Priest' : 'Свештеник'}</dt><dd>${p.pr}</dd>` : ''}</dl>
+        ${p.pr ? `<dt>${p.mon ? (lang === 'en' ? 'Abbot/Abbess' : 'Старешина') : lang === 'en' ? 'Priest' : 'Свештеник'}</dt><dd>${lang === 'en' ? clergyEn(p.pr) : p.pr}</dd>` : ''}</dl>
       ${p.addr ? `<a class="lnk" style="font-size:14px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener">${lang === 'en' ? 'Map' : 'Мапа'} ↗</a>` : ''}</div>`,
             )
             .join('')}</div></div>`,

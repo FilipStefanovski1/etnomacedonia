@@ -7,7 +7,7 @@ export const T = {
     contact: 'Контакт',
     rights: 'Сите права се задржани.',
     support:
-      'Проект поддржан од Секторот за дијаспора при Министерството за надворешни работи на Република Северна Македонија.',
+      'Проект поддржан од Секторот за дијаспора при Министерството за надворешни работи на Република Македонија.',
     home: 'Почетна',
     main: 'Главна тема',
     more: 'Прочитај повеќе',
@@ -53,7 +53,7 @@ export const T = {
     contact: 'Contact',
     rights: 'All rights reserved.',
     support:
-      'Project supported by the Diaspora Sector of the Ministry of Foreign Affairs of the Republic of North Macedonia.',
+      'Project supported by the Diaspora Sector of the Ministry of Foreign Affairs of the Republic of Macedonia.',
     home: 'Home',
     main: 'Featured',
     more: 'Read more',

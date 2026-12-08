@@ -68,6 +68,7 @@ const SPACES = [
     links: [
       ['#recnik', 'abc', X('Речник', 'Dictionary'), X('Македонски и англиски, со изговор', 'Macedonian and English, with sound')],
       ['#detsko', 'heart', X('Детско катче', "Kids' corner"), X('Херои, приказни и картички', 'Heroes, stories and cards')],
+      ['#prikazni', 'book', X('Приказни за деца', "Children's stories"), X('Читај, учи зборови, собирај печати', 'Read, learn words, collect stamps')],
       ['#boenki', 'brush', X('Боенки', 'Colouring pages'), X('За печатење или боење на екран', 'Print them or colour on screen')],
     ],
     feat() {
@@ -79,12 +80,12 @@ const SPACES = [
     icon: 'people',
     name: X('Заедница', 'Community'),
     href: '#nastani',
-    d: X('Настани, амбасада, радио', 'Events, embassy, radio'),
+    d: X('Настани, амбасада, за нас', 'Events, embassy, about us'),
     links: [
       ['#nastani', 'cal', X('Настани', 'Events'), X('Забави, вечери и собири низ Австралија', 'Dances, dinners and gatherings across Australia')],
       ['#ambasada', 'embassy', X('Амбасада и конзулати', 'Embassy and consulates'), X('Канбера, Мелбурн, Сиднеј, Перт', 'Canberra, Melbourne, Sydney, Perth')],
-      ['#radio', 'phones', X('Радио', 'Radio'), X('Наскоро во етер', 'Coming soon on air')],
-      ['#kontakt', 'mic', X('Споделете приказна', 'Share a story'), X('Предложете интервју или тема', 'Suggest an interview or topic')],
+      ['#organizacija', 'heart', X('За нас', 'About us'), X('Кои сме, мисија и импресум', 'Who we are, our mission and masthead')],
+      ['#kontakt', 'mic', X('Контакт', 'Contact'), X('Пишете ни или предложете приказна', 'Write to us or suggest a story')],
     ],
     feat() {
       const n = evNext();
@@ -108,6 +109,10 @@ const SPACE_OF = {
   nastani: 'community',
   ambasada: 'community',
   radio: 'community',
+  organizacija: 'community',
+  redakcija: 'community',
+  kontakt: 'community',
+  poddrska: 'community',
 };
 
 const HOME = { id: 'home', icon: 'home', name: X('Почетна', 'Home'), href: '#home' };

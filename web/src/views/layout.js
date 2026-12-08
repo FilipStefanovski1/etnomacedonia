@@ -22,7 +22,7 @@ const LANDSCAPE = `<svg class="fl-land" viewBox="0 0 1440 120" preserveAspectRat
 </svg>`;
 
 const CHURCH = `<svg class="fl-church" viewBox="0 -9 60 57" aria-hidden="true" focusable="false">
-  <path d="M30-9v7M27-6h6" class="fl-cross"/>
+  <path d="M30-9V4.5M26.6-5.2h6.8" class="fl-cross"/>
   <path d="M22 9Q30-3 38 9Z"/><rect x="23.5" y="8" width="13" height="10"/>
   <path d="M15 24 L19 17H41L45 24Z"/><rect x="16" y="23" width="28" height="6"/>
   <path d="M3 32 L11 25H49L57 32Z"/><rect x="5" y="31" width="50" height="17"/>
@@ -38,7 +38,7 @@ export function renderFooter() {
   <div class="fl-body"><div class="wrap">
     <div class="fl-top">
       <div class="fl-brand">
-        <a class="fl-mark" href="#organizacija" aria-label="${t('org')}"><img src="assets/img/img-02.png" alt="" width="368" height="106"></a>
+        <a class="fl-mark" href="#organizacija" aria-label="${t('org')}"><img src="assets/img/bridge.svg" alt="" width="368" height="96"></a>
         <p class="fl-motto">${t('motto')}</p>
         <p class="fl-about">${
           en
@@ -55,12 +55,12 @@ export function renderFooter() {
         link('nastani'),
         link('kalendar', en ? 'Church calendar' : 'Црковен календар'),
         link('ambasada', en ? 'Embassy and consulates' : 'Амбасада и конзулати'),
-        link('radio', t('radio')),
+        link('prikazni', en ? "Children's stories" : 'Приказни за деца'),
       ])}
       ${col(en ? 'Organisation' : 'Организација', [link('organizacija'), link('redakcija'), link('poddrska'), link('kontakt')])}
     </div>
     <div class="fl-plaque">
-      <span class="fl-seal"><img src="assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of North Macedonia' : 'Грб на Република Северна Македонија'}" width="54" height="58"></span>
+      <span class="fl-seal"><img src="assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of Macedonia' : 'Грб на Република Македонија'}" width="54" height="58"></span>
       <p>${t('support')}</p>
       <a class="fl-mfa" href="https://www.mfa.gov.mk/" target="_blank" rel="noopener">mfa.gov.mk ${svg('arr', 'arr')}</a>
     </div>

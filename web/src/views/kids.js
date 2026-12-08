@@ -12,8 +12,12 @@ export const heroById = (id) => HEROES.find((h) => 'heroj-' + h.id === id);
 /** Each hero has an own colour, used for their card, name and story. */
 export const HERO_C = { gorjan: '#b4531d', mila: '#b23a63', gorazd: '#13756a', stefan: '#2b5c9c' };
 
+/** Full-body cut-out of each hero (transparent WebP), standing on a soft stage in their colour. */
+const heroBody = (h, cls = 'hero-st') =>
+  `<div class="${cls}"><img src="assets/img/hero-${h.id}.webp" alt="${L(h.name)}, ${L(h.role)}" loading="lazy" decoding="async"></div>`;
+
 export function heroCard(h) {
-  return `<a class="hero-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}"><div class="hero-ph" style="${bg(h.img)}"></div>
+  return `<a class="hero-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}">${heroBody(h)}
     <div class="hero-tx"><h3>${L(h.name)}</h3><p class="hero-role">${L(h.role)}</p><p class="hero-vals">${L(h.vals)}</p><p class="muted">${L(h.theme)}</p>
     <span class="lnk">${lang === 'en' ? 'Meet ' + L(h.name) : h.id === 'mila' ? 'Запознај ја Мила' : 'Запознај го ' + L(h.name)} →</span></div></a>`;
 }
@@ -110,11 +114,12 @@ export function detsko() {
           .join('')}</ul></div>`,
     ).join('')}</div>
     ${fcSection(['azbuka'], true)}
-    <div class="shead" id="prikazni" style="margin-top:30px"><h2>${lang === 'en' ? 'Stories with our heroes' : 'Приказни со нашите херои'}</h2><span class="rule"></span></div>
+    <div class="shead" id="k-prikazni" style="margin-top:30px"><h2>${lang === 'en' ? 'Stories with our heroes' : 'Приказни со нашите херои'}</h2><span class="rule"></span></div>
     <div class="stories">${HEROES.map((h) => {
       const st = STORY[h.id];
-      return `<a class="story-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}"><div class="story-av" style="${bg(h.img)}"></div><p class="hero-vals">${L(h.name)}</p><h3>${L(st.t)}</h3><p>${(lang === 'en' ? st.en : st.mk).split('\n')[0]}</p><span class="lnk">${lang === 'en' ? 'Read the story' : 'Прочитај ја приказната'} →</span></a>`;
+      return `<a class="story-c" href="#prikazna-${h.id}" style="--kc:${HERO_C[h.id]}"><div class="story-av" style="${bg(h.img)}"></div><p class="hero-vals">${L(h.name)}</p><h3>${L(st.t)}</h3><p>${(lang === 'en' ? st.en : st.mk).split('\n')[0]}</p><span class="lnk">${lang === 'en' ? 'Read the story' : 'Прочитај ја приказната'} →</span></a>`;
     }).join('')}</div>
+    <p style="margin-top:14px"><a class="btn ghost" href="#prikazni">${lang === 'en' ? 'Open the story corner: passport, quizzes and more' : 'Отвори го катчето за приказни: пасош, квизови и уште'} →</a></p>
     ${shareBand()}</div>`;
 }
 
@@ -122,7 +127,7 @@ export function heroPage(h) {
   const s = sec('detsko'),
     others = HEROES.filter((x) => x !== h);
   return `<div class="wrap kids" style="--kc:${HERO_C[h.id]}"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#detsko">${L(s)}</a> / ${L(h.name)}</div>
-    <div class="hero-head"><div class="hero-big" style="${bg(h.full)}" role="img" aria-label="${L(h.name)}"></div>
+    <div class="hero-head">${heroBody(h, 'hero-st hero-big')}
       <div><p class="eyebrow">${L(h.role)}</p><h1 class="hero-h1">${L(h.name)}</h1><p class="hero-vals big">${L(h.vals)}</p>
         <p class="intro" style="margin-top:14px">${h.intro.mk}</p><p class="muted" lang="en">${h.intro.en}</p>
         <p class="gram"><span class="tag" style="margin-left:0">${lang === 'en' ? 'Theme' : 'Тема'}: ${L(h.theme)}</span></p></div></div>
@@ -140,18 +145,7 @@ export function heroPage(h) {
     <div class="shead" style="margin-top:28px"><h2>${lang === 'en' ? 'Little quiz' : 'Мал квиз'}</h2><span class="rule"></span></div>
     <div class="quiz" id="quiz"></div>
     <div class="shead" style="margin-top:28px"><h2>${lang === 'en' ? 'Story' : 'Приказна'}</h2><span class="rule"></span></div>
-    ${(() => {
-      const st = STORY[h.id];
-      return `<article class="story"><h3>${st.t.mk}</h3>${st.mk
-        .split('\n')
-        .map((p) => `<p>${p}</p>`)
-        .join('')}
-      <p class="gram"><span class="muted">${lang === 'en' ? 'Words from the story:' : 'Зборови од приказната:'}</span> ${st.w.map((w) => `<a class="lnk" href="#recnik" data-dq="${w}">${w}</a>`).join(' · ')}</p>
-      <details><summary>${lang === 'en' ? 'Read in English' : 'Прочитај на англиски'}</summary><div lang="en"><h3>${st.t.en}</h3>${st.en
-        .split('\n')
-        .map((p) => `<p>${p}</p>`)
-        .join('')}</div></details></article>`;
-    })()}
+    <a class="sl-cont" href="#prikazna-${h.id}"><span class="sl-cont-av" style="${bg(h.img)}"></span><span><small>${lang === 'en' ? 'Read with ' + L(h.name) : 'Читај со ' + L(h.name)}</small><b>${L(STORY[h.id].t)}</b></span><span class="sl-cont-go" aria-hidden="true">→</span></a>
     <div class="shead" style="margin-top:28px"><h2>${lang === 'en' ? 'Other heroes' : 'Другите херои'}</h2><span class="rule"></span></div>
     <div class="heroes three">${others.map(heroCard).join('')}</div>
     <div style="height:30px"></div></div>`;

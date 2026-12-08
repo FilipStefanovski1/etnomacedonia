@@ -78,7 +78,7 @@ export function boenki() {
     <div class="colour">
       <div class="csheet" id="csheet"></div>
       <div class="cside">
-        <div class="pal" role="group" aria-label="${lang === 'en' ? 'Colours' : 'Бои'}">${PAL.map((c) => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${c === st.colour}"></button>`).join('')}<button class="sw er" data-c="#fff" aria-label="${lang === 'en' ? 'Eraser' : 'Гума'}" aria-pressed="${st.colour === '#fff'}">⌫</button></div>
+        <div class="cpal" role="group" aria-label="${lang === 'en' ? 'Colours' : 'Бои'}">${PAL.map((c) => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${c === st.colour}"></button>`).join('')}<button class="sw er" data-c="#fff" aria-label="${lang === 'en' ? 'Eraser' : 'Гума'}" aria-pressed="${st.colour === '#fff'}">⌫</button></div>
         <div id="cinfo"></div>
         <div class="cnav"><button class="btn ghost" id="c-prev">←</button><button class="btn ghost" id="c-next">→</button></div>
         <div class="abcgrid" id="abcgrid"></div>

@@ -151,8 +151,8 @@
 .kids .hero-c .lnk {
   color: var(--kc);
 }
-.kids .hero-ph {
-  border-bottom-color: var(--kc);
+.kids .hero-st {
+  border-bottom: 3px solid var(--kc);
 }
 
 /* the three things a child can do, first */

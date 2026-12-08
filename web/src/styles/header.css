@@ -260,6 +260,12 @@ kbd {
   width: 21px;
   height: 21px;
 }
+/* On desktop every destination is in the top menu, so the menu button would only repeat it. */
+@media (min-width: 1141px) {
+  .ab-menu {
+    display: none;
+  }
+}
 
 .appbar :focus-visible,
 .mega :focus-visible,
@@ -724,9 +730,9 @@ kbd {
   color: var(--muted);
 }
 .sh-org {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 18px;
   padding: 16px 20px;
   border-top: 1px solid var(--line);
 }

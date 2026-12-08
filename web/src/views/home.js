@@ -12,6 +12,10 @@ import { wotd } from './dictionary.js';
 import { evMon, evNext, evT, LS } from './events.js';
 import { sayBtn } from './flashcards.js';
 import { HERO_C } from './kids.js';
+import { STORY } from '../data/kids.js';
+import { ORDER } from '../data/stories.js';
+import { UPDATES, UPD_K } from '../data/updates.js';
+import { load as storyProgress, minutes, weekly } from './stories.js';
 
 export function intCard(x, withMeta) {
   const badge = x.type === 'interview' ? t('interview') : t('story');
@@ -125,7 +129,7 @@ function explore(en) {
     ['#zivot', 'pot', 'c_food', en ? 'Kitchen' : 'Кујна', en ? `${REC.length} family recipes, step by step` : `${REC.length} семејни рецепти, чекор по чекор`],
     ['#religija', 'church', 'c_church', en ? 'Faith' : 'Вера', en ? 'Church calendar, prayer book and parishes' : 'Црковен календар, молитвеник и парохии'],
     ['#recnik', 'abc', 'c_kids', en ? 'Learn' : 'Учи', en ? 'Dictionary with sound, kids’ corner and cards' : 'Речник со изговор, детско катче и картички'],
-    ['#nastani', 'people', 'dancers', en ? 'Community' : 'Заедница', en ? 'Events, embassy and consulates, radio' : 'Настани, амбасада и конзулати, радио'],
+    ['#nastani', 'people', 'dancers', en ? 'Community' : 'Заедница', en ? 'Events, embassy and consulates' : 'Настани, амбасада и конзулати'],
   ];
   return `<section class="wrap blk" aria-labelledby="ex-h">
     <div class="shead"><h2 id="ex-h">${en ? 'Explore' : 'Истражи'}</h2><span class="rule"></span></div>
@@ -137,27 +141,70 @@ function explore(en) {
       .join('')}</div></section>`;
 }
 
-function kidsBand(en) {
-  return `<section class="wrap blk"><a class="kband" href="#detsko">
-    <div class="kb-tx"><h2>${en ? 'For the little ones' : 'За најмалите'}</h2>
-      <p>${en ? 'Four heroes from Australia teach Macedonian words, the alphabet and stories to read together.' : 'Четири херои од Австралија учат македонски зборови, азбука и приказни за читање заедно.'}</p>
-      <span class="kb-go">${en ? "Open the kids' corner" : 'Отвори го детското катче'} ${svg('arr')}</span></div>
-    <div class="kb-heroes">${HEROES.map((h) => `<span class="kb-h" style="--kc:${HERO_C[h.id]}"><span class="kb-av" style="${bg(h.img)}"></span><b>${L(h.name)}</b></span>`).join('')}</div>
-  </a></section>`;
+/** Dated list of what was added lately, so a returning visitor sees at once what is new. */
+function newStrip(en) {
+  const fmt = (d) => {
+    const x = new Date(d + 'T00:00:00Z');
+    return `${x.getUTCDate()} ${L(KMON)[x.getUTCMonth()].slice(0, 3).toLowerCase()}.`;
+  };
+  const ph = (u) =>
+    u.img.startsWith('hero-')
+      ? `<div class="nw-ph hero-st"><img src="assets/img/${u.img}.webp" alt="" loading="lazy"></div>`
+      : `<div class="nw-ph" style="${bg(u.img)}"></div>`;
+  return `<section class="wrap blk" aria-labelledby="nw-h">
+    <div class="shead"><h2 id="nw-h">${en ? 'New on the site' : 'Ново на сајтот'}</h2><span class="rule"></span></div>
+    <div class="nw">${UPDATES.slice(0, 4)
+      .map(
+        (u) => `<a class="nw-c" href="${u.h}">${ph(u)}<div class="nw-tx"><p class="nw-k"><span>${L(UPD_K[u.k])}</span><time datetime="${u.d}">${fmt(u.d)}</time></p><h3>${L(u.t)}</h3><p>${L(u.s)}</p></div></a>`,
+      )
+      .join('')}</div></section>`;
+}
+
+/** The kids' story corner, with this browser's own stamp count so a child has a reason to come back. */
+function storyBand(en) {
+  const p = storyProgress(),
+    wk = weekly(),
+    got = ORDER.filter((id) => p[id] && p[id].stamp).length,
+    h = HEROES.find((x) => x.id === wk);
+  return `<section class="wrap blk"><div class="sb" style="--kc:${HERO_C[wk]}">
+    <div class="sb-fig hero-st"><img src="assets/img/hero-${wk}.webp" alt="${L(h.name)}" loading="lazy"></div>
+    <div class="sb-tx"><p class="sl-eye">★ ${en ? 'Story of the week for kids' : 'Приказна на неделата за децата'}</p>
+      <h2>${L(STORY[wk].t)}</h2>
+      <p>${en ? `A ${minutes(wk)}-minute bedtime story in Macedonian and English. Tap the coloured words to hear them, answer two questions and earn a passport stamp.` : `Приказна за пред спиење од ${minutes(wk)} мин., на македонски и англиски. Допри ги обоените зборови, одговори на две прашања и добиј печат во пасошот.`}</p>
+      <div class="sb-row"><a class="btn" href="#prikazna-${wk}">${en ? 'Read it together' : 'Читајте заедно'} ${svg('arr', 'arr')}</a>
+        <a class="sb-pass" href="#prikazni" aria-label="${en ? 'Story passport' : 'Пасош на приказни'}">${ORDER.map((id) => `<span class="sb-st${p[id] && p[id].stamp ? ' on' : ''}" style="--kc:${HERO_C[id]}"></span>`).join('')}<b>${got}/${ORDER.length}</b> ${en ? 'stamps' : 'печати'}</a></div>
+    </div>
+    <div class="sb-heroes" aria-hidden="true">${HEROES.filter((x) => x.id !== wk)
+      .map((x) => `<img src="assets/img/hero-${x.id}.webp" alt="" loading="lazy">`)
+      .join('')}</div>
+  </div></section>`;
+}
+
+/** The one published interview, large, beside an invitation to suggest the next person. */
+function people(en) {
+  const pubs = INT.filter((x) => x.id);
+  const f = pubs[0];
+  if (!f) return '';
+  return `<section class="blk wrap" aria-labelledby="pp-h">
+    <div class="shead"><h2 id="pp-h">${en ? 'Stories from our community' : 'Приказни од нашата заедница'}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
+    <div class="pp">
+      <a class="pp-main" href="#int-${f.id}"><div class="pp-ph" style="${bg(f.fimg || f.img)}">${cr(f.fimg || f.img)}</div>
+        <div class="pp-tx"><span class="badge">${t('interview')}</span><h3>${L(f.t)}</h3><p>${L(f.s)}</p><span class="pp-m">${en ? f.dateEn : f.date} · ${en ? 'in Macedonian and English' : 'на македонски и англиски'}</span></div></a>
+      <a class="pp-ask" href="#kontakt" data-topic="story"><span class="itile">${svg('mic')}</span>
+        <h3>${en ? 'Who should we talk to next?' : 'Со кого да разговараме следно?'}</h3>
+        <p>${en ? 'A grandparent who still sings the old songs, a teacher, a priest, a young dancer. Tell us whose story should be heard.' : 'Баба што уште ги пее старите песни, учител, свештеник, млад играорец. Кажете ни чија приказна треба да се слушне.'}</p>
+        <span class="wg-go">${en ? 'Suggest someone' : 'Предложете некого'} ${svg('arr')}</span></a>
+    </div></section>`;
 }
 
 export function home() {
   const en = lang === 'en';
   return `${todayHead(en)}
   ${widgets(en)}
+  ${newStrip(en)}
+  ${storyBand(en)}
+  ${people(en)}
   ${explore(en)}
-  <section class="blk wrap">
-    <div class="shead"><h2>${en ? 'Stories from our community' : 'Приказни од нашата заедница'}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
-    <div class="grid3">${INT.slice(0, 3)
-      .map((x) => intCard({ ...x, type: 'interview' }, false))
-      .join('')}</div>
-  </section>
-  ${kidsBand(en)}
 `;
 }
 

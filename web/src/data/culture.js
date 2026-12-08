@@ -216,7 +216,7 @@ export const ORA = [
     ],
   },
   {
-    r: { mk: 'Северна Македонија', en: 'Northern Macedonia' },
+    r: { mk: 'Северен регион', en: 'Northern region' },
     towns: {
       mk: 'Скопско, Скопска Црна Гора, Скопска Блатија, Полог, Велес, Овче Поле',
       en: 'Skopje area, Skopska Crna Gora, Skopska Blatija, Polog, Veles, Ovče Pole',
@@ -299,7 +299,7 @@ export const SUBPAGES = {
 export const SUBSRC = {
   umetnost: () =>
     srcLine([
-      lk('https://en.wikipedia.org/wiki/Music_of_North_Macedonia', 'Wikipedia: Music of North Macedonia'),
+      lk('https://en.wikipedia.org/wiki/Music_of_North_Macedonia', 'Wikipedia: Music of Macedonia'),
       lk('https://eprints.ugd.edu.mk/15092/', 'УГД: Народните музички инструменти'),
     ]),
   zanaeti: () =>

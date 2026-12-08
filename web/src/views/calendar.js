@@ -149,14 +149,19 @@ export function postiChart(td = todayUTC()) {
     .join('');
   return `<section class="posti" aria-labelledby="posti-h">
     <div class="pt-frame">
-      <h2 id="posti-h">${en ? 'Christmas fast' : 'Божиќни пости'} <span>${new Date(from).getUTCFullYear()}</span></h2>
-      <p class="pt-sub">${en ? '28 November – 6 January · Christmas on 7 January' : '28 ноември – 6 јануари · Божиќ на 7 јануари'}</p>
-      <div class="pt-paper">
+      <div class="pt-head">
+        <h2 id="posti-h">${en ? 'Christmas fast' : 'Божиќни пости'} <span>${new Date(from).getUTCFullYear()}</span></h2>
+        <p class="pt-sub">${en ? '28 November – 6 January · Christmas on 7 January' : '28 ноември – 6 јануари · Божиќ на 7 јануари'}</p>
         ${todayLine}
+      </div>
+      <div class="pt-paper">
         <div class="pt-grid pt-dows" aria-hidden="true">${dows.map((x) => `<span>${x}</span>`).join('')}</div>
         ${months}
       </div>
-      <div class="pt-legend">${legend}</div>
+      <div class="pt-side">
+        <div class="pt-legend">${legend}</div>
+        <p class="pt-note">${en ? 'Tap a day to see its feast. Customs differ between parishes; your priest can advise.' : 'Допрете ден за да го видите празникот. Обичаите се разликуваат од парохија до парохија; прашајте го свештеникот.'}</p>
+      </div>
     </div>
   </section>`;
 }

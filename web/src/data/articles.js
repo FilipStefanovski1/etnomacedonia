@@ -3,8 +3,8 @@ export const ARTS = {
     id: 'kitanoski',
     img: 'kit_card',
     cap: {
-      mk: 'Стојанче Китаноски, амбасадор на Република Северна Македонија во Австралија',
-      en: 'Stojanche Kitanoski, Ambassador of the Republic of North Macedonia to Australia',
+      mk: 'Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
+      en: 'Stojanche Kitanoski, Ambassador of the Republic of Macedonia to Australia',
     },
     pc: {
       mk: 'Фотографии: приватна архива на Стојанче Китаноски',
@@ -12,7 +12,7 @@ export const ARTS = {
     },
     kick: 'Интервју',
     title: 'Далеку од дома, меѓу своите',
-    stand: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Северна Македонија во Австралија',
+    stand: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
     intro: [
       'По дипломатските ангажмани во Вашингтон и Чикаго и искуството во Стокхолм, вклучително и како заменик-шеф на мисијата и привремен вршител на должност, Стојанче Китаноски во 2026 година го започнува својот прв полноправен амбасадорски мандат, во Австралија, со седиште во Канбера.',
       'Разговараме за првите впечатоци од далечниот континент, животот и семејството, македонската заедница, идните планови, љубовта кон планините и омиленото македонско јадење.',
@@ -26,8 +26,8 @@ export const ARTS = {
     name: 'Стојанче Китаноски',
     nameEn: 'Stojanche Kitanoski',
     bio: {
-      mk: 'Стојанче Китаноски е кариерен дипломат во Министерството за надворешни работи. Од септември 2026 година е амбасадор на Република Северна Македонија во Австралија, со седиште во Канбера. Претходно бил раководител на Одделението за билатерални односи со неевропски земји, а од 2022 до 2025 година заменик-шеф на мисијата во Стокхолм, каде во одреден период ја водел и Амбасадата. Службувал и како советник во Стокхолм, вицеконзул во Чикаго и прв секретар во Вашингтон. Магистрирал меѓународни односи во Виена. Зборува англиски и шведски, а се служи и со шпански и хрватски/српски јазик. Оженет е и татко на две ќерки.',
-      en: 'Stojanche Kitanoski is a career diplomat with the Ministry of Foreign Affairs. Since September 2026 he has been Ambassador of the Republic of North Macedonia to Australia, based in Canberra. He previously headed the Unit for Bilateral Relations with Non-European Countries and served as Deputy Head of Mission in Stockholm (2022–2025), where for a period he also led the Embassy. Earlier postings include Counselor in Stockholm, Vice-Consul in Chicago and First Secretary in Washington, DC. He holds an MA in International Relations from Vienna. He speaks English and Swedish, as well as Spanish and Croatian/Serbian. He is married and the father of two daughters.',
+      mk: 'Стојанче Китаноски е кариерен дипломат во Министерството за надворешни работи. Од септември 2026 година е амбасадор на Република Македонија во Австралија, со седиште во Канбера. Претходно бил раководител на Одделението за билатерални односи со неевропски земји, а од 2022 до 2025 година заменик-шеф на мисијата во Стокхолм, каде во одреден период ја водел и Амбасадата. Службувал и како советник во Стокхолм, вицеконзул во Чикаго и прв секретар во Вашингтон. Магистрирал меѓународни односи во Виена. Зборува англиски и шведски, а се служи и со шпански и хрватски/српски јазик. Оженет е и татко на две ќерки.',
+      en: 'Stojanche Kitanoski is a career diplomat with the Ministry of Foreign Affairs. Since September 2026 he has been Ambassador of the Republic of Macedonia to Australia, based in Canberra. He previously headed the Unit for Bilateral Relations with Non-European Countries and served as Deputy Head of Mission in Stockholm (2022–2025), where for a period he also led the Embassy. Earlier postings include Counselor in Stockholm, Vice-Consul in Chicago and First Secretary in Washington, DC. He holds an MA in International Relations from Vienna. He speaks English and Swedish, as well as Spanish and Croatian/Serbian. He is married and the father of two daughters.',
     },
     figs: [
       {
@@ -86,7 +86,7 @@ export const ARTS = {
       { before: 'q:12', q: 'Не мора секој да се пресели или да инвестира во Македонија за да придонесе.' },
     ],
     enT: 'Far from home, among our own',
-    enS: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of the Republic of North Macedonia to Australia',
+    enS: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of the Republic of Macedonia to Australia',
     blocks: [
       ['h', 'ПРВИ ВПЕЧАТОЦИ'],
       [
@@ -398,8 +398,8 @@ export const INT = [
     loc: 'aus',
     t: { mk: 'Далеку од дома, меѓу своите', en: 'Far from home, among our own' },
     s: {
-      mk: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Северна Македонија во Австралија',
-      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of North Macedonia to Australia',
+      mk: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
+      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of Macedonia to Australia',
     },
   },
   {

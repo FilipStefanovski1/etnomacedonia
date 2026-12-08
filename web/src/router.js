@@ -11,6 +11,9 @@ import { bindEv, nastani } from './views/events.js';
 import { bindFc } from './views/flashcards.js';
 import { home } from './views/home.js';
 import { detsko, heroById, heroPage, makeQuiz } from './views/kids.js';
+import { about, support, TOPICS } from './views/org.js';
+import { bindShelf, bindStory, storiesPage, storyById, storyPage } from './views/stories.js';
+import { STORY } from './data/kids.js';
 import { drawer, renderNav } from './views/nav.js';
 import { contact, generic, subpage } from './views/pages.js';
 import { drawPar, parohii } from './views/parishes.js';
@@ -18,22 +21,37 @@ import { artPage, lugje } from './views/people.js';
 import { molitvenik } from './views/prayers.js';
 import { cuisine, rec, recipe } from './views/recipes.js';
 
+// Addresses of pages that were retired or merged; old links still land somewhere useful.
+const MOVED = { vesti: 'lugje', galerija: 'kultura', radio: 'nastani', fc: 'detsko' };
+
 export function route() {
   let id = (location.hash || '#home').slice(1);
+  if (MOVED[id]) {
+    const to = MOVED[id];
+    history.replaceState(null, '', '#' + to);
+    id = to;
+    if (to === 'detsko') setTimeout(() => document.getElementById('fc')?.scrollIntoView({ behavior: 'smooth' }), 300);
+  }
   const r = rec(id);
   const um = SUBPAGES[id] ? id : id === 'umetnost-zanaeti' ? 'umetnost' : null;
   const art = id.startsWith('int-') ? ARTS[id.slice(4)] : null;
   const hr = heroById(id),
     kb = id === 'boenki',
+    sl = id === 'prikazni',
+    sr = storyById(id),
     kl = id === 'kalendar',
     ml = id === 'molitvenik',
     pa = id === 'parohii';
-  if (!sec(id) && !r && !um && !hr && !kb && !kl && !ml && !pa && !art) id = 'home';
+  if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art) id = 'home';
   renderNav(
-    art ? 'lugje' : r ? 'zivot' : um ? 'kultura' : hr || kb ? 'detsko' : kl || ml || pa ? 'religija' : id,
+    art ? 'lugje' : r ? 'zivot' : um ? 'kultura' : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );
   const v = document.getElementById('view');
-  v.innerHTML = art
+  v.innerHTML = sr
+    ? storyPage(sr)
+    : sl
+      ? storiesPage()
+      : art
     ? artPage(art)
     : pa
       ? parohii()
@@ -53,7 +71,11 @@ export function route() {
                     ? recipe(r)
                     : id === 'home'
                       ? home()
-                      : id === 'lugje'
+                      : id === 'organizacija'
+                        ? about()
+                        : id === 'poddrska'
+                        ? support()
+                        : id === 'lugje'
                         ? lugje()
                         : id === 'ambasada'
                           ? ambasada()
@@ -70,7 +92,7 @@ export function route() {
     id === 'home'
       ? 'Етно Македонија'
       : art
-        ? art.title + ' · Етно Македонија'
+        ? (lang === 'en' && art.enT ? art.enT : art.title) + ' · Етно Македонија'
         : (pa
             ? lang === 'en'
               ? 'Parishes in Australia'
@@ -83,7 +105,13 @@ export function route() {
                 ? lang === 'en'
                   ? 'Church calendar'
                   : 'Црковен календар'
-                : hr
+                : sr
+                  ? L(STORY[sr].t)
+                  : sl
+                  ? lang === 'en'
+                    ? 'Stories'
+                    : 'Приказни'
+                  : hr
                   ? L(hr.name)
                   : kb
                     ? lang === 'en'
@@ -94,6 +122,7 @@ export function route() {
                       : r
                         ? L(r.t)
                         : L(sec(id))) + ' · Етно Македонија';
+  if (lang === 'en') document.title = document.title.replace('Етно Македонија', 'Etno Macedonia');
   drawer(false);
   bind(id);
   if (hr) {
@@ -112,6 +141,10 @@ export function route() {
       );
   }
   if (kb) bindBoenki();
+  if (sr) bindStory(sr);
+  if (sl) bindShelf();
+  const sn = document.getElementById('sup-news');
+  if (sn) sn.onclick = () => document.getElementById('news-e')?.focus();
   if (art) {
     const c = document.getElementById('art-copy');
     if (c)
@@ -219,11 +252,15 @@ export function bind(id) {
       }
       const body = new URLSearchParams(new FormData(cf));
       body.set('lang', lang);
+      const tp = TOPICS[body.get('topic')];
+      if (tp && body.get('topic') !== 'other') body.set('msg', `[${tp[0]} / ${tp[1]}]\n\n${body.get('msg')}`);
+      body.delete('topic');
       try {
         const r = await fetch('/api/contact', { method: 'POST', body });
         const j = await r.json();
         if (!r.ok || !j.ok) throw 0;
         cf.reset();
+        st.cTopic = null;
         toast(
           lang === 'en' ? 'Thank you! Your message has been sent.' : 'Ви благодариме! Пораката е испратена.',
         );

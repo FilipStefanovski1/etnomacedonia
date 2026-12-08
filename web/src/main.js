@@ -2,6 +2,7 @@ import './styles/main.css';
 import { applyLang, lang, setLang } from './lib/i18n.js';
 import { toast } from './lib/util.js';
 import { route } from './router.js';
+import { st } from './state.js';
 import { loadEvents } from './views/events.js';
 import { renderFooter } from './views/layout.js';
 import { bindNav, drawer } from './views/nav.js';
@@ -70,6 +71,11 @@ document.getElementById('gs-q').addEventListener('input', (e) => runSearch(e.tar
 
 document.getElementById('gs-res').addEventListener('click', (e) => {
   if (e.target.closest('a')) openSearch(false);
+});
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-topic]');
+  if (a) st.cTopic = a.dataset.topic;
 });
 
 document.getElementById('news-f').addEventListener('submit', async (e) => {
