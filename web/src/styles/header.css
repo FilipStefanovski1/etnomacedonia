@@ -8,7 +8,7 @@
   --ui: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --tint: color-mix(in srgb, var(--wine) 8%, var(--paper));
   --tint-2: color-mix(in srgb, var(--wine) 13%, var(--paper));
-  --abh: 72px;
+  --abh: 76px;
   --tbh: 64px;
 }
 
@@ -66,7 +66,7 @@ kbd {
 .ab-in {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(28px, 3vw, 44px);
   height: var(--abh);
 }
 
@@ -106,7 +106,7 @@ kbd {
 /* spaces */
 .spaces {
   display: flex;
-  gap: 2px;
+  gap: clamp(4px, 0.6vw, 10px);
   height: 100%;
   align-items: center;
 }
@@ -116,7 +116,7 @@ kbd {
   align-items: center;
   gap: 4px;
   height: 40px;
-  padding: 0 10px 0 13px;
+  padding: 0 12px 0 14px;
   border: 0;
   border-radius: 9px;
   background: transparent;
@@ -165,7 +165,7 @@ kbd {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .ab-search {
   display: flex;
@@ -794,7 +794,7 @@ body.sheet-on {
 }
 @media (max-width: 1220px) {
   .ab-in {
-    gap: 16px;
+    gap: 26px;
   }
   .ab-word .tg {
     display: none;
@@ -811,7 +811,7 @@ body.sheet-on {
     padding-inline: 10px 8px;
   }
 }
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .spaces,
   .mega {
     display: none;
@@ -821,7 +821,7 @@ body.sheet-on {
   }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .tabbar {
     position: fixed;
     left: 0;
