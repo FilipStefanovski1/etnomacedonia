@@ -256,6 +256,8 @@ export const ORA = [
 ];
 
 export const SUB = {
+  0: { id: 'nosii', hint: { mk: 'Носиите од секој крај', en: 'The costumes of every region' } },
+  1: { id: 'obicai', hint: { mk: 'Од Бадник до Никољден', en: 'From Badnik to Nikoljden' } },
   2: { id: 'umetnost', hint: { mk: 'Традиционални инструменти', en: 'Traditional instruments' } },
   3: { id: 'zanaeti', hint: { mk: 'Традиционални занаети', en: 'Traditional crafts' } },
   4: { id: 'ora', hint: { mk: 'Ора од сите краеви', en: 'Dances from every region' } },

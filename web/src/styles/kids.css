@@ -582,9 +582,10 @@ a.mz-t:hover::before {
   line-height: 0.82;
   margin: 0.06em 0.1em 0 0;
   color: var(--wine);
-}.art-h {
-  font: 600 13px/1 var(--body);
-  color: var(--gold-ink);
+}
+.art-h {
+  font: 600 var(--fs-5)/1.3 var(--display);
+  color: var(--wine-ink);
   margin: 2.4em 0 1.2em;
   display: flex;
   align-items: center;
@@ -1099,4 +1100,35 @@ a.mz-t:hover::before {
     border-width: 2px;
     font-size: var(--fs-1);
   }
+}
+
+/* Section labels written in capitals (Kitanoski interview) stay small; quote headings are set large */
+.art-h.caps {
+  font: 600 var(--fs-1)/1 var(--ui);
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+}
+.art-h:not(.caps)::after { display: none; }
+.art-rh {
+  font: 600 var(--fs-4)/1.3 var(--display);
+  color: var(--wine-ink);
+  margin: var(--s-6) 0 var(--s-3);
+}
+.art-lbl {
+  font: 600 var(--fs-2)/1.4 var(--ui);
+  color: var(--ink);
+  margin: var(--s-4) 0 var(--s-2);
+}
+.art-ul {
+  margin: 0 0 var(--s-4);
+  padding-left: 1.2em;
+}
+.art-ul li { margin-bottom: var(--s-1); }
+.art-ul li::marker { color: var(--gold); }
+.art-p { margin: var(--s-4) 0; }
+
+.art-edit {
+  font: italic var(--fs-1)/1.5 var(--body);
+  color: var(--muted);
+  margin: var(--s-6) 0 var(--s-4);
 }

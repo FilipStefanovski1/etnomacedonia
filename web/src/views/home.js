@@ -70,10 +70,9 @@ function todayHead(en) {
   const church = `${en ? 'Church calendar' : 'Црковен календар'}: ${jul.getUTCDate()} ${monthName(jul.getUTCMonth())}`;
   const chips = [
     main ? `<a class="tchip feast" href="#kalendar">${svg('church')}${esc(shortFeast(L(main)))}</a>` : '',
-    `<a class="tchip ${fast === 'fast' ? 'fast' : ''}" href="#kalendar">${svg('cal')}${L(FASTL[fast] || FASTL.free)}</a>`,
+    `<a class="tchip ${fast === 'fast' ? 'fast' : ''}" href="#kalendar">${svg('cal')}${en ? 'Today: ' : 'Денес: '}${L(FASTL[fast] || FASTL.free)}</a>`,
   ].join('');
   const quick = [
-    ['#kalendar', 'cal', en ? 'Calendar' : 'Календар'],
     ['#recnik', 'abc', en ? 'Dictionary' : 'Речник'],
     ['#zivot', 'pot', en ? 'Recipes' : 'Рецепти'],
     ['#nastani', 'people', en ? 'Events' : 'Настани'],
@@ -125,11 +124,12 @@ function widgets(en) {
 
 function explore(en) {
   const sp = [
-    ['#lugje', 'book', 'c_people', en ? 'People' : 'Луѓе', en ? 'Interviews, life stories, culture and tradition' : 'Интервјуа, животни приказни, култура и традиција'],
+    ['#lugje', 'book', 'c_people', en ? 'People' : 'Луѓе', en ? 'Interviews and life stories' : 'Интервјуа и животни приказни'],
+    ['#kultura', 'brush', 'c_costume', en ? 'Culture' : 'Култура', en ? 'Dances, instruments and crafts from every region' : 'Ора, инструменти и занаети од секој крај'],
     ['#zivot', 'pot', 'c_food', en ? 'Kitchen' : 'Кујна', en ? `${REC.length} family recipes, step by step` : `${REC.length} семејни рецепти, чекор по чекор`],
     ['#religija', 'church', 'c_church', en ? 'Faith' : 'Вера', en ? 'Church calendar, prayer book and parishes' : 'Црковен календар, молитвеник и парохии'],
     ['#recnik', 'abc', 'c_kids', en ? 'Learn' : 'Учи', en ? 'Dictionary with sound, kids’ corner and cards' : 'Речник со изговор, детско катче и картички'],
-    ['#nastani', 'people', 'dancers', en ? 'Community' : 'Заедница', en ? 'Events, embassy and consulates' : 'Настани, амбасада и конзулати'],
+    ['#nastani', 'people', 'dancers', en ? 'Community' : 'Заедница', en ? 'Gatherings in Australia and Macedonia' : 'Собири во Австралија и Македонија'],
   ];
   return `<section class="wrap blk" aria-labelledby="ex-h">
     <div class="shead"><h2 id="ex-h">${en ? 'Explore' : 'Истражи'}</h2><span class="rule"></span></div>
@@ -138,7 +138,9 @@ function explore(en) {
         ([h, ic, im, t, d]) =>
           `<a class="xt" href="${h}"><div class="xt-ph" style="${bg(im)}">${cr(im)}</div><div class="xt-tx"><span class="itile">${svg(ic)}</span><span class="xt-w"><b>${t}</b><span>${d}</span></span>${svg('chev', 'xt-c')}</div></a>`,
       )
-      .join('')}</div></section>`;
+      .join('')}</div>
+    <a class="emb-row" href="#ambasada"><span class="itile">${svg('embassy')}</span><span class="emb-tx"><b>${en ? 'Embassy and consulates' : 'Амбасада и конзулати'}</b><span>${en ? 'Canberra, Melbourne, Sydney and Perth: contacts and consular services' : 'Канбера, Мелбурн, Сиднеј и Перт: контакти и конзуларни услуги'}</span></span>${svg('arr', 'arr')}</a>
+  </section>`;
 }
 
 /** Dated list of what was added lately, so a returning visitor sees at once what is new. */

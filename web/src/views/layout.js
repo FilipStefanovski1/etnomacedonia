@@ -38,7 +38,6 @@ export function renderFooter() {
   <div class="fl-body"><div class="wrap">
     <div class="fl-top">
       <div class="fl-brand">
-        <a class="fl-mark" href="#organizacija" aria-label="${t('org')}"><img src="assets/img/bridge.svg" alt="" width="368" height="96"></a>
         <p class="fl-motto">${t('motto')}</p>
         <p class="fl-about">${
           en

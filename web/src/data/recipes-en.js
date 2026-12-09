@@ -1,4 +1,39 @@
 export const REC_EN = {
+  'lepchinja-maslinki': {
+    lead: 'Soft homemade buns made from a dough with mashed potato and olives, baked in a tray.',
+    ing: [[null, ['400 g flour', '250 ml water', '300 g boiled, mashed potato', '150 g pitted olives', '1 sachet dry yeast (7 g)', '1 tablespoon olive oil', 'A pinch of salt']]],
+    steps: [
+      ['Start the yeast.', 'In a cup, mix a little flour with the yeast and some lukewarm water, and leave it until it bubbles up.'],
+      ['Make the dough.', 'Add the rest of the flour, the mashed potato, the olives, the olive oil and the salt. Knead into a dough and leave it to rise again.'],
+      ['Shape the buns.', 'Shape the dough into six balls, set them in a floured tray and leave them to rise once more.'],
+      ['Bake.', 'Bake for about 25 minutes at 210°C.'],
+    ],
+    serve: '',
+  },
+  hachapuri: {
+    lead: 'Boat-shaped breads filled with cheese, kashkaval and eggs, or with chard and ricotta.',
+    ing: [
+      ['For the dough (two khachapuri):', ['300 g flour', '100 ml lukewarm milk', '100 ml lukewarm water', '5 g dry yeast', '½ teaspoon salt', '3 tablespoons oil']],
+      ['For the filling:', ['150 g white cheese (sirenje)', '150 g kashkaval', '50 ml milk', '2 eggs', 'Butter, for brushing']],
+      ['Alternative filling:', ['2 bunches of chard', 'Ricotta, to taste']],
+    ],
+    steps: [
+      ['Make the dough.', 'Knead the flour, milk, water, yeast, salt and oil into a dough and leave it to rise.'],
+      ['Shape the khachapuri.', 'Divide the dough in two and shape each half into a boat. Spread the filling of cheese, kashkaval, milk and eggs inside.'],
+      ['Alternative filling.', 'For the chard version, sauté the chard and mix it with ricotta.'],
+      ['Bake.', 'Bake at 200°C for about 12–15 minutes, until the edges are golden. Brush with butter straight out of the oven.'],
+    ],
+    serve: '',
+  },
+  'mus-avokado': {
+    lead: 'A light, no-bake chocolate dessert made with avocado, cocoa and coconut cream.',
+    ing: [[null, ['1 large, ripe avocado', '30 g cocoa powder', '300 ml coconut cream', '20 g sugar', 'Vanilla extract', 'Raspberries, strawberries and mint leaves, to decorate']]],
+    steps: [
+      ['Blend.', 'Put everything except the fruit and mint in a blender and blend until smooth and creamy.'],
+      ['Chill.', 'Spoon the mousse into small dessert bowls and chill in the fridge for a few hours.'],
+    ],
+    serve: 'Before serving, decorate with fresh raspberries, strawberries and mint leaves.',
+  },
   'babina-chorba': {
     lead: 'A home-style soup (čorba) with veal, spinach and vegetables, cooked slowly over a low heat. It’s served with a spoonful of sour cream.',
     ing: [

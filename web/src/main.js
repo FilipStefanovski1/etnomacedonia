@@ -78,10 +78,13 @@ document.addEventListener('click', (e) => {
   if (a) st.cTopic = a.dataset.topic;
 });
 
-document.getElementById('news-f').addEventListener('submit', async (e) => {
+// The footer newsletter and the "coming soon" waitlist on the People page share one sign-up.
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('form.news-f, form.wl-f');
+  if (!f) return;
   e.preventDefault();
-  const em = document.getElementById('news-e'),
-    ok = document.getElementById('news-ok');
+  const em = f.querySelector('input[type=email]'),
+    ok = f.querySelector('input[type=checkbox]');
   if (!em.value || !em.checkValidity()) {
     toast(lang === 'en' ? 'Please enter a valid email address.' : 'Внесете важечка е-пошта.');
     em.focus();

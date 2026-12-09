@@ -1,3 +1,4 @@
+import { EXTRA } from './extra.js';
 import { cr } from '../data/credits.js';
 import { SUB, SUBPAGES, SUBSRC } from '../data/culture.js';
 import { PAR } from '../data/parishes.js';
@@ -64,14 +65,14 @@ export function contact() {
 }
 
 export function subpage(id) {
-  const s = sec('kultura'),
-    p = SUBPAGES[id],
+  const p = SUBPAGES[id] || EXTRA[id],
+    s = sec(p.parent || 'kultura'),
     name = L(p.t);
   return `<div class="wrap"><div class="phead"><div>
-    <div class="crumb"><a href="#home">${t('home')}</a> / <a href="#kultura">${L(s)}</a> / ${name}</div>
+    <div class="crumb"><a href="#home">${t('home')}</a> / <a href="#${p.parent || 'kultura'}">${L(s)}</a> / ${name}</div>
     <h1>${name}</h1><p class="intro">${L(p.intro)}</p></div>
     <div></div></div>
     ${p.body()}
-    ${SUBSRC[id] ? SUBSRC[id]() : ''}
+    ${p.src ? p.src() : SUBSRC[id] ? SUBSRC[id]() : ''}
     ${shareBand()}</div>`;
 }

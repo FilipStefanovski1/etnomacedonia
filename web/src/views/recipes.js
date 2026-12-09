@@ -20,18 +20,22 @@ export function rphCredit(p) {
 export function recFig(r) {
   const p = RPH[r.id];
   if (!p) return '';
-  return `<figure class="rfig"><img src="${p.src}" alt="${L(r.t)}" loading="lazy" style="object-position:${p.pos || 'center'}"><figcaption>${lang === 'en' ? 'Photo' : 'Фото'}: <a href="${p.u}" target="_blank" rel="noopener">${pBy(p)}</a>, <a href="https://creativecommons.org/licenses/${p.lic.replace('CC ', '').toLowerCase().replace(' ', '/')}/" target="_blank" rel="noopener">${p.lic}</a>, ${pSrc()}</figcaption></figure>`;
+  const cr = p.cr
+    ? L(p.cr)
+    : `${lang === 'en' ? 'Photo' : 'Фото'}: <a href="${p.u}" target="_blank" rel="noopener">${pBy(p)}</a>, <a href="https://creativecommons.org/licenses/${p.lic.replace('CC ', '').toLowerCase().replace(' ', '/')}/" target="_blank" rel="noopener">${p.lic}</a>, ${pSrc()}`;
+  return `<figure class="rfig"><img src="${p.src}" alt="${L(r.t)}" loading="lazy" style="object-position:${p.pos || 'center'}"><figcaption>${cr}</figcaption></figure>`;
 }
 
+// Cards show the dish only; the photo credit sits under the photo on the recipe page.
 export function dish(r) {
   const p = RPH[r.id];
   if (p)
-    return `<div class="dish has-ph" style="background:url('${p.src}') ${p.pos || 'center'}/cover no-repeat" role="img" aria-label="${L(r.t)}"><span class="hcredit">${rphCredit(p)}</span></div>`;
-  return `<div class="dish"><span class="ini">${L(r.t).charAt(0)}</span><span class="ph-note">${lang === 'en' ? 'Photo coming soon' : 'Фотографија наскоро'}</span></div>`;
+    return `<div class="dish has-ph" style="background:url('${p.src}') ${p.pos || 'center'}/cover no-repeat" role="img" aria-label="${L(r.t)}"></div>`;
+  return `<div class="dish" aria-hidden="true"><span class="ini">${L(r.t).charAt(0)}</span></div>`;
 }
 
 export function recipeCard(r) {
-  return `<a class="card" href="#recept-${r.id}"><div class="ph" style="aspect-ratio:auto">${dish(r)}<span class="badge lt">${L(r.region)}</span></div>
+  return `<a class="card" href="#recept-${r.id}"><div class="ph" style="aspect-ratio:auto">${dish(r)}</div>
    <div class="tx"><h3>${L(r.t)}</h3><span class="go">${svg('arr')}</span></div></a>`;
 }
 
@@ -55,7 +59,7 @@ export function recipe(r0) {
     <div class="recipe">
      <aside class="ing"><h2>${lang === 'en' ? 'Ingredients' : 'Потребни состојки'}</h2>${r.ing.map(([h, items]) => `${h ? `<h3>${h}</h3>` : ''}<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`).join('')}</aside>
      <div class="steps"><h2>${lang === 'en' ? 'Method' : 'Подготовка'}</h2><ol>${r.steps.map(([b, p]) => `<li><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ol>
-      <div class="serve"><h2>${lang === 'en' ? 'To serve' : 'Послужување'}</h2><p>${r.serve}</p></div>${r.extra ? `<div class="serve"><h2>${r.extra[0]}</h2><p>${r.extra[1]}</p></div>` : ''}<p class="sign">${L(AUTHOR)} · <a href="https://www.youtube.com/@bobanbilbilovski" target="_blank" rel="noopener" style="color:inherit">▶ YouTube</a></p></div>
+      <div class="serve"><h2>${lang === 'en' ? 'To serve' : 'Послужување'}</h2><p>${r.serve}</p></div>${r.extra ? `<div class="serve"><h2>${r.extra[0]}</h2><p>${r.extra[1]}</p></div>` : ''}<p class="sign">${r.by ? `${L(r.by)} · <a href="#int-${r.from}" style="color:inherit">${lang === 'en' ? 'Read the interview' : 'Прочитајте го интервјуто'}</a>` : `${L(AUTHOR)} · <a href="https://www.youtube.com/@bobanbilbilovski" target="_blank" rel="noopener" style="color:inherit">▶ YouTube</a>`}</p></div>
     </div>
     <div class="shead" style="margin-top:34px"><h2>${lang === 'en' ? 'More recipes' : 'Уште рецепти'}</h2><span class="rule"></span><a class="more" href="#zivot">${lang === 'en' ? 'All recipes' : 'Сите рецепти'} ${svg('arr', 'arr')}</a></div>
     <div class="rgrid">${recSorted()

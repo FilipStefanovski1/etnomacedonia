@@ -25,6 +25,8 @@ const SPACES = [
       ['#umetnost', 'phones', X('Народни инструменти', 'Folk instruments'), X('Какви се и како звучат', 'What they are and how they sound')],
       ['#zanaeti', 'brush', X('Занаети', 'Crafts'), X('Од колено на колено', 'Passed down the generations')],
       ['#ora', 'people', X('Ора', 'Folk dances'), X('Од сите краеви на Македонија', 'From every region of Macedonia')],
+      ['#obicai', 'cal', X('Обичаи низ годината', 'Customs through the year'), X('Од Бадник до Никољден', 'From Badnik to Nikoljden')],
+      ['#nosii', 'heart', X('Народни носии', 'Folk costumes'), X('Носиите од секој крај', 'The costumes of every region')],
     ],
     feat() {
       const x = INT.find((i) => i.id);
@@ -53,6 +55,7 @@ const SPACES = [
     links: [
       ['#kalendar', 'cal', X('Црковен календар', 'Church calendar'), X('Празници и пости за 2026 и 2027', 'Feasts and fasts for 2026 and 2027')],
       ['#molitvenik', 'book', X('Молитвеник', 'Prayer book'), X('Молитви за секој ден', 'Prayers for every day')],
+      ['#manastiri', 'church', X('Манастирите на Македонија', 'Monasteries of Macedonia'), X('Историја, фрески и празници', 'History, frescoes and feast days')],
       ['#parohii', 'pin', X('Парохии и манастири', 'Parishes and monasteries'), X('Македонски цркви во Австралија', 'Macedonian churches in Australia')],
       ['#religija', 'church', X('Вера и традиција', 'Faith and tradition'), X('Охридската архиепископија и поуки', 'The Archbishopric of Ohrid and teachings')],
     ],
@@ -68,6 +71,7 @@ const SPACES = [
     d: X('Јазик за цело семејство', 'Language for the whole family'),
     links: [
       ['#recnik', 'abc', X('Речник', 'Dictionary'), X('Македонски и англиски, со изговор', 'Macedonian and English, with sound')],
+      ['#izrazi', 'book', X('Изрази и стари зборови', 'Sayings and old words'), X('Поговорки и зборовите на бабите', 'Proverbs and the words of our grandparents')],
       ['#detsko', 'heart', X('Детско катче', "Kids' corner"), X('Херои, приказни и картички', 'Heroes, stories and cards')],
       ['#prikazni', 'book', X('Приказни за деца', "Children's stories"), X('Читај, учи зборови, собирај печати', 'Read, learn words, collect stamps')],
       ['#boenki', 'brush', X('Боенки', 'Colouring pages'), X('За печатење или боење на екран', 'Print them or colour on screen')],
@@ -101,6 +105,10 @@ const SPACE_OF = {
   home: 'home',
   lugje: 'stories',
   kultura: 'stories',
+  obicai: 'stories',
+  nosii: 'stories',
+  manastiri: 'faith',
+  izrazi: 'learn',
   vesti: 'stories',
   galerija: 'stories',
   zivot: 'kitchen',

@@ -3,6 +3,17 @@
 // k is the section label key: people, kitchen, faith, learn, kids.
 export const UPDATES = [
   {
+    d: '2026-12-09',
+    k: 'people',
+    h: '#int-mladenovski',
+    img: 'mlad_card',
+    t: { mk: 'Интервју: Биљана Младеновски', en: 'Interview: Biljana Mladenovski' },
+    s: {
+      mk: 'Меѓу професијата, семејството и духовноста, со три рецепти од нејзината кујна.',
+      en: 'Between career, family and faith, with three recipes from her kitchen.',
+    },
+  },
+  {
     d: '2026-12-08',
     k: 'kids',
     h: '#prikazni',

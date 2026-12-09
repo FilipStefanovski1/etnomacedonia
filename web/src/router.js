@@ -1,5 +1,6 @@
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
+import { EXTRA } from './views/extra.js';
 import { L, lang, sec, t } from './lib/i18n.js';
 import { svg, toast } from './lib/util.js';
 import { st } from './state.js';
@@ -33,7 +34,7 @@ export function route() {
     if (to === 'detsko') setTimeout(() => document.getElementById('fc')?.scrollIntoView({ behavior: 'smooth' }), 300);
   }
   const r = rec(id);
-  const um = SUBPAGES[id] ? id : id === 'umetnost-zanaeti' ? 'umetnost' : null;
+  const um = SUBPAGES[id] || EXTRA[id] ? id : id === 'umetnost-zanaeti' ? 'umetnost' : null;
   const art = id.startsWith('int-') ? ARTS[id.slice(4)] : null;
   const hr = heroById(id),
     kb = id === 'boenki',
@@ -51,7 +52,7 @@ export function route() {
     id = 'home';
   }
   renderNav(
-    art ? 'lugje' : r ? 'zivot' : um ? 'kultura' : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
+    art ? 'lugje' : r ? 'zivot' : um ? (EXTRA[um] ? EXTRA[um].parent : 'kultura') : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );
   const v = document.getElementById('view');
   v.innerHTML = sr
@@ -125,13 +126,22 @@ export function route() {
                       ? 'Colouring pages'
                       : 'Боенки'
                     : um
-                      ? L(SUBPAGES[um].t)
+                      ? L((SUBPAGES[um] || EXTRA[um]).t)
                       : r
                         ? L(r.t)
                         : L(sec(id))) + ' · Етно Македонија';
   if (lang === 'en') document.title = document.title.replace('Етно Македонија', 'Etno Macedonia');
   drawer(false);
   bind(id);
+  // Old words on the sayings page open the dictionary at that word.
+  if (EXTRA[id])
+    document.querySelectorAll('.defs [data-dq]').forEach(
+      (a) =>
+        (a.onclick = () => {
+          st.dQuery = a.dataset.dq;
+          st.dDir = 'mk';
+        }),
+    );
   if (hr) {
     makeQuiz(hr);
     document.querySelectorAll('.story [data-dq]').forEach(

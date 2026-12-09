@@ -85,28 +85,20 @@ footer {
 }
 .fl-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
   gap: 48px 48px;
-  padding-block: 12px 48px;
+  padding-block: 24px 48px;
 }
 
-.fl-mark {
-  display: inline-block;
-  border-radius: var(--r-sm);
-}
-.fl-mark img {
-  display: block;
-  width: 176px;
-  height: auto;
-}
 .fl-motto {
-  margin: 16px 0 12px;
+  margin: 0 0 var(--s-4);
   font-family: var(--display);
   font-weight: 600;
-  font-size: var(--fs-5);
-  line-height: 1.15;
+  font-size: var(--fs-7);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: var(--white);
-  max-width: 14ch;
+  max-width: 12ch;
   text-wrap: balance;
 }
 .fl-about {
@@ -164,7 +156,7 @@ footer .social svg {
 .fcol a {
   display: inline-block;
   padding-block: 4px;
-  font-size: var(--fs-2);
+  font-size: var(--fs-3);
   color: var(--f-ink);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -186,14 +178,12 @@ footer .social svg {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
-  padding: 16px 24px 16px 16px;
-  background: var(--wine-deep);
-  border: 1px solid var(--f-rule);
-  border-radius: var(--r);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--f-rule);
 }
 .fl-seal {
-  width: 76px;
-  height: 76px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: var(--cream);
   border: 2px solid var(--gold);
@@ -202,7 +192,7 @@ footer .social svg {
   flex-shrink: 0;
 }
 .fl-seal img {
-  width: 48px;
+  width: 34px;
   height: auto;
 }
 .fl-plaque p {
@@ -242,7 +232,6 @@ footer .social svg {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 32px;
-  margin-top: 32px;
   padding-block: 24px 24px;
   padding-right: 64px; /* clear of the back-to-top button */
   border-top: 1px solid var(--f-rule);
@@ -295,21 +284,20 @@ footer a:focus-visible {
     padding-bottom: 32px;
   }
   .fl-motto {
-    font-size: var(--fs-5);
+    font-size: var(--fs-6);
   }
   .fl-plaque {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px 16px;
-    padding: 16px;
   }
   .fl-seal {
-    width: 60px;
-    height: 60px;
+    width: 48px;
+    height: 48px;
     grid-row: span 2;
     align-self: start;
   }
   .fl-seal img {
-    width: 38px;
+    width: 30px;
   }
   .fl-plaque p {
     font-size: var(--fs-2);

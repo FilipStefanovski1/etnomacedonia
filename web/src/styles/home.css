@@ -344,7 +344,7 @@ a.wg:hover .wg-go svg,
 
 .xgrid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 .xt {
@@ -499,12 +499,6 @@ a.wg:hover .wg-go svg,
   .xt {
     grid-column: span 2;
   }
-  .xt:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-  .xt:nth-child(n + 4) .xt-ph {
-    aspect-ratio: 16 / 9;
-  }
 }
 
 @media (max-width: 760px) {
@@ -636,3 +630,21 @@ a.wg:hover .wg-go svg,
     transition: none;
   }
 }
+
+/* Embassy: one quiet row under Explore, not another card */
+.emb-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.emb-tx { display: grid; gap: var(--s-1); }
+.emb-tx b { font: 600 var(--fs-4)/1.3 var(--display); color: var(--wine-ink); }
+.emb-tx span { font-size: var(--fs-2); color: var(--muted); }
+.emb-row .arr { width: 20px; height: 20px; color: var(--wine); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.emb-row:hover .arr { transform: translateX(4px); }
