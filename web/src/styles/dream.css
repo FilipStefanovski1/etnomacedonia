@@ -1,36 +1,36 @@
 .dr {
-  margin: 34px 0 10px;
-  padding: 28px 24px 26px;
-  border-radius: 24px;
-  background: linear-gradient(160deg, #fff7e8 0%, #fdeee6 100%);
-  border: 2px dashed #e6b98a;
+  margin: 32px 0 12px;
+  padding: 32px 24px 24px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--paper) 0%, var(--sand) 100%);
+  border: 2px dashed var(--gold-soft);
 }
 .dr h2 {
   font-family: var(--display);
   color: var(--wine);
-  font-size: clamp(26px, 3.4vw, 36px);
-  margin: 0 0 6px;
+  font-size: var(--fs-6);
+  margin: 0 0 8px;
 }
 .dr > p.lead {
-  margin: 0 0 20px;
-  font-size: 17px;
+  margin: 0 0 24px;
+  font-size: var(--fs-3);
   max-width: 62ch;
 }
 .dr-heroes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 26px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 .dr-h {
   display: block;
   text-decoration: none;
   color: inherit;
-  background: #fff;
-  border-radius: 20px;
-  padding: 14px 12px 16px;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 16px 12px 16px;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(120, 60, 20, 0.08);
+  box-shadow: var(--sh-1);
 }
 .dr-h .av {
   width: 84px;
@@ -39,23 +39,23 @@
   border-radius: 50%;
   background-size: cover;
   background-position: center;
-  border: 3px solid #f3c27a;
+  border: 3px solid var(--gold-soft);
 }
 .dr-h b {
   display: block;
   font-family: var(--display);
   color: var(--wine);
-  font-size: 19px;
+  font-size: var(--fs-4);
 }
 .dr-bub {
   position: relative;
   display: inline-block;
   margin-top: 8px;
-  color: var(--ink, #2d1d18);
-  background: #fff4d6;
-  border-radius: 16px;
+  color: var(--ink, var(--ink));
+  background: var(--sand);
+  border-radius: var(--r);
   padding: 8px 12px;
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.35;
 }
 .dr-bub::before {
@@ -63,127 +63,127 @@
   position: absolute;
   top: -7px;
   left: 50%;
-  margin-left: -7px;
+  margin-left: -8px;
   border: 7px solid transparent;
   border-top: 0;
-  border-bottom-color: #fff4d6;
+  border-bottom-color: var(--sand);
 }
 .dr-q {
   font-family: var(--display);
   color: var(--wine);
-  font-size: clamp(22px, 2.8vw, 28px);
-  margin: 6px 0 12px;
+  font-size: var(--fs-6);
+  margin: 8px 0 12px;
 }
 .dr-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 .dr-grid button {
-  background: #fff;
-  border: 2px solid #f0d6b6;
-  border-radius: 18px;
-  padding: 12px 6px 10px;
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 12px 8px 12px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-1);
   cursor: pointer;
   transition:
     transform 0.15s,
     border-color 0.15s;
-  color: var(--ink, #2d1d18);
+  color: var(--ink, var(--ink));
   overflow-wrap: anywhere;
   hyphens: auto;
   line-height: 1.3;
 }
 .dr-grid button span {
   display: block;
-  font-size: 34px;
+  font-size: var(--fs-6);
   line-height: 1.1;
   margin-bottom: 4px;
 }
 .dr-grid button:hover {
   transform: translateY(-3px);
-  border-color: #e39b52;
+  border-color: var(--gold);
 }
 .dr-grid button[aria-pressed='true'] {
   border-color: var(--wine);
-  background: #fff1ea;
+  background: var(--sand);
   transform: scale(1.04);
 }
 .dr-out {
-  margin-top: 18px;
+  margin-top: 16px;
   min-height: 120px;
 }
 .dr-all {
-  margin-top: 14px;
-  background: #fff;
-  border-radius: 18px;
+  margin-top: 16px;
+  background: var(--white);
+  border-radius: var(--r-lg);
   padding: 4px 16px;
-  border: 2px solid #f0d6b6;
+  border: 2px solid var(--line);
 }
 .dr-all summary {
   cursor: pointer;
   padding: 12px 0;
   font-family: var(--display);
-  font-size: 19px;
+  font-size: var(--fs-4);
   color: var(--wine);
 }
 .dr-all input {
   width: 100%;
   box-sizing: border-box;
   font: inherit;
-  font-size: 16px;
-  padding: 11px 14px;
-  border: 2px solid #f0d6b6;
-  border-radius: 14px;
-  margin: 2px 0 8px;
+  font-size: var(--fs-2);
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+  margin: 2.0px 0 8px;
 }
 .dr-ct {
   font-family: var(--display);
   color: var(--wine);
-  font-size: 17px;
-  margin: 14px 0 8px;
+  font-size: var(--fs-3);
+  margin: 16px 0 8px;
 }
 .dr-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .dr-list button {
-  background: #fff8ee;
-  border: 2px solid #f0d6b6;
-  border-radius: 30px;
-  padding: 7px 14px 7px 10px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 8px 16px 8px 12px;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-2);
   cursor: pointer;
-  color: var(--ink, #2d1d18);
+  color: var(--ink, var(--ink));
 }
 .dr-list button span {
-  font-size: 20px;
-  margin-right: 6px;
+  font-size: var(--fs-4);
+  margin-right: 8px;
   vertical-align: -2px;
 }
 .dr-list button:hover {
-  border-color: #e39b52;
+  border-color: var(--gold);
 }
 .dr-list button[aria-pressed='true'] {
   border-color: var(--wine);
-  background: #fff1ea;
+  background: var(--sand);
 }
 .dr-wait {
   text-align: center;
-  font-size: 18px;
+  font-size: var(--fs-3);
   color: var(--muted);
-  margin: 30px 0;
+  margin: 32px 0;
 }
 .dr-big {
-  background: #fff;
-  border-radius: 22px;
-  padding: 20px;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 24px;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(120, 60, 20, 0.1);
+  box-shadow: var(--sh-1);
   animation: drpop 0.35s ease;
 }
 @keyframes drpop {
@@ -202,9 +202,9 @@
 }
 .dr-say {
   font-family: var(--display);
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: var(--fs-6);
   color: var(--wine);
-  margin: 8px 0 6px;
+  margin: 8px 0 8px;
   line-height: 1.25;
 }
 .dr-say span {
@@ -216,16 +216,16 @@
   color: var(--muted);
 }
 .dr-tip {
-  margin: 10px 0 0;
-  font-size: 16px;
+  margin: 12px 0 0;
+  font-size: var(--fs-2);
 }
 .dr-par {
-  margin-top: 20px;
-  background: #fbf1de;
+  margin-top: 24px;
+  background: var(--sand);
   border: 1px solid var(--gold-soft);
   border-radius: var(--r);
-  padding: 14px 18px;
-  font-size: 15.5px;
+  padding: 16px 16px;
+  font-size: var(--fs-2);
   line-height: 1.55;
 }
 .dr-par b {
@@ -241,7 +241,7 @@
 }
 @media (max-width: 460px) {
   .dr {
-    padding: 22px 14px;
+    padding: 24px 16px;
   }
   .dr-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

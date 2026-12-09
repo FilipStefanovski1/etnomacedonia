@@ -125,7 +125,7 @@ function widgets(en) {
 
 function explore(en) {
   const sp = [
-    ['#lugje', 'book', 'c_people', en ? 'Stories' : 'Приказни', en ? 'Interviews, life stories, culture and tradition' : 'Интервјуа, животни приказни, култура и традиција'],
+    ['#lugje', 'book', 'c_people', en ? 'People' : 'Луѓе', en ? 'Interviews, life stories, culture and tradition' : 'Интервјуа, животни приказни, култура и традиција'],
     ['#zivot', 'pot', 'c_food', en ? 'Kitchen' : 'Кујна', en ? `${REC.length} family recipes, step by step` : `${REC.length} семејни рецепти, чекор по чекор`],
     ['#religija', 'church', 'c_church', en ? 'Faith' : 'Вера', en ? 'Church calendar, prayer book and parishes' : 'Црковен календар, молитвеник и парохии'],
     ['#recnik', 'abc', 'c_kids', en ? 'Learn' : 'Учи', en ? 'Dictionary with sound, kids’ corner and cards' : 'Речник со изговор, детско катче и картички'],

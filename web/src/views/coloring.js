@@ -88,7 +88,7 @@ export function boenki() {
           <button class="btn ghost" id="dl-words">${lang === 'en' ? 'Words · 10 pages' : 'Зборови · 10 страници'}</button>
           <button class="btn ghost" id="dl-nums">${lang === 'en' ? 'Numbers · 10 pages' : 'Бројки · 10 страници'}</button>
           <button class="btn ghost" id="dl-vez">${lang === 'en' ? 'Embroidery patterns · 3 pages' : 'Шари од вез · 3 страници'}</button>
-          <p class="muted" id="dl-msg" style="font-size:13px;margin:0"></p></div>
+          <p class="muted" id="dl-msg" style="font-size:var(--fs-1);margin:0"></p></div>
       </div></div></div>`;
 }
 

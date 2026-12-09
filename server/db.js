@@ -78,6 +78,10 @@ const SEED_WATCH = [
   ['https://stnedela.org/', 'Црква Св. Недела, Дурам (Канада)'],
   ['https://umdiaspora.org/', 'Обединета македонска дијаспора'],
   ['https://www.sbs.com.au/language/macedonian/mk', 'СБС на македонски'],
+  ['https://macedonianfootball.com/', 'Македонски фудбал (Масо куп)'],
+  ['https://www.macedoniawa.com.au/events/index.php', 'Македонска заедница на ЗА, Перт'],
+  ['https://www.pracc.com.au/Whats-On', 'PRACC, Мелбурн (ФОМКУД Илинден)'],
+  ['https://mia.mk/', 'МИА (настани во Македонија)'],
 ];
 
 async function postgres(url) {
@@ -121,22 +125,31 @@ async function open() {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   const d = url ? await postgres(url) : await sqlite();
   await d.script(SCHEMA(d.kind === 'postgres'));
-  // First run: load the events that ship with the site.
-  const { n } = await d.get('SELECT count(*) AS n FROM events');
-  if (Number(n) === 0) {
-    for (const e of SEED_EVENTS)
-      await d.run(
-        "INSERT INTO events (id, day, data, status, created_at) VALUES (?, ?, ?, 'approved', ?) ON CONFLICT (id) DO NOTHING",
-        e.id,
-        e.d,
-        JSON.stringify(e),
-        now(),
-      );
-    console.log(`[db] seeded ${SEED_EVENTS.length} events`);
+  // Events that ship with the site: new ones are added on start, and corrections made in the
+  // site's list (a fixed link or time) reach rows already in the database. Rejected ones stay rejected.
+  const have = new Map((await d.all('SELECT id, data, status FROM events')).map((r) => [r.id, r]));
+  let added = 0,
+    fixed = 0;
+  for (const e of SEED_EVENTS) {
+    const data = JSON.stringify(e),
+      row = have.get(e.id);
+    if (!row)
+      added += (
+        await d.run(
+          "INSERT INTO events (id, day, data, status, created_at) VALUES (?, ?, ?, 'approved', ?) ON CONFLICT (id) DO NOTHING",
+          e.id,
+          e.d,
+          data,
+          now(),
+        )
+      ).changes;
+    else if (row.status !== 'rejected' && row.data !== data)
+      fixed += (await d.run('UPDATE events SET day = ?, data = ? WHERE id = ?', e.d, data, e.id)).changes;
   }
-  const w = await d.get('SELECT count(*) AS n FROM watch');
-  if (Number(w.n) === 0)
-    for (const [url, label] of SEED_WATCH)
+  if (added || fixed) console.log(`[db] seed events: ${added} added, ${fixed} updated`);
+  // Sources to watch: ones added to SEED_WATCH later are picked up on the next start.
+  const watched = new Set((await d.all('SELECT url FROM watch')).map((r) => r.url));
+  for (const [url, label] of SEED_WATCH.filter(([u]) => !watched.has(u)))
       await d.run(
         'INSERT INTO watch (url, label, created_at) VALUES (?, ?, ?) ON CONFLICT (url) DO NOTHING',
         url,

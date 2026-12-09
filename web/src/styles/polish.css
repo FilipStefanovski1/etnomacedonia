@@ -1,12 +1,12 @@
 /* ---- почист изглед ---- */
 section.blk {
-  padding-block: 60px 4px;
+  padding-block: 64px 4px;
 }
 .homeorn {
-  padding-block: 56px 0;
+  padding-block: 64px 0;
 }
 .homeorn + section.blk {
-  padding-top: 36px;
+  padding-top: 32px;
 }
 .shead {
   justify-content: space-between;
@@ -17,7 +17,7 @@ section.blk {
   display: none;
 }
 .shead h2 {
-  font-size: 30px;
+  font-size: var(--fs-6);
   letter-spacing: -0.005em;
 }
 .card,
@@ -25,10 +25,8 @@ section.blk {
 .tile,
 .radio .bar {
   border: 0;
-  background: #fff;
-  box-shadow:
-    0 1px 3px rgba(60, 20, 10, 0.05),
-    0 6px 22px rgba(60, 20, 10, 0.06);
+  background: var(--white);
+  box-shadow: var(--sh-1);
 }
 .card,
 .cat {
@@ -37,12 +35,10 @@ section.blk {
 .card:hover,
 .cat:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 2px 6px rgba(60, 20, 10, 0.06),
-    0 14px 32px rgba(60, 20, 10, 0.1);
+  box-shadow: var(--sh-2);
 }
 .grid3 {
-  gap: 26px;
+  gap: 24px;
 }
 .grid3 .card .ph {
   aspect-ratio: 16/10;
@@ -52,60 +48,57 @@ section.blk {
   display: none;
 }
 .card .tx {
-  padding: 20px 24px 22px;
+  padding: 24px 24px 24px;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: 8px;
 }
 .card h3 {
-  font-size: 21px;
+  font-size: var(--fs-4);
   line-height: 1.22;
 }
 .card .sub {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.5;
 }
 .card .meta {
   color: var(--muted);
-  font-size: 15px;
-}
-.badge {
+  font-size: var(--fs-2);
+}.badge {
   top: 14px;
   left: 14px;
   background: var(--gold-soft);
   color: var(--wine-ink);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--fs-1);
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 3px;
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
 }
 .grid6 {
-  gap: 18px;
+  gap: 16px;
 }
 .cat .tx {
-  padding: 14px 16px 18px;
+  padding: 16px 16px 16px;
 }
 .cat h3 {
-  font-size: 17.5px;
+  font-size: var(--fs-3);
   line-height: 1.25;
 }
 .cat h3 svg {
   display: none;
 }
 .cat p {
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.45;
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .strip {
-  gap: 26px;
-  padding-block: 0 60px;
+  gap: 24px;
+  padding-block: 0 64px;
 }
 .tile {
   border-radius: var(--r);
-  padding: 18px 22px;
+  padding: 16px 24px;
   min-height: 96px;
 }
 .radio .bar {
@@ -113,9 +106,9 @@ section.blk {
 }
 @media (max-width: 560px) {
   .shead h2 {
-    font-size: 25px;
+    font-size: var(--fs-5);
   }
   section.blk {
-    padding-block: 44px 4px;
+    padding-block: 48px 4px;
   }
 }

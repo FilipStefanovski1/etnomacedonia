@@ -36,7 +36,7 @@ export function recipeCard(r) {
 }
 
 export function cuisine(s) {
-  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p><div class="divorn">${svg('orn')}</div></div>
+  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p></div>
     <div class="feature" style="${bg(s.img)};min-height:180px;background-position:center"></div></div>
     <div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Recipes' : 'Рецепти'}</h2><span class="rule"></span></div>
     <div class="rgrid">${recSorted().map(recipeCard).join('')}</div>

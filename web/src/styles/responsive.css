@@ -16,13 +16,13 @@
   }
   .share {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0 0 20px;
+    padding: 0 0 24px;
   }
   .share > div:not(.ph) {
-    padding: 0 20px;
+    padding: 0 24px;
   }
   .share .btn {
-    margin-left: 20px;
+    margin-left: 24px;
     justify-self: start;
   }
   .contact {
@@ -44,17 +44,17 @@
   .slide .bg::after {
     background: linear-gradient(
       180deg,
-      rgba(255, 250, 245, 0.94) 0%,
-      rgba(255, 250, 245, 0.82) 55%,
-      rgba(255, 250, 245, 0.2) 100%
+      color-mix(in srgb, var(--paper) 94%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 82%, transparent) 55%,
+      color-mix(in srgb, var(--paper) 20%, transparent) 100%
     );
   }
   .radio .bar {
-    padding: 10px 16px;
+    padding: 12px 16px;
     gap: 12px;
   }
   .radio .ttl {
-    font-size: 17px;
+    font-size: var(--fs-3);
   }
   .radio .ttl svg {
     width: 32px;
@@ -65,7 +65,7 @@
   }
   .shead {
     flex-wrap: wrap;
-    gap: 6px 14px;
+    gap: 8px 16px;
   }
   .shead h2 {
     white-space: normal;
@@ -83,8 +83,8 @@
   }
   .feature .ov {
     width: 100%;
-    background: linear-gradient(180deg, rgba(55, 40, 12, 0), rgba(55, 40, 12, 0.82) 25%);
-    padding-top: 60px;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--night) 82%, transparent) 25%);
+    padding-top: 64px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

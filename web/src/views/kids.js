@@ -10,7 +10,7 @@ import { crumb } from './layout.js';
 export const heroById = (id) => HEROES.find((h) => 'heroj-' + h.id === id);
 
 /** Each hero has an own colour, used for their card, name and story. */
-export const HERO_C = { gorjan: '#b4531d', mila: '#b23a63', gorazd: '#13756a', stefan: '#2b5c9c' };
+export const HERO_C = { gorjan: 'var(--k-gorjan)', mila: 'var(--k-mila)', gorazd: 'var(--k-gorazd)', stefan: 'var(--k-stefan)' };
 
 /** Full-body cut-out of each hero (transparent WebP), standing on a soft stage in their colour. */
 const heroBody = (h, cls = 'hero-st') =>
@@ -96,9 +96,9 @@ export function detsko() {
      <p class="intro">${lang === 'en' ? 'Meet our four heroes from Australia. Play, learn Macedonian words and colour letters with them.' : 'Запознајте ги нашите четири херои од Австралија. Со нив играме, учиме македонски зборови и боиме букви.'}</p></div>
      <div class="feature kids-banner" style="${bg('kbanner')}"></div></div>
     <nav class="kplay" aria-label="${lang === 'en' ? 'Play' : 'Играј'}">
-      <a href="#fc" style="--kc:#b4531d"><span class="kp-ic" aria-hidden="true">АБ</span><b>${lang === 'en' ? 'Alphabet cards' : 'Картички со азбуката'}</b><small>${lang === 'en' ? 'Listen and repeat' : 'Слушни и повтори'}</small></a>
-      <a href="#boenki" style="--kc:#13756a"><span class="kp-ic" aria-hidden="true">${svg('brush')}</span><b>${lang === 'en' ? 'Colouring pages' : 'Боенки'}</b><small>${lang === 'en' ? 'On screen or printed' : 'На екран или испечатени'}</small></a>
-      <a href="#prikazni" style="--kc:#b23a63"><span class="kp-ic" aria-hidden="true">${svg('book')}</span><b>${lang === 'en' ? 'Stories' : 'Приказни'}</b><small>${lang === 'en' ? 'With our four heroes' : 'Со нашите четири херои'}</small></a>
+      <a href="#fc" style="--kc:var(--k-gorjan)"><span class="kp-ic" aria-hidden="true">АБ</span><b>${lang === 'en' ? 'Alphabet cards' : 'Картички со азбуката'}</b><small>${lang === 'en' ? 'Listen and repeat' : 'Слушни и повтори'}</small></a>
+      <a href="#boenki" style="--kc:var(--k-gorazd)"><span class="kp-ic" aria-hidden="true">${svg('brush')}</span><b>${lang === 'en' ? 'Colouring pages' : 'Боенки'}</b><small>${lang === 'en' ? 'On screen or printed' : 'На екран или испечатени'}</small></a>
+      <a href="#prikazni" style="--kc:var(--k-mila)"><span class="kp-ic" aria-hidden="true">${svg('book')}</span><b>${lang === 'en' ? 'Stories' : 'Приказни'}</b><small>${lang === 'en' ? 'With our four heroes' : 'Со нашите четири херои'}</small></a>
     </nav>
     <div class="shead" style="margin-top:18px"><h2>${lang === 'en' ? 'Our heroes' : 'Нашите херои'}</h2><span class="rule"></span></div>
     <div class="heroes">${HEROES.map(heroCard).join('')}</div>
@@ -129,7 +129,7 @@ export function heroPage(h) {
   return `<div class="wrap kids" style="--kc:${HERO_C[h.id]}"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#detsko">${L(s)}</a> / ${L(h.name)}</div>
     <div class="hero-head">${heroBody(h, 'hero-st hero-big')}
       <div><p class="eyebrow">${L(h.role)}</p><h1 class="hero-h1">${L(h.name)}</h1><p class="hero-vals big">${L(h.vals)}</p>
-        <p class="intro" style="margin-top:14px">${h.intro.mk}</p><p class="muted" lang="en">${h.intro.en}</p>
+        <p class="intro" style="margin-top:14px" lang="mk">${h.intro.mk}</p><p class="muted" lang="en">${h.intro.en}</p>
         <p class="gram"><span class="tag" style="margin-left:0">${lang === 'en' ? 'Theme' : 'Тема'}: ${L(h.theme)}</span></p></div></div>
     ${(() => {
       const a = ANIMALS.find((x) => x.h === h.id);

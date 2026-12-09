@@ -1,12 +1,10 @@
 /* instruments */
 .igroup {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 .igroup h3.gt {
   font-family: var(--display);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--fs-4);
   color: var(--wine-ink);
   margin-bottom: 12px;
   display: flex;
@@ -19,29 +17,84 @@
   height: 1px;
   background: var(--gold-soft);
 }
-.inst {
+/* Culture pages: typeset, not boxed. See DESIGN.md › Components › Lists before cards */
+.cx { margin-top: var(--s-7); }
+.cx-h,
+.reg-h h3 {
+  font-family: var(--display);
+  font-size: var(--fs-5);
+  color: var(--wine-ink);
+  margin: 0 0 var(--s-3);
+}
+.defs {
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: var(--s-7);
 }
-.inst .topic {
-  border-top: 3px solid var(--gold);
+.defs > div {
+  border-top: 1px solid var(--line);
+  padding: var(--s-4) 0 var(--s-5);
 }
-.inst .topic p {
+.defs dt {
+  font-family: var(--display);
+  font-size: var(--fs-4);
   color: var(--ink);
-  font-size: 14.5px;
+  margin-bottom: var(--s-2);
 }
-a.topic {
-  display: block;
-  transition: box-shadow 0.2s;
+.defs dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+  line-height: 1.6;
+  max-width: 60ch;
 }
-a.topic:hover {
-  box-shadow: 0 8px 20px rgba(110, 40, 20, 0.1);
+.reg {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  padding: var(--s-6) 0 var(--s-7);
+  border-top: 1px solid var(--line);
 }
-a.topic p {
-  color: var(--wine) !important;
+.reg:first-of-type { margin-top: var(--s-4); }
+.reg-t {
+  font-family: var(--ui);
+  font-size: var(--fs-1);
+  color: var(--gold-ink);
+  margin: 0 0 var(--s-3);
+  line-height: 1.5;
+}
+.reg-c { margin: 0; color: var(--muted); max-width: 46ch; }
+.dance { margin-bottom: var(--s-5); }
+.dance h4 {
+  font-family: var(--display);
+  font-size: var(--fs-5);
+  color: var(--wine-ink);
+  margin: 0 0 var(--s-2);
+}
+.dance p { margin: 0; max-width: 62ch; }
+.names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--display);
+  font-size: var(--fs-4);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.names li:not(:last-child)::after {
+  content: '·';
+  color: var(--gold);
+  margin: 0 var(--s-3);
+}
+.names span {
+  font-family: var(--ui);
+  font-size: var(--fs-1);
+  color: var(--muted);
+}
+.dance + .names { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .reg { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 }

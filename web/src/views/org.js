@@ -15,7 +15,7 @@ export function about() {
       <p class="intro">${X(
         'Etno Macedonia е културната и медиумска платформа на непрофитната асоцијација Cultural Bridge to the Homeland Incorporated („Културен мост кон татковината“), регистрирана во Нов Јужен Велс, Австралија.',
         'Etno Macedonia is the cultural and media platform of the not-for-profit association Cultural Bridge to the Homeland Incorporated, registered in New South Wales, Australia.',
-      )}</p><div class="divorn">${svg('orn')}</div></div><div></div></div>
+      )}</p></div><div></div></div>
 
     <section class="org-why">
       <h2>${X('Зошто постоиме', 'Why we exist')}</h2>
@@ -60,7 +60,7 @@ export function support() {
   ];
   return `<div class="wrap org">
     <div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
-      <p class="intro">${X('Etno Macedonia го прави мала непрофитна асоцијација и луѓе од заедницата. Секоја помош, голема или мала, оди директно во нови содржини за семејствата.', 'Etno Macedonia is made by a small not-for-profit association and people from the community. Every bit of help, big or small, goes straight into new content for families.')}</p><div class="divorn">${svg('orn')}</div></div><div></div></div>
+      <p class="intro">${X('Etno Macedonia го прави мала непрофитна асоцијација и луѓе од заедницата. Секоја помош, голема или мала, оди директно во нови содржини за семејствата.', 'Etno Macedonia is made by a small not-for-profit association and people from the community. Every bit of help, big or small, goes straight into new content for families.')}</p></div><div></div></div>
     <div class="ways">${ways
       .map(
         ([k, ic, h, p, b]) =>

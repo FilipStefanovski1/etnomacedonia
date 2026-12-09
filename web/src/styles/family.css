@@ -13,7 +13,7 @@
 /* ---------- home: this week, right under the hero ---------- */
 
 .today .strip {
-  padding-block: 28px 8px;
+  padding-block: 32px 8px;
 }
 
 /* Recipes and the kids' corner lead the sections. */
@@ -30,7 +30,7 @@
   aspect-ratio: 16 / 6;
 }
 .grid6 .cat:nth-child(-n + 2) h3 {
-  font-size: 22px;
+  font-size: var(--fs-5);
 }
 @media (max-width: 1100px) {
   .grid6 {
@@ -79,7 +79,7 @@
     object-fit: cover;
   }
   .hero .wrap {
-    padding-block: 22px 30px;
+    padding-block: 24px 32px;
   }
   .hero h1 {
     margin-top: 0;
@@ -111,7 +111,7 @@
 .kids {
   --kc: var(--wine);
   font-family: var(--kid);
-  font-size: 18px;
+  font-size: var(--fs-3);
 }
 .kids h1,
 .kids h2,
@@ -123,16 +123,16 @@
   letter-spacing: -0.01em;
 }
 .kids h1 {
-  font-size: clamp(34px, 5vw, 48px);
+  font-size: var(--fs-7);
 }
 .kids .muted,
 .kids .hero-tx .muted,
 .kids .ani p,
 .kids .ani li {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .kids .hero-vals {
-  font-size: 14px;
+  font-size: var(--fs-1);
   letter-spacing: 0.04em;
 }
 
@@ -140,7 +140,7 @@
 .kids .story-c {
   border-color: color-mix(in srgb, var(--kc) 30%, var(--line));
   background: color-mix(in srgb, var(--kc) 7%, var(--paper));
-  border-radius: 18px;
+  border-radius: var(--r-lg);
 }
 .kids .hero-c h3,
 .kids .story-c h3,
@@ -160,7 +160,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin: 26px 0 8px;
+  margin: 24px 0 8px;
 }
 .kplay a {
   display: grid;
@@ -168,19 +168,19 @@
   grid-template-rows: auto auto;
   column-gap: 16px;
   align-items: center;
-  padding: 20px 22px;
+  padding: 24px 24px;
   min-height: 112px;
-  border-radius: 18px;
+  border-radius: var(--r-lg);
   background: var(--kc);
-  color: #fff;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--kc) 35%, transparent);
+  color: var(--white);
+  box-shadow: var(--sh-1);
   transition:
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.2s;
 }
 .kplay a:hover {
   transform: translateY(-3px) rotate(-0.6deg);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--kc) 40%, transparent);
+  box-shadow: var(--sh-2);
 }
 .kplay a:focus-visible {
   outline: 3px solid var(--ink);
@@ -191,24 +191,24 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--white);
   color: var(--kc);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 22px;
+  font-size: var(--fs-5);
 }
 .kp-ic svg {
   width: 30px;
   height: 30px;
 }
 .kplay b {
-  font-size: 22px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   align-self: end;
 }
 .kplay small {
-  font-size: 16px;
+  font-size: var(--fs-2);
   opacity: 0.92;
   align-self: start;
 }
@@ -224,18 +224,18 @@
 @media (max-width: 760px) {
   .kplay {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
   .kplay a {
     min-height: 84px;
-    padding: 14px 18px;
+    padding: 16px 16px;
   }
   .kp-ic {
     width: 52px;
     height: 52px;
   }
   .kplay b {
-    font-size: 20px;
+    font-size: var(--fs-4);
   }
 }
 
@@ -265,8 +265,8 @@
   bottom: 6px;
   right: 6px;
   max-width: calc(100% - 12px);
-  font-size: 10px;
-  padding: 1px 6px;
+  font-size: var(--fs-1);
+  padding: 1.0px 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -277,7 +277,7 @@
   overflow: hidden;
 }
 .ani-ph {
-  margin: -16px -18px 14px;
+  margin: -16px -16px 16px;
   aspect-ratio: 4 / 3;
   background-size: cover;
   background-position: center;
@@ -293,24 +293,24 @@
 /* hero cards in two narrow columns on phones */
 @media (max-width: 560px) {
   .kids .heroes {
-    gap: 10px;
+    gap: 12px;
   }
   .kids .hero-tx {
-    padding: 12px 12px 14px;
+    padding: 12px 12px 16px;
   }
   .kids .hero-tx h3 {
-    font-size: 22px;
+    font-size: var(--fs-5);
   }
   .kids .hero-role {
-    font-size: 16px;
+    font-size: var(--fs-2);
     line-height: 1.25;
     hyphens: auto;
   }
   .kids .hero-vals {
-    font-size: 12.5px;
+    font-size: var(--fs-1);
   }
   .kids .hero-tx .muted,
   .kids .hero-c .lnk {
-    font-size: 15px;
+    font-size: var(--fs-2);
   }
 }

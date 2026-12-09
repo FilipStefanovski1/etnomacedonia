@@ -16,7 +16,11 @@ export const EV_ST = {
   TAS: 'Australia/Hobart',
   NT: 'Australia/Darwin',
   NZ: 'Pacific/Auckland',
+  MK: 'Europe/Skopje',
 };
+
+/** Where an event happens, for the place filter: the diaspora or the homeland. */
+export const evWhere = (e) => (e.st === 'MK' ? 'mk' : 'au');
 
 /** Fallback list shown until /api/events answers. The server seeds its database from this too. */
 export const SEED_EVENTS = [
@@ -96,5 +100,86 @@ export const SEED_EVENTS = [
     city: { mk: 'Мелбурн', en: 'Melbourne' },
     org: 'MOYA',
     url: 'https://moya.org.au/',
+  },
+  {
+    id: 'moya-2026-12-10',
+    d: '2026-12-10',
+    from: '19:30',
+    to: '21:00',
+    st: 'VIC',
+    cats: ['vera', 'mladi'],
+    t: { mk: 'Библиски студии', en: 'Bible Studies' },
+    desc: { mk: 'Вечер на читање и разговор за млади.', en: 'An evening of reading and discussion for young people.' },
+    city: { mk: 'Мелбурн', en: 'Melbourne' },
+    org: 'MOYA',
+    url: 'https://moya.org.au/events',
+  },
+  {
+    id: 'moya-2026-12-17',
+    d: '2026-12-17',
+    from: '19:00',
+    to: '21:00',
+    st: 'VIC',
+    cats: ['mladi'],
+    t: { mk: 'MOYA квиз вечер', en: 'MOYA Trivia Night' },
+    desc: { mk: 'Квиз за крај на годината за младите.', en: 'An end-of-year trivia night for young people.' },
+    city: { mk: 'Мелбурн', en: 'Melbourne' },
+    org: 'MOYA',
+    url: 'https://moya.org.au/events',
+  },
+  {
+    id: 'moya-2026-12-21',
+    d: '2026-12-21',
+    from: '19:00',
+    to: '21:00',
+    st: 'VIC',
+    cats: ['mladi'],
+    t: { mk: 'Годишно собрание на MOYA', en: 'MOYA Annual General Meeting' },
+    city: { mk: 'Мелбурн', en: 'Melbourne' },
+    org: 'MOYA',
+    url: 'https://moya.org.au/events',
+  },
+  {
+    id: 'mk-vevcani-2027',
+    d: '2027-01-13',
+    d2: '2027-01-14',
+    st: 'MK',
+    cats: ['kultura', 'deca'],
+    t: { mk: 'Вевчански карневал', en: 'Vevčani Carnival' },
+    desc: {
+      mk: 'Вековен карневал со маски за Стара Нова година. Дневната поворка е убава и за деца.',
+      en: 'A centuries-old masked carnival for the Old New Year. The daytime parade is great for children too.',
+    },
+    venue: { mk: 'Улиците на селото', en: 'Village streets' },
+    city: { mk: 'Вевчани, Струга', en: 'Vevčani, near Struga' },
+    url: 'https://mia.mk/story/this-years-vevchani-carnival-starts-with-live-performances',
+  },
+  {
+    id: 'mk-vodici-ohrid-2027',
+    d: '2027-01-19',
+    st: 'MK',
+    cats: ['vera'],
+    t: { mk: 'Водици: фрлање на крстот во Охридското Езеро', en: 'Vodici: the cross thrown into Lake Ohrid' },
+    desc: {
+      mk: 'По литургијата за Богојавление крстот се фрла во езерото, а пливачите се натпреваруваат кој ќе го извади. Крстот се фрла и во Вардар во Скопје.',
+      en: 'After the Epiphany liturgy the cross is thrown into the lake and swimmers race to bring it back. The cross is also thrown into the Vardar in Skopje.',
+    },
+    venue: { mk: 'Охридско Езеро', en: 'Lake Ohrid' },
+    city: { mk: 'Охрид', en: 'Ohrid' },
+    url: 'https://pretsedatel.mk/en/celebration-of-the-epiphany-in-ohrid-and-struga/',
+  },
+  {
+    id: 'mk-ilinden-krusevo-2027',
+    d: '2027-08-02',
+    st: 'MK',
+    cats: ['zaednica'],
+    t: { mk: 'Илинден во Крушево', en: 'Ilinden in Kruševo' },
+    desc: {
+      mk: 'Државниот празник за Илинденското востание од 1903, со централната свеченост на Мечкин Камен.',
+      en: 'The national holiday for the 1903 Ilinden Uprising, with the main ceremony at Mečkin Kamen.',
+    },
+    venue: { mk: 'Мечкин Камен', en: 'Mečkin Kamen' },
+    city: { mk: 'Крушево', en: 'Kruševo' },
+    url: 'https://pretsedatel.mk/en/ilinden2026-3/',
   },
 ];

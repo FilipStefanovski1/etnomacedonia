@@ -18,6 +18,7 @@ export const st = {
   calSel: null,
   EVENTS: [...SEED_EVENTS],
   evCat: 'all',
+  evWhere: 'all',
   evView: 'list',
   evY: undefined,
   evM: undefined,

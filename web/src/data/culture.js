@@ -269,7 +269,7 @@ export const SUBPAGES = {
       en: 'The traditional instruments of Macedonian folk music: what they are and how they sound.',
     },
     body: () => `<div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Traditional Macedonian instruments' : 'Традиционални македонски инструменти'}</h2><span class="rule"></span></div>
-    ${INSTR.map((gr) => `<div class="igroup"><h3 class="gt">${L(gr.g)}</h3><div class="inst">${gr.items.map(([n, d]) => `<div class="topic"><h3>${L(n)}</h3><p>${L(d)}</p></div>`).join('')}</div></div>`).join('')}`,
+    ${INSTR.map((gr) => `<section class="cx"><h3 class="cx-h">${L(gr.g)}</h3><dl class="defs">${gr.items.map(([n, d]) => `<div><dt>${L(n)}</dt><dd>${L(d)}</dd></div>`).join('')}</dl></section>`).join('')}`,
   },
   zanaeti: {
     t: { mk: 'Занаети', en: 'Crafts' },
@@ -278,7 +278,7 @@ export const SUBPAGES = {
       en: 'The crafts passed down from generation to generation.',
     },
     body: () => `<div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Traditional crafts' : 'Традиционални занаети'}</h2><span class="rule"></span></div>
-    <div class="igroup"><div class="inst">${CRAFTS.map(([n, d]) => `<div class="topic"><h3>${L(n)}</h3><p>${L(d)}</p></div>`).join('')}</div></div>`,
+    <dl class="defs">${CRAFTS.map(([n, d]) => `<div><dt>${L(n)}</dt><dd>${L(d)}</dd></div>`).join('')}</dl>`,
   },
   ora: {
     t: { mk: 'Ора од сите краеви на Македонија', en: 'Dances from every region of Macedonia' },
@@ -287,12 +287,15 @@ export const SUBPAGES = {
       en: 'Every region has its own dances, with their own rhythm, step and character. They are usually danced in a circle, moving to the right, most often in 2/4 and 7/8.',
     },
     body: () =>
-      ORA.map(
-        (
-          g,
-        ) => `<div class="igroup"><h3 class="gt">${L(g.r)}</h3><p class="by" style="margin:-4px 0 4px">${L(g.towns)}</p><p style="margin:0 0 12px;max-width:65ch">${L(g.c)}</p>
-    <div class="inst">${g.d.map(([n, d]) => `<div class="topic"><h3>${L(n)}</h3>${d ? `<p>${L(d)}</p>` : ''}</div>`).join('')}</div></div>`,
-      ).join(''),
+      ORA.map((g) => {
+        const told = g.d.filter(([, d]) => d && L(d).length > 40);
+        const rest = g.d.filter((x) => !told.includes(x));
+        return `<section class="reg">
+      <header class="reg-h"><h3>${L(g.r)}</h3><p class="reg-t">${L(g.towns)}</p><p class="reg-c">${L(g.c)}</p></header>
+      <div class="reg-d">${told.map(([n, d]) => `<div class="dance"><h4>${L(n)}</h4><p>${L(d)}</p></div>`).join('')}
+        <ul class="names">${rest.map(([n, d]) => `<li>${L(n)}${d ? ` <span>${L(d).replace(/\.$/, '')}</span>` : ''}</li>`).join('')}</ul></div>
+    </section>`;
+      }).join(''),
   },
 };
 

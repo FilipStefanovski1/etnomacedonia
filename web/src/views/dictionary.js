@@ -225,8 +225,7 @@ export function recnik() {
     w = wotd(),
     wg = WOTDG[w];
   return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
-     <p class="intro">${lang === 'en' ? 'A free Macedonian–English dictionary. Search in either direction, in Cyrillic, Latin or English, including inflected forms.' : 'Бесплатен македонско-англиски речник. Пребарувај во двете насоки, на кирилица, латиница или англиски, и по облици на зборот.'}</p>
-     <div class="divorn">${svg('orn')}</div></div>
+     <p class="intro">${lang === 'en' ? 'A free Macedonian–English dictionary. Search in either direction, in Cyrillic, Latin or English, including inflected forms.' : 'Бесплатен македонско-англиски речник. Пребарувај во двете насоки, на кирилица, латиница или англиски, и по облици на зборот.'}</p></div>
      <div class="dside"><div class="k">${lang === 'en' ? 'Word of the day' : 'Збор на денот'}</div><div class="w"><button class="lnk" data-mk="${w}" style="font:inherit;color:inherit">${w}</button>${sayBtn(w, { card: false })}</div>
        <p>${esc(wg[0])} <span class="tag" style="margin-left:4px">${posLabel({ p: wg[1], g: wg[2] })}</span></p></div></div>
     <div class="dict"><div class="band" aria-hidden="true"></div><div class="inner">
@@ -387,7 +386,7 @@ export async function bindDict() {
         box.innerHTML = `<label for="rep-t">${lang === 'en' ? `What is wrong with “${esc(word)}”?` : `Што не е точно кај „${esc(word)}“?`}</label>
           <textarea id="rep-t" rows="3" maxlength="1000" placeholder="${lang === 'en' ? 'For example: the translation should be…' : 'На пример: преводот треба да биде…'}"></textarea>
           <label for="rep-e" class="muted" style="font-family:var(--body)">${lang === 'en' ? 'Email (optional, if you would like a reply)' : 'Е-пошта (по желба, ако сакате одговор)'}</label>
-          <input id="rep-e" type="email" autocomplete="email" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)">
+          <input id="rep-e" type="email" autocomplete="email" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--ink)">
           <input id="rep-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button class="btn" id="rep-s" style="justify-self:start;padding:8px 18px;font-size:15px">${lang === 'en' ? 'Send report' : 'Испрати пријава'}</button>`;
         box.querySelector('#rep-s').onclick = async () => {

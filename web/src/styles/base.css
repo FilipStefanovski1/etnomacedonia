@@ -1,21 +1,72 @@
 /* Layout: cream page, burgundy nav band, landscape hero with radio strip, card grids, burgundy footer with gold rule */
 :root {
-  --cream: #fdf6ef;
-  --paper: #fffaf5;
-  --line: #ecdccc;
+  /* ---- Etno Macedonia design tokens. The rules live in DESIGN.md at the project root.
+     Raw colour values belong here only; everything else uses these names. ---- */
+  /* Paper */
+  --cream: #fdf6ef; /* the page */
+  --paper: #fffaf5; /* raised surfaces: forms, panels */
+  --sand: #fbf1e1; /* tinted blocks: notes, quotes, selected rows */
+  --line: #ecdccc; /* every hairline and divider */
+  --white: #fff;
+  /* Ink */
+  --ink: #2d1d18; /* body text */
+  --muted: #5c4842; /* secondary text, still 7:1 on cream */
+  --night: #3a1512; /* dark bands, overlays and the base of every shadow */
+  /* Wine (the brand) */
   --wine: #8e1520;
   --wine-deep: #6f0f18;
-  --wine-ink: #7a1119;
+  --wine-ink: #7a1119; /* headings */
+  /* Gold (meaning only: verified, today, a rule under the masthead) */
   --gold: #c99a3b;
   --gold-soft: #e7c886;
-  --gold-ink: #8a6420;
-  --ink: #2d1d18;
-  --muted: #5c4842;
-  --display: 'Playfair Display', 'Times New Roman', Georgia, serif;
-  --body: 'Lora', Georgia, 'Times New Roman', serif;
-  --mark: 'Cinzel', 'Playfair Display', Georgia, serif;
-  --r: 10px;
-  --kid: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  --gold-ink: #8a6420; /* gold text that must stay readable */
+  /* Status */
+  --ok: #2e7d4f;
+  --ok-bg: #e6f3ea;
+  --no: #a8323a;
+  --no-bg: #fbeaea;
+  /* Kids: one colour per hero, used only on kids' pages */
+  --k-gorjan: #a5481a;
+  --k-mila: #b23a63;
+  --k-gorazd: #13756a;
+  --k-stefan: #2b5c9c;
+
+  /* Type: four families, each with one job */
+  --display: 'Playfair Display', 'Times New Roman', Georgia, serif; /* headings, buttons */
+  --body: 'Lora', Georgia, 'Times New Roman', serif; /* reading text */
+  --ui: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif; /* labels, numbers, forms */
+  --kid: 'Nunito', 'Trebuchet MS', system-ui, sans-serif; /* kids' pages only */
+  --mark: var(--display);
+  /* Type scale: nothing smaller than 14px anywhere */
+  --fs-1: 14px; /* captions, credits, small labels */
+  --fs-2: 15px; /* secondary text, UI */
+  --fs-3: 17px; /* body */
+  --fs-4: 20px; /* lead, card titles */
+  --fs-5: 24px; /* section subheads */
+  --fs-6: clamp(24px, 2.6vw, 32px); /* section headings (h2) */
+  --fs-7: clamp(32px, 4.4vw, 48px); /* page titles (h1) */
+
+  /* Shape */
+  --r-sm: 6px; /* chips inside grids, small tags, inputs */
+  --r: 12px; /* cards, panels, buttons */
+  --r-lg: 20px; /* large photos, kids' surfaces */
+  --r-pill: 999px;
+
+  /* Depth: three steps, all warm, all offset and soft */
+  --sh-1: 0 6px 16px -10px color-mix(in srgb, var(--night) 40%, transparent);
+  --sh-2: 0 14px 30px -18px color-mix(in srgb, var(--night) 50%, transparent);
+  --sh-3: 0 30px 70px -24px color-mix(in srgb, var(--night) 55%, transparent);
+
+  /* Spacing scale (use these steps only): 4 8 12 16 24 32 48 64 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
   color-scheme: light;
 }
 * {
@@ -29,7 +80,7 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 17px;
+  font-size: var(--fs-3);
   line-height: 1.6;
 }
 a {
@@ -44,7 +95,7 @@ button {
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 .wrap {
   max-width: 1240px;
@@ -64,7 +115,7 @@ h3 {
 .ico {
   border: 0;
   background: transparent;
-  padding: 6px;
+  padding: 8px;
   color: var(--wine);
   display: grid;
   place-items: center;
@@ -76,7 +127,7 @@ h3 {
 .scrim {
   position: fixed;
   inset: 0;
-  background: rgba(38, 12, 12, 0.4);
+  background: color-mix(in srgb, var(--night) 40%, transparent);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   z-index: 39;
@@ -94,7 +145,7 @@ body::before {
 .hero {
   position: relative;
   overflow: hidden;
-  background: #f5d9b8;
+  background: var(--line);
 }
 .slide {
   display: grid;
@@ -137,13 +188,13 @@ body::before {
   right: 12px;
   top: 8px;
   z-index: 2;
-  font-size: 11px;
+  font-size: var(--fs-1);
   line-height: 1.3;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(30, 14, 10, 0.55);
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  padding: 2.0px 8px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--night) 55%, transparent);
+  color: var(--white);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--night) 60%, transparent);
   letter-spacing: 0.02em;
 }
 .slide .bg {
@@ -169,24 +220,24 @@ body::before {
   background: linear-gradient(
     90deg,
     var(--paper) 0%,
-    rgba(255, 250, 245, 0.92) 30%,
-    rgba(255, 250, 245, 0.35) 52%,
-    rgba(255, 250, 245, 0) 66%
+    color-mix(in srgb, var(--paper) 92%, transparent) 30%,
+    color-mix(in srgb, var(--paper) 35%, transparent) 52%,
+    transparent 66%
   );
 }
 .hero .wrap {
   position: relative;
-  padding-block: 40px 56px;
+  padding-block: 48px 64px;
   max-width: 1240px;
   width: 100%;
 }
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-1);
   letter-spacing: 0.08em;
   color: var(--wine-ink);
   text-transform: uppercase;
@@ -198,15 +249,15 @@ body::before {
   background: var(--gold);
 }
 .hero h1 {
-  font-size: clamp(30px, 4.2vw, 46px);
+  font-size: var(--fs-7);
   line-height: 1.12;
-  margin: 14px 0 16px;
+  margin: 16px 0 16px;
   max-width: 15ch;
 }
 .hero p.lead {
-  font-size: 19px;
+  font-size: var(--fs-4);
   max-width: 30ch;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   color: var(--ink);
 }
 .btn {
@@ -214,13 +265,13 @@ body::before {
   align-items: center;
   gap: 12px;
   background: var(--wine);
-  color: #fff;
+  color: var(--white);
   border: 0;
-  border-radius: 10px;
-  padding: 11px 24px;
+  border-radius: var(--r);
+  padding: 12px 24px;
   font-family: var(--display);
-  font-size: 17px;
-  box-shadow: 0 3px 10px rgba(110, 15, 24, 0.25);
+  font-size: var(--fs-3);
+  box-shadow: var(--sh-1);
   transition: background 0.2s;
 }
 .btn:hover {
@@ -234,7 +285,7 @@ body::before {
 }
 .btn.ghost:hover {
   background: var(--wine);
-  color: #fff;
+  color: var(--white);
 }
 .arr {
   width: 18px;
@@ -247,7 +298,7 @@ body::before {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 12px;
   z-index: 2;
 }
 .dots button {
@@ -255,7 +306,7 @@ body::before {
   height: 12px;
   border-radius: 50%;
   border: 0;
-  background: #fff;
+  background: var(--white);
   opacity: 0.85;
   padding: 0;
 }
@@ -265,7 +316,7 @@ body::before {
 
 /* radio */
 .radio {
-  margin-top: -14px;
+  margin-top: -16px;
   position: relative;
   z-index: 3;
 }
@@ -275,9 +326,9 @@ body::before {
   border-radius: var(--r);
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 10px 28px;
-  box-shadow: 0 6px 18px rgba(110, 40, 20, 0.07);
+  gap: 24px;
+  padding: 12px 32px;
+  box-shadow: var(--sh-1);
   flex-wrap: wrap;
 }
 .radio .ttl {
@@ -287,7 +338,7 @@ body::before {
   font-family: var(--display);
   font-weight: 700;
   color: var(--wine-ink);
-  font-size: 20px;
+  font-size: var(--fs-4);
 }
 .radio .ttl svg {
   width: 44px;
@@ -298,7 +349,7 @@ body::before {
   display: flex;
   gap: 0;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .radio .links a {
   padding: 0 16px;
@@ -313,7 +364,7 @@ body::before {
   border-radius: 50%;
   background: var(--wine);
   border: 0;
-  color: #fff;
+  color: var(--white);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -325,7 +376,7 @@ body::before {
 .wave {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   height: 32px;
   flex: 1;
   min-width: 120px;
@@ -335,7 +386,7 @@ body::before {
   display: block;
   width: 2px;
   background: var(--wine);
-  border-radius: 2px;
+  border-radius: var(--r-sm);
   opacity: 0.75;
   height: var(--h);
 }
@@ -358,7 +409,7 @@ body::before {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--display);
   font-weight: 700;
   color: var(--wine-ink);
@@ -370,11 +421,16 @@ body::before {
   background: var(--muted);
 }
 .playing .live .dot {
-  background: #d8323f;
+  background: var(--wine);
   animation: blink 1.2s infinite;
 }
 @keyframes blink {
   50% {
     opacity: 0.25;
   }
+}
+
+/* Anything marked hidden stays hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
 }

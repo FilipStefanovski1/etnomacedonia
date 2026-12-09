@@ -25,7 +25,7 @@ export function generic(s) {
               ? `<a class="topic" href="#molitvenik"><h3>${x}</h3><p>${lang === 'en' ? 'Our Father and other prayers' : 'Оче наш и други молитви'} ${svg('arr', 'arr')}</p></a>`
               : s.id === 'kultura' && SUB[i]
                 ? `<a class="topic" href="#${SUB[i].id}"><h3>${x}</h3><p>${L(SUB[i].hint)} ${svg('arr', 'arr')}</p></a>`
-                : `<div class="topic"><h3>${x}</h3><p>${t('soon')}</p></div>`,
+                : '',
       )
       .join('')}</div>`;
   else body = `<div class="empty" style="margin-bottom:34px">${t('soon')}</div>`;
@@ -40,13 +40,13 @@ export function generic(s) {
   const hero = s.img
     ? `<div class="feature" style="${bg(s.img)};min-height:180px;background-position:center">${cr(s.img)}</div>`
     : `<div></div>`;
-  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p><div class="divorn">${svg('orn')}</div></div>${hero}</div>
+  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p></div>${hero}</div>
     ${body}${s.id === 'poddrska' ? '' : shareBand()}</div>`;
 }
 
 export function contact() {
   const s = sec('kontakt');
-  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p><div class="divorn">${svg('orn')}</div></div><div></div></div>
+  return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p></div><div></div></div>
    <div class="contact">
     <form class="form cform" id="cform" novalidate>
       <fieldset class="ctopic"><legend>${lang === 'en' ? 'What is it about?' : 'За што станува збор?'}</legend>${Object.entries(TOPICS)
@@ -69,8 +69,7 @@ export function subpage(id) {
     name = L(p.t);
   return `<div class="wrap"><div class="phead"><div>
     <div class="crumb"><a href="#home">${t('home')}</a> / <a href="#kultura">${L(s)}</a> / ${name}</div>
-    <h1>${name}</h1><p class="intro">${L(p.intro)}</p>
-    <div class="divorn">${svg('orn')}</div></div>
+    <h1>${name}</h1><p class="intro">${L(p.intro)}</p></div>
     <div></div></div>
     ${p.body()}
     ${SUBSRC[id] ? SUBSRC[id]() : ''}

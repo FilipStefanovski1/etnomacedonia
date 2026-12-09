@@ -15,7 +15,8 @@ const SPACES = [
   {
     id: 'stories',
     icon: 'book',
-    name: X('Приказни', 'Stories'),
+    name: X('Луѓе и култура', 'People & culture'),
+    short: X('Култура', 'Culture'),
     href: '#lugje',
     d: X('Нашите луѓе, култура и традиција', 'Our people, culture and tradition'),
     links: [
@@ -131,7 +132,7 @@ export function renderNav(cur) {
   ).join('');
   document.getElementById('tabbar').innerHTML = TABS.map(
     (s) =>
-      `<a href="${s.href}" class="tb${s.id === current ? ' on' : ''}"${s.id === current ? ' aria-current="page"' : ''}><span class="tb-i">${svg(s.icon)}</span><span class="tb-l">${L(s.name)}</span></a>`,
+      `<a href="${s.href}" class="tb${s.id === current ? ' on' : ''}"${s.id === current ? ' aria-current="page"' : ''}><span class="tb-i">${svg(s.icon)}</span><span class="tb-l">${L(s.short || s.name)}</span></a>`,
   ).join('');
   document.getElementById('ab-sl').textContent = en() ? 'Search' : 'Пребарај';
   document.getElementById('ab-give').textContent = en() ? 'Support' : 'Поддржи';

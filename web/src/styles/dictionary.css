@@ -4,7 +4,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r);
   overflow: hidden;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .dict .band {
   height: 10px;
@@ -14,7 +14,7 @@
   opacity: 0.85;
 }
 .dict .inner {
-  padding: 22px 24px 26px;
+  padding: 24px 24px 24px;
   display: grid;
   gap: 16px;
 }
@@ -27,20 +27,20 @@
 .dswap {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   border: 1.5px solid var(--wine);
   background: var(--paper);
   color: var(--wine);
-  border-radius: 999px;
-  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  padding: 8px 16px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--fs-2);
   white-space: nowrap;
 }
 .dswap:hover {
   background: var(--wine);
-  color: #fff;
+  color: var(--white);
 }
 .dswap svg {
   width: 18px;
@@ -54,17 +54,17 @@
 .dfield input {
   width: 100%;
   font: inherit;
-  font-size: 19px;
-  padding: 11px 16px 11px 46px;
+  font-size: var(--fs-4);
+  padding: 12px 16px 12px 48px;
   border: 1.5px solid var(--gold-soft);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: var(--r);
+  background: var(--white);
   color: var(--ink);
 }
 .dfield input:focus {
   outline: none;
   border-color: var(--wine);
-  box-shadow: 0 0 0 3px rgba(142, 21, 32, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wine) 12%, transparent);
 }
 .dfield > svg {
   position: absolute;
@@ -80,20 +80,20 @@
   left: 0;
   right: 0;
   top: calc(100% + 6px);
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(60, 20, 10, 0.14);
+  border-radius: var(--r);
+  box-shadow: var(--sh-2);
   z-index: 15;
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: 8px;
   max-height: 340px;
   overflow: auto;
 }
 .sugg li {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -101,15 +101,15 @@
 }
 .sugg li span {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
   text-align: right;
 }
 .sugg li[aria-selected='true'],
 .sugg li:hover {
-  background: #f6e9dc;
+  background: var(--sand);
 }
 .dhint {
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
   margin: 0;
 }
@@ -123,35 +123,35 @@
 }
 .entry {
   border-top: 1px solid var(--line);
-  padding-top: 18px;
+  padding-top: 16px;
 }
 .entry .hw {
   font-family: var(--display);
-  font-size: clamp(28px, 4vw, 38px);
+  font-size: var(--fs-7);
   color: var(--wine-ink);
   line-height: 1.1;
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 .entry .hw small {
   font-family: var(--body);
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
   font-style: italic;
 }
 .tr {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .tr li {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
+  gap: 12px;
   align-items: baseline;
 }
 .tr li .n {
@@ -160,7 +160,7 @@
   font-weight: 700;
 }
 .tr li b {
-  font-size: 20px;
+  font-size: var(--fs-4);
   font-weight: 500;
   cursor: pointer;
 }
@@ -170,10 +170,10 @@
 }
 .tag {
   display: inline-block;
-  font-size: 12.5px;
+  font-size: var(--fs-1);
   border: 1px solid var(--gold-soft);
-  border-radius: 999px;
-  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  padding: 1.0px 12px;
   margin-left: 8px;
   color: var(--wine-ink);
   vertical-align: 2px;
@@ -183,15 +183,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .chips button {
   border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 999px;
-  padding: 5px 14px;
+  background: var(--white);
+  border-radius: var(--r-pill);
+  padding: 4px 16px;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-2);
   color: var(--wine-ink);
 }
 .chips button:hover {
@@ -201,13 +201,13 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--r);
-  padding: 20px 22px;
+  padding: 24px 24px;
   position: relative;
   overflow: hidden;
 }
 .dside .k {
   font-family: var(--display);
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-ink);
@@ -215,7 +215,7 @@
 }
 .dside .w {
   font-family: var(--display);
-  font-size: 34px;
+  font-size: var(--fs-6);
   color: var(--wine-ink);
   margin: 4px 0;
 }
@@ -223,13 +223,13 @@
   margin: 0;
 }
 .attr {
-  font-size: 11.5px;
+  font-size: var(--fs-1);
   line-height: 1.5;
   color: var(--muted);
   opacity: 0.85;
   border-top: 1px dashed var(--line);
-  padding-top: 10px;
-  margin: 6px 0 30px;
+  padding-top: 12px;
+  margin: 8px 0 32px;
   max-width: 110ch;
 }
 .attr a {
@@ -242,16 +242,16 @@
 }
 .pos-block + .pos-block {
   margin-top: 16px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px dashed var(--line);
 }
 .gram {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 8px 16px;
   align-items: center;
-  font-size: 15px;
+  font-size: var(--fs-2);
 }
 .gx {
   color: var(--muted);
@@ -262,17 +262,17 @@
 }
 .lab {
   display: inline-block;
-  font-size: 12.5px;
+  font-size: var(--fs-1);
   font-style: italic;
   color: var(--wine);
   margin-right: 8px;
 }
 .gl {
-  font-size: 18px;
+  font-size: var(--fs-3);
 }
 .muted {
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--fs-2);
 }
 .lnk {
   border: 0;
@@ -285,7 +285,7 @@
   cursor: pointer;
 }
 .lnk.big {
-  font-size: 20px;
+  font-size: var(--fs-4);
   text-decoration: none;
 }
 .lnk.big:hover {
@@ -293,10 +293,10 @@
 }
 .emeta {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
   margin-top: 16px;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .emeta a {
   color: var(--wine);
@@ -313,29 +313,29 @@
 }
 .report textarea {
   font: inherit;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--r-sm);
+  background: var(--white);
   color: var(--ink);
 }
 .enote {
-  margin: 14px 0 4px;
+  margin: 16px 0 4px;
   background: var(--cream);
   border: 1px solid var(--gold-soft);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: var(--r);
+  padding: 16px 16px;
   max-width: 70ch;
 }
 .enote .k {
   font-family: var(--display);
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--wine-ink);
   font-weight: 700;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -346,7 +346,7 @@
   font-weight: 400;
   font-style: italic;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: var(--fs-1);
 }
 .enote p {
   margin: 8px 0 0;
@@ -354,7 +354,7 @@
 .enote .lnk {
   display: inline-block;
   margin-top: 8px;
-  font-size: 15px;
+  font-size: var(--fs-2);
 }
 .vh {
   position: absolute;

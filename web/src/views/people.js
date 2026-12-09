@@ -20,8 +20,7 @@ export function lugje(filter = 'all') {
   const ask = `<a class="ask" href="#kontakt" data-topic="story"><span class="itile">${svg('mic')}</span><span><b>${lang === 'en' ? 'Who should we talk to next?' : 'Со кого да разговараме следно?'}</b><span>${lang === 'en' ? 'Tell us about a grandparent, a teacher, a musician or a neighbour whose story should be heard.' : 'Кажете ни за баба, учител, музичар или сосед чија приказна треба да се слушне.'}</span></span>${svg('arr', 'arr')}</a>`;
   return `<div class="wrap">
     <div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
-      <p class="intro">${lang === 'en' ? 'Interviews with the people who keep our culture alive and pass it on.' : 'Разговори со луѓето што ја чуваат нашата култура и ја пренесуваат понатаму.'}</p>
-      <div class="divorn">${svg('orn')}</div></div>
+      <p class="intro">${lang === 'en' ? 'Interviews with the people who keep our culture alive and pass it on.' : 'Разговори со луѓето што ја чуваат нашата култура и ја пренесуваат понатаму.'}</p></div>
       <div class="feature" style="${bg(f.fimg || f.img)}"><div class="ov"><span class="badge">${t('featured')}</span><h2>${L(f.t)}</h2><p>${L(f.s)}</p>
         <a class="btn" href="${f.id ? '#int-' + f.id : '#lugje'}" style="align-self:flex-start">${t('readint')} ${svg('arr', 'arr')}</a></div></div>
     </div>

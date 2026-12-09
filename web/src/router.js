@@ -42,7 +42,14 @@ export function route() {
     kl = id === 'kalendar',
     ml = id === 'molitvenik',
     pa = id === 'parohii';
-  if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art) id = 'home';
+  if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art) {
+    // A broken or outdated link: say so instead of silently showing the homepage under a dead address.
+    if (id && id !== 'home') {
+      history.replaceState(null, '', '#home');
+      setTimeout(() => toast(lang === 'en' ? 'That page no longer exists, so here is the homepage.' : 'Таа страница не постои, ве однесовме на почетната.'), 300);
+    }
+    id = 'home';
+  }
   renderNav(
     art ? 'lugje' : r ? 'zivot' : um ? 'kultura' : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );

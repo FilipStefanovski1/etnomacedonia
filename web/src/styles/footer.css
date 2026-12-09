@@ -6,10 +6,10 @@
 
 footer {
   --fh: 120px; /* landscape height; the church rides the ridge at 35/120 of it */
-  --f-ink: #fbeee9;
-  --f-soft: #efd2ca;
-  --f-rule: rgba(231, 200, 134, 0.32);
-  margin-top: 56px;
+  --f-ink: var(--sand);
+  --f-soft: var(--line);
+  --f-rule: color-mix(in srgb, var(--gold-soft) 32%, transparent);
+  margin-top: 64px;
   color: var(--f-ink);
 }
 
@@ -81,18 +81,18 @@ footer {
 
 .fl-body {
   background: var(--wine);
-  margin-top: -1px;
+  margin-top: -1.0px;
 }
 .fl-top {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
-  gap: 40px 48px;
-  padding-block: 12px 44px;
+  gap: 48px 48px;
+  padding-block: 12px 48px;
 }
 
 .fl-mark {
   display: inline-block;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 .fl-mark img {
   display: block;
@@ -100,27 +100,27 @@ footer {
   height: auto;
 }
 .fl-motto {
-  margin: 14px 0 10px;
+  margin: 16px 0 12px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 27px;
+  font-size: var(--fs-5);
   line-height: 1.15;
-  color: #fff;
+  color: var(--white);
   max-width: 14ch;
   text-wrap: balance;
 }
 .fl-about {
   margin: 0;
   max-width: 42ch;
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.6;
   color: var(--f-soft);
 }
 
 footer .social {
   display: flex;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 12px;
+  margin-top: 24px;
 }
 footer .social a {
   width: 44px;
@@ -129,7 +129,7 @@ footer .social a {
   display: grid;
   place-items: center;
   color: var(--gold-soft);
-  border: 1px solid rgba(231, 200, 134, 0.55);
+  border: 1px solid color-mix(in srgb, var(--gold-soft) 55%, transparent);
   transition:
     background-color 0.2s,
     color 0.2s,
@@ -146,12 +146,12 @@ footer .social svg {
 }
 
 .fcol h2 {
-  margin: 4px 0 14px;
-  padding-bottom: 10px;
+  margin: 4px 0 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--f-rule);
   font-family: var(--display);
   font-weight: 600;
-  font-size: 18px;
+  font-size: var(--fs-3);
   color: var(--gold-soft);
 }
 .fcol ul {
@@ -163,8 +163,8 @@ footer .social svg {
 }
 .fcol a {
   display: inline-block;
-  padding-block: 5px;
-  font-size: 15.5px;
+  padding-block: 4px;
+  font-size: var(--fs-2);
   color: var(--f-ink);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -185,8 +185,8 @@ footer .social svg {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 22px;
-  padding: 18px 24px 18px 18px;
+  gap: 24px;
+  padding: 16px 24px 16px 16px;
   background: var(--wine-deep);
   border: 1px solid var(--f-rule);
   border-radius: var(--r);
@@ -209,21 +209,21 @@ footer .social svg {
   margin: 0;
   max-width: 62ch;
   font-family: var(--display);
-  font-size: 17.5px;
+  font-size: var(--fs-3);
   line-height: 1.45;
-  color: #fff;
+  color: var(--white);
   text-wrap: pretty;
 }
 .fl-mfa {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding-block: 6px;
-  font-size: 15px;
+  gap: 8px;
+  padding-block: 8px;
+  font-size: var(--fs-2);
   color: var(--gold-soft);
   white-space: nowrap;
   text-decoration: underline;
-  text-decoration-color: rgba(231, 200, 134, 0.45);
+  text-decoration-color: color-mix(in srgb, var(--gold-soft) 45%, transparent);
   text-underline-offset: 5px;
 }
 .fl-mfa:hover {
@@ -242,11 +242,11 @@ footer .social svg {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 32px;
-  margin-top: 30px;
-  padding-block: 20px 24px;
+  margin-top: 32px;
+  padding-block: 24px 24px;
   padding-right: 64px; /* clear of the back-to-top button */
   border-top: 1px solid var(--f-rule);
-  font-size: 13.5px;
+  font-size: var(--fs-1);
   line-height: 1.5;
   color: var(--f-soft);
 }
@@ -264,7 +264,7 @@ footer .orn {
 footer a:focus-visible {
   outline: 2px solid var(--gold-soft);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: var(--r-sm);
 }
 
 /* ---------- smaller screens ---------- */
@@ -272,7 +272,7 @@ footer a:focus-visible {
 @media (max-width: 1000px) {
   .fl-top {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 28px;
+    gap: 32px 32px;
   }
   .fl-brand {
     grid-column: 1 / -1;
@@ -291,15 +291,15 @@ footer a:focus-visible {
   }
   .fl-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
+    gap: 32px 24px;
     padding-bottom: 32px;
   }
   .fl-motto {
-    font-size: 24px;
+    font-size: var(--fs-5);
   }
   .fl-plaque {
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px 16px;
+    gap: 12px 16px;
     padding: 16px;
   }
   .fl-seal {
@@ -312,7 +312,7 @@ footer a:focus-visible {
     width: 38px;
   }
   .fl-plaque p {
-    font-size: 16px;
+    font-size: var(--fs-2);
   }
   .fl-mfa {
     justify-self: start;

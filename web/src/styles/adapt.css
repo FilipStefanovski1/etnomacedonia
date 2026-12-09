@@ -43,7 +43,7 @@ iframe {
 }
 @media (min-width: 1000px) {
   .art-pull {
-    margin-inline: -40px;
+    margin-inline: -48px;
   }
 }
 
@@ -55,24 +55,24 @@ iframe {
 
   /* church calendar: bigger arrows, Julian date under the day number */
   .kal {
-    padding: 14px 10px 16px;
+    padding: 16px 12px 16px;
   }
   .kal-h {
-    gap: 6px;
+    gap: 8px;
   }
   .kal-h .ico {
     min-width: 44px;
     min-height: 44px;
   }
   .kal-h h2 {
-    font-size: 22px;
+    font-size: var(--fs-5);
     min-width: 0;
   }
 
   /* captions and credits stay readable */
   .pcred,
   .attr {
-    font-size: 12px;
+    font-size: var(--fs-1);
   }
 }
 
@@ -80,15 +80,15 @@ iframe {
 
   .kd .kj {
     position: static;
-    font-size: 9px;
+    font-size: var(--fs-1);
     line-height: 1;
-    margin-top: 2px;
+    margin-top: 2.0px;
   }
   .kd {
     align-items: center;
-    padding: 5px 2px;
+    padding: 4px 2.0px;
   }
   .kw {
-    font-size: 11px;
+    font-size: var(--fs-1);
   }
 }

@@ -1,5 +1,5 @@
 import { KDOW, KMON } from '../data/church.js';
-import { EV_CATS, EV_ST } from '../data/events.js';
+import { EV_CATS, EV_ST, evWhere } from '../data/events.js';
 import { IMG } from '../data/images.js';
 import { STATES } from '../data/parishes.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
@@ -13,6 +13,7 @@ export const EV_STN0 = {
   TAS: { mk: 'Тасманија', en: 'Tasmania' },
   NT: { mk: 'Северна Територија', en: 'Northern Territory' },
   NZ: { mk: 'Нов Зеланд', en: 'New Zealand' },
+  MK: { mk: 'Македонија', en: 'Macedonia' },
 };
 
 export const onSite = true; // the Node API serves .ics files
@@ -24,11 +25,16 @@ export const evT = (e) => Date.UTC(+e.d.slice(0, 4), +e.d.slice(5, 7) - 1, +e.d.
 export const evSorted = () =>
   st.EVENTS.slice().sort((a, b) => (a.d + (a.from || '')).localeCompare(b.d + (b.from || '')));
 
-export const evMatch = (e) => st.evCat === 'all' || (e.cats || []).includes(st.evCat);
+/** Last day of an event: multi-day events (festivals, carnivals) carry an end date in d2. */
+export const evEnd = (e) => (e.d2 ? evT({ d: e.d2 }) : evT(e));
+
+export const evMatch = (e) =>
+  (st.evCat === 'all' || (e.cats || []).includes(st.evCat)) &&
+  (!st.evWhere || st.evWhere === 'all' || evWhere(e) === st.evWhere);
 
 export function evUpcoming() {
   const td = todayUTC();
-  return evSorted().filter((e) => evT(e) >= td);
+  return evSorted().filter((e) => evEnd(e) >= td);
 }
 
 export function evNext() {
@@ -45,6 +51,18 @@ export function evDow(t) {
     mk: ['недела', 'понеделник', 'вторник', 'среда', 'четврток', 'петок', 'сабота'],
     en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   })[new Date(t).getUTCDay()];
+}
+
+/** "13 January" or "13–14 January" / "29 July – 2 August" for multi-day events. */
+export function evDays(e) {
+  const t = evT(e);
+  if (!e.d2) return `${new Date(t).getUTCDate()} ${evMon(t)}`;
+  const t2 = evEnd(e),
+    a = new Date(t),
+    b = new Date(t2);
+  return a.getUTCMonth() === b.getUTCMonth()
+    ? `${a.getUTCDate()}–${b.getUTCDate()} ${evMon(t2)}`
+    : `${a.getUTCDate()} ${evMon(t)} – ${b.getUTCDate()} ${evMon(t2)}`;
 }
 
 export function evTime(e) {
@@ -96,7 +114,7 @@ export function evGoogle(e) {
     dates = evZ(s) + '/' + evZ(en);
   } else {
     const a = e.d.replace(/-/g, ''),
-      b = new Date(evT(e) + DAY).toISOString().slice(0, 10).replace(/-/g, '');
+      b = new Date(evEnd(e) + DAY).toISOString().slice(0, 10).replace(/-/g, '');
     dates = a + '/' + b;
   }
   const det = [
@@ -155,7 +173,7 @@ export function evRow(e) {
     <div class="evb"><div class="evtags">${evCatTags(e)}</div>
       <h3>${LS(e.t)}</h3>
       ${e.desc ? `<p class="evd">${LS(e.desc)}</p>` : ''}
-      <p class="evm"><span>${svg('clock')}${evDow(t)}, ${new Date(t).getUTCDate()} ${evMon(t)} · ${evTime(e)}</span>
+      <p class="evm"><span>${svg('clock')}${e.d2 ? evDays(e) : `${evDow(t)}, ${evDays(e)}`} · ${evTime(e)}</span>
         <span>${svg('pin')}${[evPlace(e), e.addr && e.addr !== LS(e.venue) ? e.addr : ''].filter(Boolean).join(' · ')}</span>
         ${e.org ? `<span>${svg('people')}${e.org}</span>` : ''}</p>
       ${evActions(e)}
@@ -178,8 +196,7 @@ export function nastani() {
   const nt = n ? evT(n) : 0;
   return `<div class="wrap">
     <div class="phead evhead"><div>${crumb(s)}<h1>${L(s)}</h1>
-      <p class="intro">${lang === 'en' ? 'Gatherings, celebrations, services and festivals of our community across Australia and New Zealand, all in one calendar.' : 'Средби, слави, богослужби и фестивали на нашата заедница низ Австралија и Нов Зеланд, на едно место.'}</p>
-      <div class="divorn">${svg('orn')}</div></div>
+      <p class="intro">${lang === 'en' ? 'Gatherings, church feasts, dances and festivals of our community across Australia and New Zealand, plus the big celebrations back home in Macedonia.' : 'Средби, црковни слави, забави и фестивали на нашата заедница низ Австралија и Нов Зеланд, и големите празници дома, во Македонија.'}</p></div>
       ${
         n
           ? `<div class="evnext"><p class="ksl">${lang === 'en' ? 'Next event' : 'Следен настан'}</p>
@@ -199,7 +216,14 @@ export function nastani() {
           )
           .join('')}
       </div>
-      <div class="seg" role="group"><button data-ev="list" aria-pressed="${st.evView === 'list'}">${lang === 'en' ? 'List' : 'Листа'}</button><button data-ev="cal" aria-pressed="${st.evView === 'cal'}">${lang === 'en' ? 'Calendar' : 'Календар'}</button></div>
+      <div class="seg evwhere" role="group" aria-label="${lang === 'en' ? 'Where' : 'Каде'}">${[
+      ['all', lang === 'en' ? 'Everywhere' : 'Насекаде'],
+      ['au', lang === 'en' ? 'Australia & NZ' : 'Австралија и НЗ'],
+      ['mk', lang === 'en' ? 'In Macedonia' : 'Во Македонија'],
+    ]
+      .map(([k, v]) => `<button data-ew="${k}" aria-pressed="${(st.evWhere || 'all') === k}">${v}</button>`)
+      .join('')}</div>
+    <div class="seg" role="group"><button data-ev="list" aria-pressed="${st.evView === 'list'}">${lang === 'en' ? 'List' : 'Листа'}</button><button data-ev="cal" aria-pressed="${st.evView === 'cal'}">${lang === 'en' ? 'Calendar' : 'Календар'}</button></div>
     </div>
     <div id="ev-body"></div>
     ${onSite ? `<p class="evsub">${svg('cal')}<a class="lnk" href="webcal://${location.host}/api/calendar.ics">${lang === 'en' ? 'Subscribe to the whole calendar on your phone' : 'Претплатете се на целиот календар на телефон'}</a> <span class="muted">${lang === 'en' ? '(new events appear automatically)' : '(новите настани се појавуваат сами)'}</span></p>` : ''}
@@ -237,7 +261,7 @@ export function evList() {
   const td = todayUTC(),
     up = evUpcoming().filter(evMatch),
     past = evSorted()
-      .filter((e) => evT(e) < td && evMatch(e))
+      .filter((e) => evEnd(e) < td && evMatch(e))
       .reverse()
       .slice(0, 6);
   const until = up.length ? Math.max(evT(up[up.length - 1]), td + 30 * DAY) : td + 30 * DAY;
@@ -272,7 +296,10 @@ export function evCal() {
     td = todayUTC();
   const evs = evSorted().filter(evMatch),
     byDay = {};
-  evs.forEach((e) => (byDay[e.d] = byDay[e.d] || []).push(e));
+  // A multi-day event (a carnival, a festival) shows on each of its days.
+  evs.forEach((e) => {
+    for (let t = evT(e); t <= evEnd(e); t += DAY) (byDay[ymd(t)] = byDay[ymd(t)] || []).push(e);
+  });
   const fe = {};
   evFeasts(first, Date.UTC(st.evY, st.evM, nd)).forEach((x) => (fe[x.t] = x.f));
   let cells = '';
@@ -299,12 +326,12 @@ export function evCal() {
       f = fe[sel];
     panel = `<div class="evday"><h3>${evDow(sel)}, ${new Date(sel).getUTCDate()} ${evMon(sel)}</h3>${f ? evFeastRow({ t: sel, f }) : ''}${es.length ? es.map(evRow).join('') : `<p class="muted">${lang === 'en' ? 'No events on this day.' : 'Нема настани на овој ден.'}</p>`}</div>`;
   } else {
-    const mev = evs.filter((e) => evT(e) >= first && evT(e) <= Date.UTC(st.evY, st.evM, nd));
+    const mev = evs.filter((e) => evEnd(e) >= first && evT(e) <= Date.UTC(st.evY, st.evM, nd));
     panel = mev.length
       ? `<div class="evday">${mev.map(evRow).join('')}</div>`
       : `<div class="evday"><p class="muted">${lang === 'en' ? 'No events this month yet.' : 'Засега нема настани овој месец.'}</p></div>`;
   }
-  return `<div class="kal evcal"><div class="kal-h"><button class="ico" id="e-prev" aria-label="‹">‹</button><h2>${L(KMON)[st.evM]} ${st.evY}</h2><button class="ico" id="e-next" aria-label="›">›</button></div>
+  return `<div class="kal evcal"><div class="kal-h"><button class="ico" id="e-prev" aria-label="${lang === 'en' ? 'Previous month' : 'Претходен месец'}">‹</button><h2>${L(KMON)[st.evM]} ${st.evY}</h2><button class="ico" id="e-next" aria-label="${lang === 'en' ? 'Next month' : 'Следен месец'}">›</button></div>
     <div class="kg">${L(KDOW)
       .map((w, i) => `<div class="kw${i === 6 ? ' sun' : ''}">${w}</div>`)
       .join('')}${cells}</div>
@@ -347,6 +374,14 @@ export function drawEv() {
 }
 
 export function bindEv() {
+  document.querySelectorAll('[data-ew]').forEach(
+    (x) =>
+      (x.onclick = () => {
+        st.evWhere = x.dataset.ew;
+        document.querySelectorAll('[data-ew]').forEach((y) => y.setAttribute('aria-pressed', y === x));
+        drawEv();
+      }),
+  );
   document.querySelectorAll('[data-ec]').forEach(
     (x) =>
       (x.onclick = () => {

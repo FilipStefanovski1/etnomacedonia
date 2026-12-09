@@ -41,7 +41,7 @@ function vevent(e, siteUrl) {
     lines.push(`DTSTART;TZID=${tz}:${compact(e.d, e.from)}`);
     lines.push(`DTEND;TZID=${tz}:${compact(e.d, e.to || e.from)}`);
   } else {
-    lines.push(`DTSTART;VALUE=DATE:${compact(e.d)}`, `DTEND;VALUE=DATE:${compact(nextDay(e.d))}`);
+    lines.push(`DTSTART;VALUE=DATE:${compact(e.d)}`, `DTEND;VALUE=DATE:${compact(nextDay(e.d2 || e.d))}`);
   }
   lines.push(`SUMMARY:${esc(e.t)}`);
   const desc = [pick(e.desc), e.org ? `Organiser: ${e.org}` : '', e.url || `${siteUrl}/#nastani`]

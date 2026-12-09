@@ -34,7 +34,7 @@ export function sayBtn(word, { card = true } = {}) {
   const ai = !fcVoice(word);
   const play = `<button class="hw-play" data-say="${esc(word)}" aria-label="${lang === 'en' ? 'Play pronunciation' : 'Слушни изговор'}">${svg('play')}</button>`;
   if (ai)
-    return `${play}${VOICE_NAME ? `<span class="hw-voice">${lang === 'en' ? `voice: ${esc(VOICE_NAME)} (AI)` : `глас: ${esc(VOICE_NAME)} (ВИ)`}</span>` : ''}`;
+    return `${play}${VOICE_NAME ? `<span class="hw-voice">${lang === 'en' ? `voice: ${esc(VOICE_NAME === 'Маја' ? 'Maja' : VOICE_NAME)} (AI)` : `глас: ${esc(VOICE_NAME)} (ВИ)`}</span>` : ''}`;
   return `${play}${card ? `<button class="lnk hw-fc" data-fcgo="${esc(word)}">${lang === 'en' ? 'practise on a card' : 'вежбај на картичка'}</button>` : ''}`;
 }
 
@@ -131,7 +131,7 @@ export function fcDraw(play) {
     <button class="fc-nav" id="fc-prev" aria-label="${lang === 'en' ? 'Previous' : 'Претходна'}">‹</button>
     <div class="fc-card${st.fcFlip ? ' flip' : ''}" id="fc-card" role="button" tabindex="0" aria-label="${lang === 'en' ? 'Turn card' : 'Сврти ја картичката'}">
       <div class="fc-in"><div class="fc-face fc-front">${k.has(w[0]) ? `<span class="fc-ok">✓</span>` : ''}
-        ${d.abc ? `<div class="fc-w fc-abc">${w[0]} <span>${w[0].toLowerCase()}</span></div><div class="fc-word">${w[1]}</div><div class="fc-tr">${esc(w[2])}</div>` : `<div class="fc-w">${w[0]}</div><div class="fc-l">${w[1]}</div><div class="fc-tr">${esc(w[2])}</div>`}
+        ${d.abc ? `<div class="fc-w fc-abc">${w[0]} <span>${w[0].toLowerCase()}</span></div><div class="fc-word">${w[1]}</div>` : `<div class="fc-w">${w[0]}</div><div class="fc-l">${w[1]}</div>`}
         ${w[3] ? `<button class="fc-play" id="fc-play" aria-label="${lang === 'en' ? 'Play pronunciation' : 'Слушни изговор'}">${svg('play')}</button>` : ''}
         <div class="fc-tip">${lang === 'en' ? 'Tap the card to see the meaning' : 'Допри ја картичката за значењето'}</div></div>
       <div class="fc-face fc-back"><div class="fc-en">${esc(w[2])}</div><div class="fc-l">${d.abc ? `${w[0]}: ${w[1]}` : `${w[0]} · ${w[1]}`}</div></div></div>
