@@ -15,7 +15,7 @@ import { st } from '../state.js';
 export function generic(s) {
   let body = '';
   if (s.people)
-    body = `<div class="topics">${s.people.map((x) => `<div class="topic"><h3>${L(x.n)}</h3><p>${L(x.r)}</p></div>`).join('')}</div>`;
+    body = `<div class="topics">${s.people.map((x) => `<div class="topic"><h3>${L(x.n)}</h3>${x.r ? `<p>${L(x.r)}</p>` : ''}</div>`).join('')}</div>`;
   else if (s.topics)
     body = `<div class="topics">${L(s.topics)
       .map((x, i) =>

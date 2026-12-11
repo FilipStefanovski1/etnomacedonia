@@ -174,7 +174,6 @@ export const S = [
       },
       {
         n: { mk: 'Ангел Стиновски-Бојс', en: 'Angel Stinovski-Boys' },
-        r: { mk: 'Македонски транскрипт', en: 'Macedonian transcript' },
       },
     ],
   },
