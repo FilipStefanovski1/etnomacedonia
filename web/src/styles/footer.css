@@ -316,3 +316,6 @@ footer a:focus-visible {
     transition: none;
   }
 }
+
+/* Photo credits for the page, collected from its photos (data/credits.js). */
+.photo-cr { margin: var(--s-6) 0 var(--s-4); font: var(--fs-1)/1.5 var(--ui); color: var(--muted); }

@@ -1,3 +1,4 @@
+import { creditsLine, resetCredits } from './data/credits.js';
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
 import { EXTRA } from './views/extra.js';
@@ -61,6 +62,7 @@ export function route() {
     art ? 'lugje' : r ? 'zivot' : zn || od ? 'kultura' : um ? ((MORE[um] || EXTRA[um])?.parent || 'kultura') : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );
   const v = document.getElementById('view');
+  resetCredits();
   v.innerHTML = sr
     ? storyPage(sr)
     : sl
@@ -108,6 +110,7 @@ export function route() {
                                 : id === 'recnik'
                                   ? recnik()
                                   : generic(sec(id));
+  v.insertAdjacentHTML('beforeend', creditsLine());
   document.title =
     id === 'home'
       ? 'Етно Македонија'

@@ -42,3 +42,8 @@ export const IMG = {
   ani_emu: 'assets/photo/ani_emu.jpg',
   ani_wombat: 'assets/photo/ani_wombat.jpg',
 };
+
+/** Where to anchor the crop for photos whose subject is off-centre (CSS background-position). */
+export const IMG_POS = {
+  mlad_card: '22% 30%',
+};

@@ -1,6 +1,6 @@
 import { AZB_AUDIO, FC } from '../data/flashcards.js';
 import { ABC } from '../data/kids.js';
-import { VOICE, VOICE_NAME } from '../data/voice.js';
+import { VOICE } from '../data/voice.js';
 import { L, lang } from '../lib/i18n.js';
 import { esc, svg } from '../lib/util.js';
 import { st } from '../state.js';
@@ -33,8 +33,7 @@ export function sayBtn(word, { card = true } = {}) {
   if (!src) return '';
   const ai = !fcVoice(word);
   const play = `<button class="hw-play" data-say="${esc(word)}" aria-label="${lang === 'en' ? 'Play pronunciation' : 'Слушни изговор'}">${svg('play')}</button>`;
-  if (ai)
-    return `${play}${VOICE_NAME ? `<span class="hw-voice">${lang === 'en' ? `voice: ${esc(VOICE_NAME === 'Маја' ? 'Maja' : VOICE_NAME)} (AI)` : `глас: ${esc(VOICE_NAME)} (ВИ)`}</span>` : ''}`;
+  if (ai) return play;
   return `${play}${card ? `<button class="lnk hw-fc" data-fcgo="${esc(word)}">${lang === 'en' ? 'practise on a card' : 'вежбај на картичка'}</button>` : ''}`;
 }
 

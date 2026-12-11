@@ -53,12 +53,6 @@ export function renderFooter() {
   <div class="fl-body"><div class="wrap">
     <div class="fl-top">
       <div class="fl-brand">
-        <p class="fl-motto">${t('motto')}</p>
-        <p class="fl-about">${
-          en
-            ? 'Etno Macedonia is the cultural and media platform of Cultural Bridge to the Homeland Inc., a not-for-profit association in New South Wales, Australia.'
-            : 'Etno Macedonia е културната и медиумска платформа на Cultural Bridge to the Homeland Inc., непрофитна асоцијација од Нов Јужен Велс, Австралија.'
-        }</p>
         <div class="social">
           <a href="https://www.facebook.com/share/1CK4R6xrP3/" target="_blank" rel="noopener" aria-label="${en ? 'Etno Macedonia on Facebook' : 'Етно Македонија на Facebook'}">${svg('fb')}</a>
           <a href="https://www.instagram.com/etnomacedonia" target="_blank" rel="noopener" aria-label="Instagram @etnomacedonia">${svg('ig')}</a>

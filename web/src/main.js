@@ -148,27 +148,7 @@ route();
 
 loadEvents();
 
-(function () {
-  const b = document.createElement('button');
-  b.id = 'totop';
-  b.type = 'button';
-  b.innerHTML = '<svg aria-hidden="true" style="width:20px;height:20px;transform:rotate(-90deg)"><use href="#i-arr"/></svg>';
-  const lab = () => {
-    const s = lang === 'en' ? 'Back to top' : 'Назад на врвот';
-    b.setAttribute('aria-label', s);
-    b.title = s;
-  };
-  lab();
-  b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  document.body.appendChild(b);
-  const upd = () => {
-    b.classList.toggle('on', window.scrollY > 600);
-    lab();
-  };
-  window.addEventListener('scroll', upd, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(upd, 50));
-  upd();
-})();
+
 
 (function () {
   const pg = document.createElement('div');

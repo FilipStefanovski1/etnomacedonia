@@ -1,3 +1,4 @@
+import { noteCredit } from '../data/credits.js';
 import { INT } from '../data/articles.js';
 import { ARTS_EN } from '../data/articles-en.js';
 import { IMG } from '../data/images.js';
@@ -62,7 +63,7 @@ export function relMosaic() {
   const T = (img, h, k, t, p, soon) =>
     `<${soon ? 'div' : 'a href="' + h + '"'} class="mz-t${soon ? ' soon' : ''}" style="${bg(img)}"><div class="mz-tx"><span class="mz-k">${k}</span><h3>${t}</h3>${p ? `<p>${p}</p>` : ''}</div>${soon ? `<span class="mz-soon">${t == null ? '' : en ? 'Coming soon' : 'Наскоро'}</span>` : ''}</${soon ? 'div' : 'a'}>`;
   return `<div class="mz">
-    <a class="mz-big" href="#kalendar" style="${bg('h_kaneo')}"><span class="hcredit">${en ? 'Photo: kallerna, CC BY-SA 4.0, Wikimedia Commons' : 'Фото: Калерна, CC BY-SA 4.0, Викимедија Комонс'}</span><div class="mz-tx"><span class="mz-k">${en ? 'Church calendar' : 'Црковен календар'}</span><h2>${homeFeastLine()}</h2><p>${en ? 'Feasts, holy days and fasts for 2026 and 2027' : 'Празници, свети денови и пости за 2026 и 2027'} →</p></div></a>
+    <a class="mz-big" href="#kalendar" style="${bg('h_kaneo')}">${noteCredit(en ? 'Photo: kallerna, CC BY-SA 4.0, Wikimedia Commons' : 'Фото: Калерна, CC BY-SA 4.0, Викимедија Комонс')}<div class="mz-tx"><span class="mz-k">${en ? 'Church calendar' : 'Црковен календар'}</span><h2>${homeFeastLine()}</h2><p>${en ? 'Feasts, holy days and fasts for 2026 and 2027' : 'Празници, свети денови и пости за 2026 и 2027'} →</p></div></a>
     ${T('rel_t0', '#molitvenik', en ? 'Prayer book' : 'Молитвеник', en ? 'Our Father and other prayers' : 'Оче наш и други молитви', '')}
     ${T('rel_t1', '#parohii', en ? 'Parishes' : 'Парохии', en ? 'Churches and monasteries in Australia' : 'Цркви и манастири во Австралија', `${PAR.length} ${en ? 'places of worship' : 'храма'}`)}
     ${T('rel_t3', '#manastiri', en ? 'Monasteries' : 'Манастири', en ? 'Monasteries of Macedonia' : 'Манастирите на Македонија', en ? 'History, frescoes and feast days' : 'Историја, фрески и празници')}

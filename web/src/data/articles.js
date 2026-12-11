@@ -814,7 +814,7 @@ export const INT = [
   {
     id: 'mladenovski',
     img: 'mlad_card',
-    fimg: 'mlad_wide',
+    fimg: 'mlad_card',
     type: 'interview',
     date: 'декември 2026',
     dateEn: 'December 2026',

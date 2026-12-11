@@ -876,9 +876,6 @@ body.sheet-on {
   body {
     padding-bottom: calc(var(--tbh) + env(safe-area-inset-bottom, 0px));
   }
-  #totop {
-    bottom: calc(var(--tbh) + 16px + env(safe-area-inset-bottom, 0px));
-  }
 
 }
 

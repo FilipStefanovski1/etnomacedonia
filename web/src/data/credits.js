@@ -24,9 +24,28 @@ export function creditText(key) {
   return `${lang === 'en' ? 'Photo' : 'Фото'}: ${c[0]}, ${c[1]}, ${lang === 'en' ? 'Wikimedia Commons' : 'Викимедија Комонс'}`;
 }
 
-/** Short credit overlay for a photo container (full text on hover), or '' when none is required. */
+// Photo credits are not printed on top of photos. Each page collects the credits of the photos it
+// shows and lists them in one line at the bottom (the licences require author and licence).
+const used = new Set();
+
+/** Start a new page: forget the previous page's credits. */
+export function resetCredits() {
+  used.clear();
+}
+
+/** Record a full credit line for this page. */
+export function noteCredit(text) {
+  if (text) used.add(text);
+  return '';
+}
+
+/** Record the credit for an image key (if one is required). Returns '' so it can sit where the overlay used to. */
 export function cr(key) {
-  const c = CREDIT[key];
-  if (!c) return '';
-  return `<span class="hcredit" title="${creditText(key)}">${lang === 'en' ? 'Photo' : 'Фото'}: ${c[0]}, ${c[1]}</span>`;
+  return noteCredit(creditText(key));
+}
+
+/** The page's photo credits as one line, or '' when the page has none. */
+export function creditsLine() {
+  if (!used.size) return '';
+  return `<div class="wrap"><p class="photo-cr">${[...used].join(' · ')}</p></div>`;
 }

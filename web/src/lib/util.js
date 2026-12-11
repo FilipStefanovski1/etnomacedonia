@@ -1,9 +1,9 @@
-import { IMG } from '../data/images.js';
+import { IMG, IMG_POS } from '../data/images.js';
 import { st } from '../state.js';
 
 export const svg = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
-export const bg = (k) => `background-image:url(${IMG[k] || k})`;
+export const bg = (k) => `background-image:url(${IMG[k] || k})${IMG_POS[k] ? `;background-position:${IMG_POS[k]}` : ''}`;
 
 export const norm = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim();
 
