@@ -168,6 +168,14 @@ export const S = [
           en: 'Contributor on faith and church content',
         },
       },
+      {
+        n: { mk: 'Лилјана Грџо Дамовска', en: 'Liljana Grdzo Damovska' },
+        r: { mk: 'Стручен соработник', en: 'Expert contributor' },
+      },
+      {
+        n: { mk: 'Ангел Стиновски-Бојс', en: 'Angel Stinovski-Boys' },
+        r: { mk: 'Македонски транскрипт', en: 'Macedonian transcript' },
+      },
     ],
   },
   {

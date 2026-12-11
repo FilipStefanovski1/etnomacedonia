@@ -519,14 +519,14 @@ a.wg:hover .wg-go svg,
     padding-block: 300px 28px;
   }
   .th-ph img {
-    height: 62%;
-    object-position: 74% 50%;
+    height: 100%;
+    object-position: 72% 30%;
   }
   .today-head {
     background: #1d1d1f;
   }
   .th-ph::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.08) 0%, rgb(0 0 0 / 0.08) 30%, rgb(0 0 0 / 0.62) 52%, rgb(0 0 0 / 0.72) 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.1) 22%, rgb(0 0 0 / 0.5) 42%, rgb(0 0 0 / 0.66) 100%);
   }
   .th-ph figcaption {
     top: 12px;

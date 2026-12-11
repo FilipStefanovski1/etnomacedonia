@@ -1,6 +1,6 @@
 import { EXTRA } from './extra.js';
 import { MORE } from './more.js';
-import { cr } from '../data/credits.js';
+import { cr, creditsBlock } from '../data/credits.js';
 import { SUB, SUBPAGES, SUBSRC } from '../data/culture.js';
 import { PAR } from '../data/parishes.js';
 import { PRAYERS } from '../data/prayers.js';
@@ -43,7 +43,7 @@ export function generic(s) {
     ? `<div class="feature" style="${bg(s.img)};min-height:180px;background-position:center">${cr(s.img)}</div>`
     : `<div></div>`;
   return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p></div>${hero}</div>
-    ${body}${s.id === 'poddrska' ? '' : shareBand()}</div>`;
+    ${body}${s.id === 'redakcija' ? creditsBlock() : ''}${s.id === 'poddrska' ? '' : shareBand()}</div>`;
 }
 
 export function contact() {

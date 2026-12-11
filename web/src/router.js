@@ -1,4 +1,4 @@
-import { creditsLine, resetCredits } from './data/credits.js';
+import { resetCredits } from './data/credits.js';
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
 import { EXTRA, bindSayings } from './views/extra.js';
@@ -110,7 +110,6 @@ export function route() {
                                 : id === 'recnik'
                                   ? recnik()
                                   : generic(sec(id));
-  v.insertAdjacentHTML('beforeend', creditsLine());
   document.title =
     id === 'home'
       ? 'Етно Македонија'

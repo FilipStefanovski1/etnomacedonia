@@ -24,8 +24,8 @@ export function creditText(key) {
   return `${lang === 'en' ? 'Photo' : 'Фото'}: ${c[0]}, ${c[1]}, ${lang === 'en' ? 'Wikimedia Commons' : 'Викимедија Комонс'}`;
 }
 
-// Photo credits are not printed on top of photos. Each page collects the credits of the photos it
-// shows and lists them in one line at the bottom (the licences require author and licence).
+// Photo credits are not printed on top of photos or at the bottom of pages. They are all listed
+// together in small print on the Masthead page (#redakcija); the licences require author and licence.
 const used = new Set();
 
 /** Start a new page: forget the previous page's credits. */
@@ -44,8 +44,18 @@ export function cr(key) {
   return noteCredit(creditText(key));
 }
 
-/** The page's photo credits as one line, or '' when the page has none. */
-export function creditsLine() {
-  if (!used.size) return '';
-  return `<div class="wrap"><p class="photo-cr">${[...used].join(' · ')}</p></div>`;
+/** Every photo credit used on the site, for the Masthead page. */
+export function allCredits() {
+  const en = lang === 'en';
+  const list = new Set(Object.keys(CREDIT).map(creditText).filter(Boolean));
+  list.add(en ? 'Photo: kallerna, CC BY-SA 4.0, Wikimedia Commons' : 'Фото: Калерна, CC BY-SA 4.0, Викимедија Комонс');
+  return [...list];
+}
+
+/** Small-print list of all photo credits. */
+export function creditsBlock() {
+  const en = lang === 'en';
+  return `<section class="cr-all"><h2>${en ? 'Photo credits' : 'Фотографии'}</h2><ul>${allCredits()
+    .map((c) => `<li>${c}</li>`)
+    .join('')}</ul></section>`;
 }

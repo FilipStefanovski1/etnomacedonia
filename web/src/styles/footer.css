@@ -293,4 +293,6 @@ footer a:focus-visible {
 }
 
 /* Photo credits for the page, collected from its photos (data/credits.js). */
-.photo-cr { margin: var(--s-6) 0 var(--s-4); font: var(--fs-1)/1.5 var(--ui); color: var(--muted); }
+.cr-all { margin: var(--s-6) 0 var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.cr-all h2 { margin: 0 0 var(--s-2); font: 700 var(--fs-1)/1.4 var(--ui); color: var(--muted); }
+.cr-all ul { margin: 0; padding: 0; list-style: none; font: var(--fs-1)/1.6 var(--ui); color: var(--muted); }
