@@ -85,7 +85,7 @@ footer {
 }
 .fl-top {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px 48px;
   padding-block: 24px 48px;
 }
@@ -93,6 +93,7 @@ footer {
 footer .social {
   display: flex;
   gap: 12px;
+  margin-top: 24px;
 }
 footer .social a {
   width: 44px;

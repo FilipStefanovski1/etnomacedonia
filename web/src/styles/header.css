@@ -8,7 +8,6 @@
   --tint: color-mix(in srgb, var(--wine) 8%, var(--paper));
   --tint-2: color-mix(in srgb, var(--wine) 13%, var(--paper));
   --abh: 76px;
-  --tbh: 64px;
 }
 
 html {
@@ -268,7 +267,6 @@ kbd {
 
 .appbar :focus-visible,
 .mega :focus-visible,
-.tabbar :focus-visible,
 .sheet :focus-visible,
 .pal :focus-visible {
   outline: 2px solid var(--wine);
@@ -778,12 +776,6 @@ body.sheet-on {
   overflow: hidden;
 }
 
-/* ---------- tab bar (phones) ---------- */
-
-.tabbar {
-  display: none;
-}
-
 /* ---------- widths ---------- */
 
 @media (max-width: 1380px) {
@@ -826,58 +818,6 @@ body.sheet-on {
   }
 }
 
-@media (max-width: 1140px) {
-  .tabbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 35;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: var(--paper);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 20px -16px color-mix(in srgb, var(--night) 30%, transparent);
-    font-family: var(--ui);
-  }
-  .tb {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 4px;
-    height: var(--tbh);
-    color: var(--muted);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tb-i {
-    width: 54px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--r-pill);
-    transition: background-color 0.2s;
-  }
-  .tb-i svg {
-    width: 22px;
-    height: 22px;
-  }
-  .tb-l {
-    font-size: var(--fs-1);
-    font-weight: 600;
-    line-height: 1;
-  }
-  .tb.on {
-    color: var(--wine);
-  }
-  .tb.on .tb-i {
-    background: var(--tint-2);
-  }
-  body {
-    padding-bottom: calc(var(--tbh) + env(safe-area-inset-bottom, 0px));
-  }
-
-}
 
 @media (max-width: 760px) {
   :root {

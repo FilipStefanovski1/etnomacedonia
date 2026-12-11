@@ -59,13 +59,11 @@ export function renderFooter() {
         link('ambasada', en ? 'Embassy and consulates' : 'Амбасада и конзулати'),
         link('prikazni', en ? "Children's stories" : 'Приказни за деца'),
       ])}
-      ${col(en ? 'Organisation' : 'Организација', [link('organizacija'), link('redakcija'), link('poddrska'), link('kontakt')])}
-      <div class="fcol"><h2>${en ? 'Follow us' : 'Следете нè'}</h2>
-        <div class="social">
+      <div class="fcol-wrap">${col(en ? 'Organisation' : 'Организација', [link('organizacija'), link('redakcija'), link('poddrska'), link('kontakt')])}
+        <div class="social" aria-label="${en ? 'Follow us' : 'Следете нè'}">
           <a href="https://www.facebook.com/share/1CK4R6xrP3/" target="_blank" rel="noopener" aria-label="${en ? 'Etno Macedonia on Facebook' : 'Етно Македонија на Facebook'}">${svg('fb')}</a>
           <a href="https://www.instagram.com/etnomacedonia" target="_blank" rel="noopener" aria-label="Instagram @etnomacedonia">${svg('ig')}</a>
-        </div>
-      </div>
+        </div></div>
     </div>
     <div class="fl-plaque">
       <span class="fl-seal"><img src="assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of Macedonia' : 'Грб на Република Македонија'}" width="54" height="58"></span>

@@ -16,7 +16,6 @@ const SPACES = [
     id: 'stories',
     icon: 'book',
     name: X('Луѓе и култура', 'People & culture'),
-    short: X('Култура', 'Culture'),
     href: '#lugje',
     d: X('Нашите луѓе, култура и традиција', 'Our people, culture and tradition'),
     links: [
@@ -131,11 +130,10 @@ const SPACE_OF = {
 };
 
 const HOME = { id: 'home', icon: 'home', name: X('Почетна', 'Home'), href: '#home' };
-const TABS = [HOME, ...SPACES.filter((s) => s.id !== 'community')];
 const en = () => lang === 'en';
 let current = 'home';
 
-/* ---------- app bar + tab bar ---------- */
+/* ---------- app bar ---------- */
 
 export function renderNav(cur) {
   current = SPACE_OF[cur] || '';
@@ -146,16 +144,11 @@ export function renderNav(cur) {
         ? `<a class="sp${s.id === current ? ' on' : ''}" href="${s.href}"${s.id === current ? ' aria-current="true"' : ''}>${L(s.name)}</a>`
         : `<button type="button" class="sp${s.id === current ? ' on' : ''}" data-sp="${s.id}" aria-expanded="false" aria-controls="mega"${s.id === current ? ' aria-current="true"' : ''}>${L(s.name)}${svg('chev', 'sp-c')}</button>`,
   ).join('');
-  document.getElementById('tabbar').innerHTML = TABS.map(
-    (s) =>
-      `<a href="${s.href}" class="tb${s.id === current ? ' on' : ''}"${s.id === current ? ' aria-current="page"' : ''}><span class="tb-i">${svg(s.icon)}</span><span class="tb-l">${L(s.short || s.name)}</span></a>`,
-  ).join('');
   document.getElementById('ab-sl').textContent = en() ? 'Search' : 'Пребарај';
   document.getElementById('ab-give').textContent = en() ? 'Support' : 'Поддржи';
   document.getElementById('btn-search').setAttribute('aria-label', en() ? 'Search' : 'Пребарај');
   document.getElementById('btn-menu').setAttribute('aria-label', en() ? 'Menu' : 'Мени');
   document.getElementById('spaces').setAttribute('aria-label', en() ? 'Main navigation' : 'Главна навигација');
-  document.getElementById('tabbar').setAttribute('aria-label', en() ? 'Quick navigation' : 'Брза навигација');
 }
 
 /* ---------- desktop panels ---------- */

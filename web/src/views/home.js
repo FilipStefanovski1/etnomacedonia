@@ -78,7 +78,9 @@ function todayHead(en) {
     ['#nastani', 'people', en ? 'Events' : 'Настани'],
     ['#detsko', 'heart', en ? "Kids' corner" : 'Детско катче'],
   ];
-  return `<section class="today-head"><div class="wrap th-in">
+  return `<section class="today-head">
+    <figure class="th-ph"><img src="${IMG.h_kaneo_full}" alt="${en ? 'The church of St John at Kaneo above Lake Ohrid' : 'Црквата Св. Јован Канео над Охридското Езеро'}" fetchpriority="high"><figcaption>${en ? 'St John at Kaneo, Ohrid' : 'Св. Јован Канео, Охрид'}<span>${en ? 'Photo: kallerna, CC BY-SA 4.0' : 'Фото: Калерна, CC BY-SA 4.0'}</span></figcaption></figure>
+  <div class="wrap th-in">
     <div class="th-tx">
       <p class="th-date">${date}<span>${church}</span></p>
       <h1 class="th-h">${greeting(en)}</h1>
@@ -87,7 +89,6 @@ function todayHead(en) {
       <button type="button" class="th-search" data-open-search>${svg('search')}<span>${en ? 'What are you looking for? A recipe, a word, a feast…' : 'Што барате? Рецепт, збор, празник…'}</span><kbd>/</kbd></button>
       <nav class="th-quick" aria-label="${en ? 'Quick links' : 'Брзи врски'}">${quick.map(([h, i, l]) => `<a href="${h}">${svg(i)}<span>${l}</span></a>`).join('')}</nav>
     </div>
-    <figure class="th-ph"><img src="${IMG.h_kaneo_full}" alt="${en ? 'The church of St John at Kaneo above Lake Ohrid' : 'Црквата Св. Јован Канео над Охридското Езеро'}" fetchpriority="high"><figcaption>${en ? 'St John at Kaneo, Ohrid' : 'Св. Јован Канео, Охрид'}<span>${en ? 'Photo: kallerna, CC BY-SA 4.0' : 'Фото: Калерна, CC BY-SA 4.0'}</span></figcaption></figure>
   </div></section>`;
 }
 

@@ -7,41 +7,52 @@
 /* ---------- today ---------- */
 
 .today-head {
-  padding-block: 48px 32px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(560px, 82vh, 780px);
+  padding-block: 64px 72px;
+  overflow: hidden;
+  color: var(--white);
 }
 .th-in {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 64px;
-  align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.th-tx {
+  max-width: 620px;
 }
 .th-date {
   margin: 0;
   font: 600 15px/1.4 var(--ui);
-  color: var(--wine);
+  color: var(--gold-soft);
 }
 .th-date span {
   display: block;
   margin-top: 2.0px;
   font-weight: 400;
   font-size: var(--fs-1);
-  color: var(--muted);
+  color: color-mix(in srgb, var(--white) 78%, transparent);
 }
 .th-h {
   margin: 16px 0 12px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 64px;
+  font-size: 76px;
   line-height: 1.02;
   letter-spacing: -0.02em;
-  color: var(--wine);
+  color: var(--white);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
 }
 .th-lead {
   margin: 0;
   max-width: 44ch;
   font-size: var(--fs-4);
   line-height: 1.55;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--white) 90%, transparent);
 }
 .th-chips {
   display: flex;
@@ -131,14 +142,16 @@
   height: 40px;
   padding: 0 16px 0 12px;
   border-radius: var(--r);
-  background: var(--tint);
-  color: var(--wine);
+  background: color-mix(in srgb, var(--white) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 28%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--white);
   font: 600 14px/1 var(--ui);
   white-space: nowrap;
   transition: background-color 0.16s;
 }
 .th-quick a:hover {
-  background: var(--tint-2);
+  background: color-mix(in srgb, var(--white) 26%, transparent);
 }
 .th-quick svg {
   width: 18px;
@@ -146,37 +159,38 @@
 }
 
 .th-ph {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   margin: 0;
-  aspect-ratio: 5 / 6;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: var(--sh-3);
 }
 .th-ph img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: 70% 55%;
   display: block;
 }
+/* An even, neutral dim over the whole photo, a touch stronger on the left so the text and buttons read clearly. */
 .th-ph::after {
   content: '';
   position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--night) 60%, transparent));
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.38) 0%, rgb(0 0 0 / 0.18) 55%, rgb(0 0 0 / 0.1) 100%),
+    rgb(0 0 0 / 0.12);
   pointer-events: none;
 }
 .th-ph figcaption {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 16px;
+  right: max(16px, calc((100vw - 1200px) / 2));
+  bottom: 18px;
   z-index: 1;
+  text-align: right;
   font-family: var(--display);
   font-size: var(--fs-3);
   color: var(--white);
-  text-shadow: 0 1px 8px color-mix(in srgb, var(--night) 40%, transparent);
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--night) 50%, transparent);
 }
 .th-ph figcaption span {
   display: block;
@@ -484,11 +498,8 @@ a.wg:hover .wg-go svg,
 /* ---------- widths ---------- */
 
 @media (max-width: 1100px) {
-  .th-in {
-    gap: 32px;
-  }
   .th-h {
-    font-size: 54px;
+    font-size: 60px;
   }
   .wgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,21 +514,25 @@ a.wg:hover .wg-go svg,
 
 @media (max-width: 760px) {
   .today-head {
-    padding-block: 16px 8px;
+    align-items: end;
+    min-height: 0;
+    padding-block: 300px 28px;
   }
-  .th-in {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .th-ph img {
+    height: 62%;
+    object-position: 74% 50%;
   }
-  .th-ph {
-    order: -1;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--r);
+  .today-head {
+    background: #1d1d1f;
+  }
+  .th-ph::after {
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.08) 0%, rgb(0 0 0 / 0.08) 30%, rgb(0 0 0 / 0.62) 52%, rgb(0 0 0 / 0.72) 100%);
   }
   .th-ph figcaption {
+    top: 12px;
+    bottom: auto;
+    right: 14px;
     font-size: var(--fs-2);
-    bottom: 12px;
-    left: 14px;
   }
   .th-h {
     font-size: var(--fs-6);

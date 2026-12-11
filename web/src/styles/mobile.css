@@ -1,0 +1,76 @@
+/* Phone polish: loaded last so these win over the page files. Nothing here applies above 760px. */
+
+@media (max-width: 760px) {
+  /* Quick links under the greeting: a tidy 2×2 grid instead of a row that runs off the screen. */
+  .th-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .th-quick a {
+    justify-content: center;
+    height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Section titles: one compact line with the "see all" link beside it. */
+  .shead {
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .shead h2 {
+    flex: 1;
+    font-size: var(--fs-5);
+    line-height: 1.15;
+  }
+  .shead .more {
+    flex: none;
+    font-size: var(--fs-1);
+  }
+
+  /* New on the site: shorter cards. */
+  .nw-c h3 {
+    font-size: var(--fs-3);
+    margin-bottom: 4px;
+  }
+  .nw-c p:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Recipes: two per row with square photos. */
+  .rgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .rgrid .dish {
+    aspect-ratio: 1 / 1;
+  }
+  .rgrid .card .tx {
+    flex: 1;
+    align-content: start;
+    padding: 10px 12px 12px;
+  }
+  .rgrid .card h3 {
+    font-size: var(--fs-2);
+    line-height: 1.3;
+  }
+
+  /* Section pages (Culture, Faith…): compact link rows. */
+  .topics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .topic {
+    padding: 14px 16px;
+  }
+  .topic h3 {
+    margin-bottom: 4px;
+  }
+}
