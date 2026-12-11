@@ -1,4 +1,4 @@
-import { INT } from '../data/articles.js';
+import { ARTS, INT } from '../data/articles.js';
 import { FASTL, KMON } from '../data/church.js';
 import { cr } from '../data/credits.js';
 import { WOTDG } from '../data/dictionary.js';
@@ -182,31 +182,28 @@ function storyBand(en) {
   </div></section>`;
 }
 
-/** The newest interview large, the next one beside it, then an invitation to suggest the next person. */
+/** The featured interview, alone and large, right under the greeting. */
 function people(en) {
-  const pubs = INT.filter((x) => x.id);
-  const [f, g] = pubs;
+  const f = INT.find((x) => x.id);
   if (!f) return '';
-  const meta = (x) => `${en ? x.dateEn : x.date} · ${en ? 'in Macedonian and English' : 'на македонски и англиски'}`;
-  const ask = `<a class="ask" href="#kontakt" data-topic="story"><span class="itile">${svg('mic')}</span><span><b>${en ? 'Who should we talk to next?' : 'Со кого да разговараме следно?'}</b><span>${en ? 'A grandparent who still sings the old songs, a teacher, a priest, a young dancer. Tell us whose story should be heard.' : 'Баба што уште ги пее старите песни, учител, свештеник, млад играорец. Кажете ни чија приказна треба да се слушне.'}</span></span>${svg('arr', 'arr')}</a>`;
+  const a = ARTS[f.id];
+  const quote = !en && a?.pull ? `<blockquote class="pp-q"><p>„${esc(a.pull)}“</p></blockquote>` : '';
   return `<section class="blk wrap" aria-labelledby="pp-h">
     <div class="shead"><h2 id="pp-h">${en ? 'Stories from our community' : 'Приказни од нашата заедница'}</h2><span class="rule"></span><a class="more" href="#lugje">${t('all')} ${svg('arr', 'arr')}</a></div>
-    <div class="pp${g ? '' : ' solo'}">
-      <a class="pp-main" href="#int-${f.id}"><div class="pp-ph" style="${bg(f.fimg || f.img)}">${cr(f.fimg || f.img)}</div>
-        <div class="pp-tx"><span class="badge">${t('interview')}</span><h3>${L(f.t)}</h3><p>${L(f.s)}</p><span class="pp-m">${meta(f)}</span></div></a>
-      ${g ? `<a class="pp-main pp-side" href="#int-${g.id}"><div class="pp-ph" style="${bg(g.img)}">${cr(g.img)}</div>
-        <div class="pp-tx"><span class="badge">${t('interview')}</span><h3>${L(g.t)}</h3><p>${L(g.s)}</p><span class="pp-m">${meta(g)}</span></div></a>` : ''}
-    </div>
-    ${ask}</section>`;
+    <a class="pp-main pp-pop" href="#int-${f.id}"><div class="pp-ph" style="${bg(f.fimg || f.img)}">${cr(f.fimg || f.img)}</div>
+      <div class="pp-tx"><span class="badge">${t('interview')}</span><h3>${L(f.t)}</h3><p>${L(f.s)}</p>${quote}
+        <span class="pp-m">${en ? f.dateEn : f.date} · ${en ? 'in Macedonian and English' : 'на македонски и англиски'}</span>
+        <span class="btn">${t('readint')} ${svg('arr', 'arr')}</span></div></a>
+  </section>`;
 }
 
 export function home() {
   const en = lang === 'en';
   return `${todayHead(en)}
-  ${widgets(en)}
-  ${newStrip(en)}
-  ${storyBand(en)}
   ${people(en)}
+  ${newStrip(en)}
+  ${widgets(en)}
+  ${storyBand(en)}
   ${explore(en)}
 `;
 }
