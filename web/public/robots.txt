@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://etnomacedonia.vercel.app/sitemap.xml
+Sitemap: https://etnomacedonia.com/sitemap.xml
