@@ -1,7 +1,7 @@
 import { creditsLine, resetCredits } from './data/credits.js';
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
-import { EXTRA } from './views/extra.js';
+import { EXTRA, bindSayings } from './views/extra.js';
 import { humanost } from './views/humanost.js';
 import { MORE } from './views/more.js';
 import { bindOro, oroById, oroPage } from './views/oro.js';
@@ -153,10 +153,11 @@ export function route() {
   drawer(false);
   bind(id);
   if (id === 'zanaeti') bindZan();
+  if (id === 'izrazi') bindSayings();
   if (id === 'ora' || od) bindOro();
   // Old words on the sayings page open the dictionary at that word.
   if (EXTRA[id])
-    document.querySelectorAll('.defs [data-dq]').forEach(
+    document.querySelectorAll('.defs [data-dq], .ow [data-dq]').forEach(
       (a) =>
         (a.onclick = () => {
           st.dQuery = a.dataset.dq;

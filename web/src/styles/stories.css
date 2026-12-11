@@ -824,6 +824,23 @@
   text-decoration: none;
   transition: box-shadow 0.2s;
 }
+.pp.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pp-side {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 220px auto;
+}
+.pp-side .pp-ph {
+  min-height: 0;
+}
+.pp-side .pp-tx {
+  align-content: start;
+  padding: 20px 22px 22px;
+}
+.pp-side .pp-tx h3 {
+  font-size: var(--fs-5);
+}
 .pp-main:hover {
   box-shadow: var(--sh-2);
 }
@@ -855,7 +872,6 @@
   font-size: var(--fs-1);
   color: var(--gold-ink);
 }
-.pp-ask,
 .ask {
   display: grid;
   align-content: start;
@@ -866,18 +882,6 @@
   background: var(--sand);
   color: var(--ink);
   text-decoration: none;
-}
-.pp-ask h3 {
-  margin: 4px 0 0;
-  font-size: var(--fs-5);
-  color: var(--wine-ink);
-}
-.pp-ask p {
-  margin: 0;
-  line-height: 1.55;
-}
-.pp-ask .wg-go {
-  margin-top: auto;
 }
 .ask {
   grid-template-columns: auto minmax(0, 1fr) auto;

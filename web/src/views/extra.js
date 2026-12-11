@@ -5,7 +5,7 @@ import { CUSTOMS, CUSTOMS_INTRO, CUSTOMS_SRC } from '../data/customs.js';
 import { MON_INTRO, MON_SRC, MONAST } from '../data/monasteries.js';
 import { OLDWORDS, SAY_INTRO, SAY_SRC, SAYINGS } from '../data/sayings.js';
 import { L, lang } from '../lib/i18n.js';
-import { esc } from '../lib/util.js';
+import { esc, svg } from '../lib/util.js';
 import { pascha } from './calendar.js';
 import { lk, srcLine } from './layout.js';
 
@@ -83,23 +83,53 @@ const THEMES = {
   humour: { mk: 'Со насмевка', en: 'With a smile' },
 };
 
+// One saying at a time, large, at the top of the page. Starts on the day's saying; the button deals another.
+function sayCard(x) {
+  return `<p class="sod-q" lang="mk">${esc(x.mk)}</p>${en() && x.lit ? `<p class="sod-lit">“${esc(x.lit)}”</p>` : ''}<p class="sod-m">${L(x.mean)}</p>`;
+}
+
 function sayings() {
   const order = Object.keys(THEMES).filter((k) => SAYINGS.some((s) => s.theme === k));
   const rest = SAYINGS.filter((s) => !THEMES[s.theme]);
-  const group = (title, list) =>
-    `<section class="say-g"><h3 class="cx-h">${title}</h3><ul class="say">${list
-      .map(
-        (s) => `<li><p class="say-mk" lang="mk">${esc(s.mk)}</p>${en() && s.lit ? `<p class="say-lit">“${esc(s.lit)}”</p>` : ''}<p class="say-m">${L(s.mean)}</p></li>`,
-      )
-      .join('')}</ul></section>`;
-  return `<h2 class="xp-h2">${en() ? 'Sayings and proverbs' : 'Изрази и поговорки'}</h2>
-    ${order.map((k) => group(L(THEMES[k]), SAYINGS.filter((s) => s.theme === k))).join('')}
-    ${rest.length ? group(en() ? 'More sayings' : 'Уште изреки', rest) : ''}
+  const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  const today = SAYINGS[day % SAYINGS.length];
+  const card = (s) =>
+    `<li class="sc"><p class="sc-q" lang="mk">${esc(s.mk)}</p>${en() && s.lit ? `<p class="sc-lit">“${esc(s.lit)}”</p>` : ''}<p class="sc-m">${L(s.mean)}</p></li>`;
+  const group = (id, title, list) =>
+    `<section class="say-g" id="say-${id}"><h3 class="say-h">${title}<span>${list.length}</span></h3><ul class="say">${list.map(card).join('')}</ul></section>`;
+  const nav = [...order.map((k) => [k, L(THEMES[k])]), ...(rest.length ? [['more', en() ? 'More' : 'Уште']] : []), ['stari-zborovi', en() ? 'Old words' : 'Стари зборови']];
+  return `<section class="sod" aria-labelledby="sod-h">
+      <h2 class="sod-h" id="sod-h">${en() ? 'Saying of the day' : 'Поговорка за денес'}</h2>
+      <div class="sod-b" aria-live="polite" data-i="${SAYINGS.indexOf(today)}">${sayCard(today)}</div>
+      <button class="btn ghost sod-n" type="button">${svg('swap')} ${en() ? 'Another one' : 'Друга поговорка'}</button>
+    </section>
+    <nav class="say-nav" aria-label="${en() ? 'Themes' : 'Теми'}">${nav.map(([k, l]) => `<a class="tchip" href="#izrazi" data-to="${k === 'stari-zborovi' ? k : 'say-' + k}">${l}</a>`).join('')}</nav>
+    <h2 class="xp-h2">${en() ? 'Sayings and proverbs' : 'Изрази и поговорки'}</h2>
+    ${order.map((k) => group(k, L(THEMES[k]), SAYINGS.filter((s) => s.theme === k))).join('')}
+    ${rest.length ? group('more', en() ? 'More sayings' : 'Уште изреки', rest) : ''}
     <h2 class="xp-h2" id="stari-zborovi">${en() ? 'Old words' : 'Стари зборови'}</h2>
     <p class="xp-lead">${en() ? 'Words our grandparents use that you may not hear anymore. Tap a word to look it up in the dictionary.' : 'Зборови што ги користат бабите и дедовците, а денес поретко се слушаат. Допрете збор за да го побарате во речникот.'}</p>
-    <dl class="defs">${OLDWORDS.map(
-      (w) => `<div><dt><a href="#recnik" data-dq="${esc(w.w)}" lang="mk">${esc(w.w)}</a></dt><dd>${L(w.mean)}${w.note ? ` <span class="xp-note">(${L(w.note)})</span>` : ''}</dd></div>`,
-    ).join('')}</dl>`;
+    <div class="ow">${OLDWORDS.map(
+      (w) => `<a class="ow-i" href="#recnik" data-dq="${esc(w.w)}"><b lang="mk">${esc(w.w)}</b><span>${L(w.mean)}</span>${w.note ? `<span class="xp-note">${L(w.note)}</span>` : ''}</a>`,
+    ).join('')}</div>`;
+}
+
+/** Shuffle button and theme links on the sayings page. */
+export function bindSayings() {
+  const box = document.querySelector('.sod-b');
+  document.querySelector('.sod-n')?.addEventListener('click', () => {
+    let i = Number(box.dataset.i);
+    let n = i;
+    while (n === i && SAYINGS.length > 1) n = Math.floor(Math.random() * SAYINGS.length);
+    box.dataset.i = n;
+    box.innerHTML = sayCard(SAYINGS[n]);
+  });
+  document.querySelectorAll('.say-nav [data-to]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }),
+  );
 }
 
 function monasteries() {

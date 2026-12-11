@@ -812,6 +812,19 @@ export const ARTS = {
 
 export const INT = [
   {
+    id: 'kitanoski',
+    img: 'kit_card',
+    fimg: 'kit_card',
+    type: 'interview',
+    date: 'ноември 2026',
+    dateEn: 'November 2026',
+    loc: 'aus',
+    t: { mk: 'Далеку од дома, меѓу своите', en: 'Far from home, among our own' },
+    s: {
+      mk: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
+      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of Macedonia to Australia',
+    },
+  },  {
     id: 'mladenovski',
     img: 'mlad_card',
     fimg: 'mlad_card',
@@ -825,20 +838,7 @@ export const INT = [
       en: 'A conversation with Biljana Mladenovski, pharmacist from Wollongong',
     },
   },
-  {
-    id: 'kitanoski',
-    img: 'kit_card',
-    fimg: 'kit_card',
-    type: 'interview',
-    date: 'ноември 2026',
-    dateEn: 'November 2026',
-    loc: 'aus',
-    t: { mk: 'Далеку од дома, меѓу своите', en: 'Far from home, among our own' },
-    s: {
-      mk: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
-      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of Macedonia to Australia',
-    },
-  },
+
   {
     img: 'woman',
     type: 'interview',

@@ -22,7 +22,7 @@ export function lugje(filter = 'all') {
   return `<div class="wrap">
     <div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1>
       <p class="intro">${lang === 'en' ? 'Interviews with the people who keep our culture alive and pass it on.' : 'Разговори со луѓето што ја чуваат нашата култура и ја пренесуваат понатаму.'}</p></div>
-      <div class="feature" style="${bg(f.fimg || f.img)}"><div class="ov"><span class="badge">${t('featured')}</span><h2>${L(f.t)}</h2><p>${L(f.s)}</p>
+      <div class="feature int-ft" style="${bg(f.fimg || f.img)}"><div class="ov"><span class="badge">${t('featured')}</span><h2>${L(f.t)}</h2><p>${L(f.s)}</p>
         <a class="btn" href="${f.id ? '#int-' + f.id : '#lugje'}" style="align-self:flex-start">${t('readint')} ${svg('arr', 'arr')}</a></div></div>
     </div>
     ${list.length ? `<div class="filters" role="group">

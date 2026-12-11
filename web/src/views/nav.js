@@ -42,6 +42,8 @@ const SPACES = [
     d: X('Рецепти од сите краеви', 'Recipes from every region'),
     links: [['#zivot', 'pot', X('Сите рецепти', 'All recipes'), X(`${REC.length} рецепти, чекор по чекор`, `${REC.length} recipes, step by step`)]],
     recipes: true,
+    // One destination only, so the top bar links straight to the recipes instead of opening a panel.
+    direct: true,
     feat() {
       const r = REC.find((x) => x.id === 'tavche-gravche') || REC[0];
       return { href: '#recept-' + r.id, img: 'c_food', t: L(r.t), s: lang === 'en' ? 'Recipe of the week' : 'Рецепт на неделата' };
@@ -140,7 +142,9 @@ export function renderNav(cur) {
   closeMega();
   document.getElementById('spaces').innerHTML = SPACES.map(
     (s) =>
-      `<button type="button" class="sp${s.id === current ? ' on' : ''}" data-sp="${s.id}" aria-expanded="false" aria-controls="mega"${s.id === current ? ' aria-current="true"' : ''}>${L(s.name)}${svg('chev', 'sp-c')}</button>`,
+      s.direct
+        ? `<a class="sp${s.id === current ? ' on' : ''}" href="${s.href}"${s.id === current ? ' aria-current="true"' : ''}>${L(s.name)}</a>`
+        : `<button type="button" class="sp${s.id === current ? ' on' : ''}" data-sp="${s.id}" aria-expanded="false" aria-controls="mega"${s.id === current ? ' aria-current="true"' : ''}>${L(s.name)}${svg('chev', 'sp-c')}</button>`,
   ).join('');
   document.getElementById('tabbar').innerHTML = TABS.map(
     (s) =>
@@ -213,6 +217,7 @@ export function bindNav() {
   spaces.addEventListener('click', (e) => {
     const b = e.target.closest('.sp');
     if (!b) return;
+    if (!b.dataset.sp) return closeMega();
     if (openId === b.dataset.sp) closeMega();
     else openMega(b.dataset.sp, e.detail === 0);
   });
@@ -220,6 +225,7 @@ export function bindNav() {
     const b = e.target.closest('.sp');
     if (!b || !fine.matches) return;
     clearTimeout(hoverT);
+    if (!b.dataset.sp) return closeMega();
     hoverT = setTimeout(() => openMega(b.dataset.sp), openId ? 0 : 110);
   });
   bar.addEventListener('pointerleave', () => {

@@ -21,21 +21,46 @@ function samePassword(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
-const page = (title, body, nav = true) => `<!doctype html><html lang="mk"><head><meta charset="utf-8">
+const NAV = [
+  ['/admin', 'Преглед'],
+  ['/admin/events', 'Настани'],
+  ['/admin/watch', 'Следење'],
+  ['/admin/messages', 'Пораки'],
+  ['/admin/reports', 'Речник'],
+  ['/admin/subscribers', 'Билтен'],
+];
+const SECTION = { Преглед: '/admin', Настани: '/admin/events', 'Нов настан': '/admin/events', 'Уреди настан': '/admin/events', Настан: '/admin/events', Следење: '/admin/watch', Пораки: '/admin/messages', Речник: '/admin/reports', Билтен: '/admin/subscribers' };
+const page = (title, body, show = true) => pageWith(title, body, show && (SECTION[title] || true));
+const pageWith = (title, body, nav) => `<!doctype html><html lang="mk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${h(title)} · Етно Македонија</title>
 <style>
 :root{--wine:#8e1520;--ink:#2b1d14;--muted:#6f6158;--line:#e6dccb;--bg:#f7f1e6}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--wine);color:#fff;padding:12px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-header b{font-family:Georgia,serif;font-size:18px;margin-right:auto}header a{color:#fff;text-decoration:none;opacity:.85}header a:hover{opacity:1}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}h1{font-family:Georgia,serif;color:var(--wine);margin:0 0 16px}
+header{background:var(--wine);color:#fff}
+header .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+header b{font-family:Georgia,serif;font-size:18px;font-weight:600;margin-right:auto;padding:6px 0}header b span{opacity:.7;font-weight:400}
+header a{color:#fff;text-decoration:none;opacity:.8;padding:7px 11px;border-radius:999px}header a:hover{opacity:1;background:rgba(255,255,255,.1)}
+header a[aria-current]{opacity:1;background:rgba(255,255,255,.16)}
+@media(max-width:700px){header .in{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px}header b{display:none}header a,header form button{white-space:nowrap}}
+header form button{background:none;border:0;color:#fff;opacity:.7;padding:7px 11px;margin-left:6px}header form button:hover{opacity:1;text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}h1{font-family:Georgia,serif;color:var(--wine);margin:0 0 20px;font-size:32px}
+h2{font-family:Georgia,serif;font-size:20px;margin:0 0 12px;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
 .card.dim{opacity:.6}.meta{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 pre{white-space:pre-wrap;font:inherit;margin:8px 0}button,.btn{font:inherit;border:1px solid var(--wine);background:#fff;color:var(--wine);border-radius:6px;padding:5px 12px;cursor:pointer;text-decoration:none}
 button.primary{background:var(--wine);color:#fff}form.inline{display:inline}
 .tabs{display:flex;gap:6px;margin:0 0 14px}.tabs a{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff}.tabs a[aria-current]{background:var(--ink);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stats a{display:block;text-decoration:none;color:inherit}.stats b{display:block;font-size:30px;color:var(--wine);font-family:Georgia,serif}
+.ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:820px){.ov{grid-template-columns:minmax(0,1fr)}}
+.todo{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px}
+.todo a{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}.todo a:first-child{border-top:0}
+.todo a:hover{background:#fcf8f1}.todo .n{min-width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font-weight:700;background:var(--bg);color:var(--muted)}
+.todo a.on .n{background:var(--wine);color:#fff}.todo .l{flex:1}.todo .go{color:var(--muted)}.todo a:not(.on) .l{color:var(--muted)}
+.done{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 20px;color:var(--muted)}.done b{color:var(--ink)}
+.recent{list-style:none;margin:0;padding:0}.recent li{padding:12px 0;border-top:1px solid var(--line)}.recent li:first-child{border-top:0;padding-top:0}
+.recent .who{font-weight:600}.recent .snip{color:var(--muted);font-size:14px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.side .card{padding:16px 18px}.big{font:700 34px/1 Georgia,serif;color:var(--wine);margin:2px 0 4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#c9a227}.dot.ok{background:#2f8a4a}
 input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;width:100%;margin:8px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}.grid .w{grid-column:1/-1}
 label{display:block;font-size:13px;color:var(--muted)}label input,label select,label textarea{display:block;width:100%;margin-top:3px;font:15px/1.4 system-ui,sans-serif;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
@@ -44,7 +69,7 @@ textarea{min-height:90px;resize:vertical}.note{background:#fff8e6;border:1px sol
 .added{margin:8px 0 0;padding-left:18px}.added li{margin:2px 0}.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line)}.badge.changed{background:var(--wine);color:#fff}.badge.error{background:#f3c1c1;color:#7a1414}
 table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:14px}
 </style></head><body>
-${nav ? `<header><b>Етно Македонија · админ</b><a href="/admin">Преглед</a><a href="/admin/events">Настани</a><a href="/admin/watch">Следење</a><a href="/admin/messages">Пораки</a><a href="/admin/reports">Речник</a><a href="/admin/subscribers">Билтен</a><form class="inline" method="post" action="/admin/logout"><button>Одјава</button></form></header>` : ''}
+${nav ? `<header><div class="in"><b>Етно Македонија <span>· админ</span></b>${NAV.map(([u, l]) => `<a href="${u}"${u === nav ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<form class="inline" method="post" action="/admin/logout"><button>Одјава</button></form></div></header>` : ''}
 <main>${body}</main></body></html>`;
 
 /* ---------- auth ---------- */
@@ -98,33 +123,31 @@ admin.post('/logout', (c) => {
 const count = async (sql) => Number((await db.get(sql)).n);
 
 admin.get('/', async (c) => {
-  const s = [
-    [
-      '/admin/events?s=pending',
-      'настани чекаат одобрување',
-      await count("SELECT count(*) n FROM events WHERE status='pending'"),
-    ],
-    [
-      '/admin/watch',
-      'организации со нови објави',
-      await count("SELECT count(*) n FROM watch WHERE status='changed'"),
-    ],
-    ['/admin/messages', 'непрочитани пораки', await count('SELECT count(*) n FROM messages WHERE is_read=0')],
-    [
-      '/admin/reports',
-      'отворени пријави за речникот',
-      await count('SELECT count(*) n FROM reports WHERE resolved=0'),
-    ],
-    [
-      '/admin/subscribers',
-      'активни претплатници',
-      await count("SELECT count(*) n FROM subscribers WHERE status='active'"),
-    ],
+  const todo = [
+    ['/admin/events?s=pending', await count("SELECT count(*) n FROM events WHERE status='pending'"), 'настан чека одобрување', 'настани чекаат одобрување'],
+    ['/admin/messages', await count('SELECT count(*) n FROM messages WHERE is_read=0'), 'непрочитана порака', 'непрочитани пораки'],
+    ['/admin/reports', await count('SELECT count(*) n FROM reports WHERE resolved=0'), 'пријава за речникот', 'пријави за речникот'],
+    ['/admin/watch', await count("SELECT count(*) n FROM watch WHERE status='changed'"), 'организација има нова објава', 'организации имаат нови објави'],
   ];
+  const subs = await count("SELECT count(*) n FROM subscribers WHERE status='active'");
+  const open = todo.filter((t) => t[1] > 0);
+  const recent = await db.all('SELECT first_name, last_name, body, created_at, is_read FROM messages ORDER BY id DESC LIMIT 4');
+  const todoHtml = open.length
+    ? `<div class="todo">${open
+        .map(([u, n, one, many]) => `<a class="on" href="${u}"><span class="n">${n}</span><span class="l">${n === 1 ? one : many}</span><span class="go">→</span></a>`)
+        .join('')}</div>`
+    : '<div class="done"><b>Сè е средено.</b> Нема настани за одобрување, непрочитани пораки ни отворени пријави.</div>';
+  const recentHtml = recent.length
+    ? `<ul class="recent">${recent
+        .map((m) => `<li><span class="who">${h(m.first_name)} ${h(m.last_name)}</span>${m.is_read ? '' : ' <span class="badge changed">нова</span>'} <span class="meta">· ${h(String(m.created_at).slice(0, 10))}</span><div class="snip">${h(m.body)}</div></li>`)
+        .join('')}</ul><p style="margin:12px 0 0"><a href="/admin/messages">Сите пораки →</a></p>`
+    : '<p class="meta" style="margin:0">Сè уште нема пораки од формата за контакт.</p>';
   return c.html(
     page(
       'Преглед',
-      `<h1>Преглед</h1><div class="stats">${s.map(([u, l, n]) => `<a class="card" href="${u}"><b>${n}</b>${l}</a>`).join('')}</div>${mailCard(c.req.query('m'), c.req.query('err'))}`,
+      `<h1>Преглед</h1><div class="ov"><div><h2>За средување</h2>${todoHtml}<div class="card"><h2>Последни пораки</h2>${recentHtml}</div></div>
+      <div class="side"><div class="card"><a href="/admin/subscribers" style="text-decoration:none;color:inherit"><div class="big">${subs}</div>${subs === 1 ? 'претплатник на билтенот' : 'претплатници на билтенот'}</a></div>
+      ${mailCard(c.req.query('m'), c.req.query('err'))}</div></div>`,
     ),
   );
 });
@@ -132,14 +155,15 @@ admin.get('/', async (c) => {
 /** Where editor emails go, and a button that proves they arrive. */
 function mailCard(msg, err) {
   const { mail } = config;
+  const ok = mailEnabled && mail.notify;
   const state = !mailEnabled
-    ? 'Е-поштата не е поставена: известувањата само се запишуваат во логот. Поставете SMTP_HOST, SMTP_USER и SMTP_PASS.'
+    ? 'Сајтот уште не праќа е-пошта. Пораките и пријавите се зачувуваат тука, па проверувајте ги во Пораки.'
     : !mail.notify
-      ? 'SMTP е поставен, но NOTIFY_EMAIL е празно, па известувања не се праќаат.'
-      : `Известувањата одат на <b>${h(mail.notify)}</b>, испратени од ${h(mail.from)}.`;
-  return `<div class="card" style="margin-top:16px"><h2 style="margin:0 0 6px;font-size:1.05rem">Е-пошта</h2><p class="meta" style="margin:0 0 10px">${state}</p>
+      ? 'Е-поштата е поставена, но не е одредено кому да стигнуваат известувањата.'
+      : `Известувањата стигнуваат на <b>${h(mail.notify)}</b>.`;
+  return `<div class="card"><h2><span class="dot${ok ? ' ok' : ''}"></span>Е-пошта</h2><p class="meta" style="margin:0 0 10px">${state}</p>
   ${msg ? `<div class="note">${h(msg)}</div>` : ''}${err ? `<div class="note warn">${h(err)}</div>` : ''}
-  ${mailEnabled && mail.notify ? '<form method="post" action="/admin/test-mail"><button>Испрати пробна порака</button></form>' : ''}</div>`;
+  ${ok ? '<form method="post" action="/admin/test-mail"><button>Испрати пробна порака</button></form>' : ''}</div>`;
 }
 
 admin.post('/test-mail', rateLimit({ windowMs: 60_000, max: 3 }), async (c) => {

@@ -499,7 +499,7 @@ a.mz-t:hover::before {
     flex-direction: column;
     justify-content: flex-end;
     background-size: cover !important;
-    background-position: 22% top !important;
+    background-position: center top !important;
   }
   .feature .ov {
     width: 100%;
@@ -513,6 +513,19 @@ a.mz-t:hover::before {
   }
   .feature .ov h2 {
     font-size: var(--fs-5);
+  }
+  .feature.int-ft {
+    min-height: 560px;
+  }
+  .feature.int-ft .ov {
+    padding-top: 260px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 42%,
+      color-mix(in srgb, var(--night) 82%, transparent) 62%,
+      color-mix(in srgb, var(--night) 92%, transparent) 100%
+    );
   }
   .feature .ov .btn {
     align-self: stretch !important;

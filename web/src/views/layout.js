@@ -52,12 +52,6 @@ export function renderFooter() {
   <div class="fl-scene"><span class="fl-sun" aria-hidden="true"></span>${LANDSCAPE}${CHURCH}</div>
   <div class="fl-body"><div class="wrap">
     <div class="fl-top">
-      <div class="fl-brand">
-        <div class="social">
-          <a href="https://www.facebook.com/share/1CK4R6xrP3/" target="_blank" rel="noopener" aria-label="${en ? 'Etno Macedonia on Facebook' : 'Етно Македонија на Facebook'}">${svg('fb')}</a>
-          <a href="https://www.instagram.com/etnomacedonia" target="_blank" rel="noopener" aria-label="Instagram @etnomacedonia">${svg('ig')}</a>
-        </div>
-      </div>
       ${col(en ? 'Sections' : 'Рубрики', ['lugje', 'kultura', 'zivot', 'religija', 'recnik', 'detsko'].map((id) => link(id)))}
       ${col(en ? 'Community' : 'Заедница', [
         link('nastani'),
@@ -66,6 +60,12 @@ export function renderFooter() {
         link('prikazni', en ? "Children's stories" : 'Приказни за деца'),
       ])}
       ${col(en ? 'Organisation' : 'Организација', [link('organizacija'), link('redakcija'), link('poddrska'), link('kontakt')])}
+      <div class="fcol"><h2>${en ? 'Follow us' : 'Следете нè'}</h2>
+        <div class="social">
+          <a href="https://www.facebook.com/share/1CK4R6xrP3/" target="_blank" rel="noopener" aria-label="${en ? 'Etno Macedonia on Facebook' : 'Етно Македонија на Facebook'}">${svg('fb')}</a>
+          <a href="https://www.instagram.com/etnomacedonia" target="_blank" rel="noopener" aria-label="Instagram @etnomacedonia">${svg('ig')}</a>
+        </div>
+      </div>
     </div>
     <div class="fl-plaque">
       <span class="fl-seal"><img src="assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of Macedonia' : 'Грб на Република Македонија'}" width="54" height="58"></span>
@@ -74,7 +74,7 @@ export function renderFooter() {
     </div>
     <div class="fl-base">
       <p>© 2026 Etno Macedonia · Cultural Bridge to the Homeland Inc. ${t('rights')}</p>
-      <p>${en ? 'Photographs: Wikimedia Commons, free licences, credited on each photo.' : 'Фотографии: Викимедија Комонс, слободни лиценци, наведени на секоја фотографија.'}</p>
+      <p>${en ? 'Photographs: Wikimedia Commons, free licences, credited at the end of each page.' : 'Фотографии: Викимедија Комонс, слободни лиценци, наведени на крајот од секоја страница.'}</p>
     </div>
   </div></div>
   <div class="orn" aria-hidden="true"></div>`;

@@ -291,6 +291,12 @@ section.blk {
   display: flex;
   justify-content: flex-end;
 }
+.feature.int-ft {
+  background-color: var(--night);
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  background-position: left top;
+}
 .feature .ov {
   width: min(56%, 420px);
   padding: 24px 32px;
