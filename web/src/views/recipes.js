@@ -3,7 +3,7 @@ import { REC_EN } from '../data/recipes-en.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
 import { shareBand } from './home.js';
-import { crumb } from './layout.js';
+import { crumb, shareRow } from './layout.js';
 
 export const rec = (id) => REC.find((r) => 'recept-' + r.id === id);
 
@@ -59,7 +59,7 @@ export function recipe(r0) {
     <div class="recipe">
      <aside class="ing"><h2>${lang === 'en' ? 'Ingredients' : 'Потребни состојки'}</h2>${r.ing.map(([h, items]) => `${h ? `<h3>${h}</h3>` : ''}<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`).join('')}</aside>
      <div class="steps"><h2>${lang === 'en' ? 'Method' : 'Подготовка'}</h2><ol>${r.steps.map(([b, p]) => `<li><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ol>
-      <div class="serve"><h2>${lang === 'en' ? 'To serve' : 'Послужување'}</h2><p>${r.serve}</p></div>${r.extra ? `<div class="serve"><h2>${r.extra[0]}</h2><p>${r.extra[1]}</p></div>` : ''}<p class="sign">${r.by ? `${L(r.by)} · <a href="#int-${r.from}" style="color:inherit">${lang === 'en' ? 'Read the interview' : 'Прочитајте го интервјуто'}</a>` : `${L(AUTHOR)} · <a href="https://www.youtube.com/@bobanbilbilovski" target="_blank" rel="noopener" style="color:inherit">▶ YouTube</a>`}</p></div>
+      ${r.serve ? `<div class="serve"><h2>${lang === 'en' ? 'To serve' : 'Послужување'}</h2><p>${r.serve}</p></div>` : ''}${r.extra ? `<div class="serve"><h2>${r.extra[0]}</h2><p>${r.extra[1]}</p></div>` : ''}<p class="sign">${r.by ? `${L(r.by)} · <a href="#int-${r.from}" style="color:inherit">${lang === 'en' ? 'Read the interview' : 'Прочитајте го интервјуто'}</a>` : `${L(AUTHOR)} · <a href="https://www.youtube.com/@bobanbilbilovski" target="_blank" rel="noopener" style="color:inherit">▶ YouTube</a>`}</p>${shareRow('recept-' + r.id, L(r.t))}</div>
     </div>
     <div class="shead" style="margin-top:34px"><h2>${lang === 'en' ? 'More recipes' : 'Уште рецепти'}</h2><span class="rule"></span><a class="more" href="#zivot">${lang === 'en' ? 'All recipes' : 'Сите рецепти'} ${svg('arr', 'arr')}</a></div>
     <div class="rgrid">${recSorted()

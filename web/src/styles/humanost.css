@@ -1,0 +1,183 @@
+/* ---------- Humanity (#humanost, views/humanost.js) ---------- */
+.hm h2 {
+  font-size: var(--fs-6);
+  color: var(--wine-ink);
+  text-wrap: balance;
+  margin: 0 0 var(--s-4);
+}
+.hm > section {
+  margin-top: var(--s-7);
+}
+
+/* Mission: the editorial two-column row, the pull quote on the left. */
+.hm-mis {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  align-items: start;
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+.hm > .hm-mis {
+  margin-top: var(--s-5);
+}
+.hm-q {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: var(--fs-5);
+  line-height: 1.35;
+  color: var(--wine-ink);
+  text-wrap: balance;
+  margin: 0;
+}
+.hm-txt p {
+  font-size: var(--fs-3);
+  line-height: 1.65;
+  max-width: 65ch;
+  margin: 0 0 var(--s-4);
+}
+.hm-txt p:last-child {
+  margin-bottom: 0;
+}
+
+/* How to help: one primary action, plain text around it. */
+.hm-help p {
+  max-width: 65ch;
+  margin: 0 0 var(--s-3);
+}
+.hm-help .hm-fine {
+  font-family: var(--ui);
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.hm-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+/* Transparency: a note, no stripe. */
+.hm-tr {
+  background: var(--sand);
+  border-radius: var(--r);
+  padding: var(--s-5);
+}
+.hm-tr h2 {
+  font-size: var(--fs-5);
+  margin-bottom: var(--s-3);
+}
+.hm-tr p {
+  margin: 0;
+}
+.hm-tr ul {
+  margin: var(--s-3) 0 0;
+  padding-left: var(--s-5);
+  max-width: 65ch;
+}
+.hm-tr li {
+  margin: 0 0 var(--s-2);
+  line-height: 1.6;
+}
+.hm-tr li:last-child {
+  margin-bottom: 0;
+}
+.hm-when {
+  display: block;
+  margin-top: var(--s-1);
+  font-family: var(--ui);
+  font-size: var(--fs-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page's own ending: the initiative's name and motto. */
+.hm-sig {
+  margin: var(--s-7) 0 var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  font-family: var(--ui);
+  font-size: var(--fs-1);
+  color: var(--muted);
+  text-align: center;
+}
+.hm-sig b {
+  display: block;
+  font-family: var(--display);
+  font-size: var(--fs-4);
+  font-weight: 600;
+  color: var(--wine-ink);
+}
+.hm-sig i {
+  display: block;
+  font-family: var(--display);
+  font-size: var(--fs-3);
+  color: var(--ink);
+  margin: var(--s-1) 0 var(--s-2);
+}
+
+@media (max-width: 760px) {
+  .hm-mis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+}
+
+/* ---------- About: the organisation's mission (views/org.js) ---------- */
+.org-mis {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s-6) var(--s-5);
+  margin: var(--s-2) 0 var(--s-6);
+  text-align: center;
+}
+.org-mis h2 {
+  font-size: var(--fs-6);
+  line-height: 1.25;
+  color: var(--wine-ink);
+  text-wrap: balance;
+  max-width: 30ch;
+  margin: 0 auto var(--s-2);
+}
+.org-mis-alt {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: var(--fs-3);
+  color: var(--muted);
+  margin: 0 0 var(--s-3);
+}
+.org-mis-by {
+  font-family: var(--ui);
+  font-size: var(--fs-1);
+  color: var(--gold-ink);
+  margin: 0 0 var(--s-5);
+}
+/* Culture · Education · Humanity, separated by gold middots. */
+.org-mis-p {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) 0;
+}
+.org-mis-p li {
+  font-family: var(--display);
+  font-size: var(--fs-4);
+}
+.org-mis-p li + li::before {
+  content: '·';
+  color: var(--gold);
+  padding: 0 var(--s-4);
+}
+.org-mis-p a {
+  color: var(--wine-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-soft);
+  text-underline-offset: 4px;
+}
+.org-mis-p a:hover {
+  color: var(--wine);
+  text-decoration-color: var(--wine);
+}

@@ -21,3 +21,20 @@ export const PRAYERS = [
     en: 'Glory to the Father, and to the Son, and to the Holy Spirit, now and ever, and unto ages of ages. Amen.',
   },
 ];
+
+// Short chapter titles of the full Macedonian prayer book (public/data/molitvenik.json), used in its contents and
+// on the previous/next buttons. The chapter itself shows the full title from the JSON.
+export const MOL_CHAPTERS = [
+  'Основни молитви',
+  'Утрински молитви',
+  'Молитви за секој ден',
+  'Пред и по работа, јадење, учење и патување',
+  'Вечерни молитви',
+  'За живите и упокоените',
+  'Пред и по Света Причест',
+  'Псалм 50, покајни молитви и исповед',
+  'Акатист кон Пресвета Богородица',
+  'За разни потреби',
+  'Благодарни молитви и молитва за мир',
+  'Тропари на поголемите празници',
+];

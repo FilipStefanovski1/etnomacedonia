@@ -171,6 +171,15 @@ export const S = [
     ],
   },
   {
+    id: 'humanost',
+    mk: 'Хуманост',
+    en: 'Humanity',
+    d: {
+      mk: 'Мост на хуманоста: солидарност, волонтерство и добротворни иницијативи',
+      en: 'Bridge of Humanity: solidarity, volunteering and charitable initiatives',
+    },
+  },
+  {
     id: 'poddrska',
     mk: 'Поддржете нè',
     en: 'Support us',

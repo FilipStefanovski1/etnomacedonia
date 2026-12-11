@@ -249,3 +249,16 @@ loadEvents();
     }
   });
 })();
+
+// Copy-link buttons in share rows.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const u = b.dataset.copy;
+  const done = () => toast(lang === 'en' ? 'Link copied' : 'Линкот е копиран');
+  try {
+    navigator.clipboard.writeText(u).then(done, () => toast(u));
+  } catch (_) {
+    toast(u);
+  }
+});

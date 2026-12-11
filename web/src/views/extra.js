@@ -1,6 +1,6 @@
 // Pages that the first version of the site only listed as titles: customs, costumes, sayings and
 // old words, and the monasteries of Macedonia. Same page frame as the culture subpages; content in data/.
-import { COST_GLOSS, COST_INTRO, COST_SRC, COSTUMES } from '../data/costumes.js';
+import { COST_GLOSS, COST_INTRO, COST_SRC, COST_TYPES, COSTUMES } from '../data/costumes.js';
 import { CUSTOMS, CUSTOMS_INTRO, CUSTOMS_SRC } from '../data/customs.js';
 import { MON_INTRO, MON_SRC, MONAST } from '../data/monasteries.js';
 import { OLDWORDS, SAY_INTRO, SAY_SRC, SAYINGS } from '../data/sayings.js';
@@ -45,12 +45,30 @@ function customs() {
 }
 
 function costumes() {
-  return `<div class="xp-list">${COSTUMES.map(
-    (c) => `<section class="xp-row${c.img ? ' has-img' : ''}" id="no-${c.id}">
+  // Grouped by type and variety (COST_TYPES); a variety with no costume yet is left out,
+  // and a costume that is not in any variety still shows, at the end.
+  const byId = Object.fromEntries(COSTUMES.map((c) => [c.id, c]));
+  const placed = new Set();
+  const row = (c) => `<section class="xp-row${c.img ? ' has-img' : ''}" id="no-${c.id}">
       ${photo(c.img, L(c.t))}
-      <div class="xp-tx"><p class="xp-meta">${L(c.region)}</p><h2>${L(c.t)}</h2><p>${L(c.p)}</p></div>
-    </section>`,
-  ).join('')}</div>
+      <div class="xp-tx"><p class="xp-meta">${L(c.region)}</p><h4>${L(c.t)}</h4><p>${L(c.p)}</p></div>
+    </section>`;
+  const types = (COST_TYPES || [])
+    .map((ty) => {
+      const groups = ty.groups
+        .map((g) => {
+          const items = g.ids.map((id) => byId[id]).filter(Boolean);
+          if (!items.length) return '';
+          items.forEach((c) => placed.add(c.id));
+          return `<div class="cost-var"><h3 class="cx-h">${L(g.g)}</h3>${g.note ? `<p class="xp-lead">${L(g.note)}</p>` : ''}
+          <div class="xp-list">${items.map(row).join('')}</div></div>`;
+        })
+        .join('');
+      return groups ? `<section class="cost-type"><h2 class="xp-h2">${L(ty.type)}</h2>${groups}</section>` : '';
+    })
+    .join('');
+  const rest = COSTUMES.filter((c) => !placed.has(c.id));
+  return `${types}${rest.length ? `<div class="xp-list">${rest.map(row).join('')}</div>` : ''}
   ${COST_GLOSS && COST_GLOSS.length ? `<section class="cx"><h3 class="cx-h">${en() ? 'Words for the garments' : 'Зборови за деловите од носијата'}</h3>
     <dl class="defs">${COST_GLOSS.map((g) => `<div><dt>${L(g.w)}</dt><dd>${L(g.d)}</dd></div>`).join('')}</dl></section>` : ''}`;
 }

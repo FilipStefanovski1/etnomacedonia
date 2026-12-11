@@ -1,6 +1,10 @@
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
 import { EXTRA } from './views/extra.js';
+import { humanost } from './views/humanost.js';
+import { MORE } from './views/more.js';
+import { bindOro, oroById, oroPage } from './views/oro.js';
+import { bindZan, zanById, zanPage } from './views/zanaeti.js';
 import { L, lang, sec, t } from './lib/i18n.js';
 import { svg, toast } from './lib/util.js';
 import { st } from './state.js';
@@ -19,7 +23,7 @@ import { drawer, renderNav } from './views/nav.js';
 import { contact, generic, subpage } from './views/pages.js';
 import { drawPar, parohii } from './views/parishes.js';
 import { artPage, lugje } from './views/people.js';
-import { molitvenik } from './views/prayers.js';
+import { bindPrayers, molitvenik } from './views/prayers.js';
 import { cuisine, rec, recipe } from './views/recipes.js';
 
 // Addresses of pages that were retired or merged; old links still land somewhere useful.
@@ -34,8 +38,10 @@ export function route() {
     if (to === 'detsko') setTimeout(() => document.getElementById('fc')?.scrollIntoView({ behavior: 'smooth' }), 300);
   }
   const r = rec(id);
-  const um = SUBPAGES[id] || EXTRA[id] ? id : id === 'umetnost-zanaeti' ? 'umetnost' : null;
+  const um = MORE[id] || SUBPAGES[id] || EXTRA[id] ? id : id === 'umetnost-zanaeti' ? 'umetnost' : null;
   const art = id.startsWith('int-') ? ARTS[id.slice(4)] : null;
+  const zn = zanById(id);
+  const od = id.startsWith('oro-') ? oroById(id) : null;
   const hr = heroById(id),
     kb = id === 'boenki',
     sl = id === 'prikazni',
@@ -43,7 +49,7 @@ export function route() {
     kl = id === 'kalendar',
     ml = id === 'molitvenik',
     pa = id === 'parohii';
-  if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art) {
+  if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art && !zn && !od) {
     // A broken or outdated link: say so instead of silently showing the homepage under a dead address.
     if (id && id !== 'home') {
       history.replaceState(null, '', '#home');
@@ -52,7 +58,7 @@ export function route() {
     id = 'home';
   }
   renderNav(
-    art ? 'lugje' : r ? 'zivot' : um ? (EXTRA[um] ? EXTRA[um].parent : 'kultura') : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
+    art ? 'lugje' : r ? 'zivot' : zn || od ? 'kultura' : um ? ((MORE[um] || EXTRA[um])?.parent || 'kultura') : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );
   const v = document.getElementById('view');
   v.innerHTML = sr
@@ -73,6 +79,10 @@ export function route() {
               ? boenki()
               : id === 'detsko'
                 ? detsko()
+                : od
+                  ? oroPage(id)
+                : zn
+                  ? zanPage(id)
                 : um
                   ? subpage(um)
                   : r
@@ -83,6 +93,8 @@ export function route() {
                         ? about()
                         : id === 'poddrska'
                         ? support()
+                        : id === 'humanost'
+                        ? humanost()
                         : id === 'lugje'
                         ? lugje()
                         : id === 'ambasada'
@@ -125,14 +137,20 @@ export function route() {
                     ? lang === 'en'
                       ? 'Colouring pages'
                       : 'Боенки'
+                    : od
+                      ? L(od.n)
+                    : zn
+                      ? L(zn.n)
                     : um
-                      ? L((SUBPAGES[um] || EXTRA[um]).t)
+                      ? L((MORE[um] || SUBPAGES[um] || EXTRA[um]).t)
                       : r
                         ? L(r.t)
                         : L(sec(id))) + ' · Етно Македонија';
   if (lang === 'en') document.title = document.title.replace('Етно Македонија', 'Etno Macedonia');
   drawer(false);
   bind(id);
+  if (id === 'zanaeti') bindZan();
+  if (id === 'ora' || od) bindOro();
   // Old words on the sayings page open the dictionary at that word.
   if (EXTRA[id])
     document.querySelectorAll('.defs [data-dq]').forEach(
@@ -162,21 +180,6 @@ export function route() {
   if (sl) bindShelf();
   const sn = document.getElementById('sup-news');
   if (sn) sn.onclick = () => document.getElementById('news-e')?.focus();
-  if (art) {
-    const c = document.getElementById('art-copy');
-    if (c)
-      c.onclick = () => {
-        const u = location.origin + '/#int-' + art.id;
-        try {
-          navigator.clipboard.writeText(u).then(
-            () => toast(lang === 'en' ? 'Link copied' : 'Линкот е копиран'),
-            () => toast(u),
-          );
-        } catch (_) {
-          toast(u);
-        }
-      };
-  }
   if (id === 'nastani') bindEv();
   if (pa) {
     drawPar();
@@ -203,6 +206,7 @@ export function route() {
           document.getElementById('pr-' + a.dataset.p).scrollIntoView({ behavior: 'smooth', block: 'start' });
         }),
     );
+  if (ml) bindPrayers();
   if (kl) {
     if (st.calSel === null) {
       const td = todayUTC();

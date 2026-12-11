@@ -77,23 +77,35 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  column-gap: var(--s-6);
+}
+.names li {
   font-family: var(--display);
   font-size: var(--fs-4);
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--ink);
-}
-.names li:not(:last-child)::after {
-  content: '·';
-  color: var(--gold);
-  margin: 0 var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
 }
 .names span {
+  display: block;
   font-family: var(--ui);
   font-size: var(--fs-1);
   color: var(--muted);
 }
+/* Rhythm: the meter, then one bar per beat group; long groups (3) are darker. */
+.rhy, .names .rhy { display: flex; align-items: center; gap: 3px; width: 100%; max-width: 200px; margin: var(--s-1) 0 var(--s-2); }
+.rhy b { font: 600 var(--fs-1)/1 var(--ui); color: var(--gold-ink); margin-right: var(--s-2); min-width: 3.2em; }
+.rhy i { height: 8px; border-radius: var(--r-pill); background: var(--gold-soft); }
+.rhy i.l { background: var(--wine); }
+.dvid { display: inline-block; margin-top: var(--s-2); font-family: var(--ui); font-size: var(--fs-2); }
+.names .dvid { margin-top: var(--s-1); font-size: var(--fs-1); }
+.reg-fig { margin: var(--s-5) 0 0; }
+.reg-fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: var(--sand); }
+.reg-fig figcaption { margin-top: var(--s-2); font: var(--fs-1)/1.4 var(--ui); color: var(--muted); }
+.reg-fig figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .dance + .names { padding-top: var(--s-4); border-top: 1px solid var(--line); }
 @media (max-width: 760px) {
   .reg { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
@@ -144,4 +156,20 @@
 .say-m { margin: 0; color: var(--muted); font-size: var(--fs-2); }
 @media (max-width: 760px) {
   .xp-time .xp-row, .xp-time .xp-row.has-img, .xp-list .xp-row.has-img { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+}
+
+/* Instruments and crafts: photo beside the text, recording under it. */
+.mlist { display: grid; }
+.mrow { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+.mrow > img { width: 160px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); background: var(--sand); }
+.mrow h4 { font: 600 var(--fs-5)/1.25 var(--display); color: var(--wine-ink); margin: 0 0 var(--s-2); }
+.mrow p { margin: 0; max-width: 62ch; }
+.maud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-top: var(--s-3); }
+.maud audio { height: 36px; max-width: 100%; }
+.maud span { font: var(--fs-1)/1.4 var(--ui); color: var(--gold-ink); }
+.mrow .mcred { margin-top: var(--s-2); font: var(--fs-1)/1.4 var(--ui); color: var(--muted); }
+.mcred a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .mrow { grid-template-columns: 88px minmax(0, 1fr); gap: var(--s-3); }
+  .mrow > img { width: 88px; }
 }

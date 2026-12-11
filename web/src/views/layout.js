@@ -11,6 +11,21 @@ export function srcLine(items) {
   return `<p class="srcl">${lang === 'en' ? 'Information taken from' : 'Информациите се преземени од'}: ${items.join(' · ')}</p>`;
 }
 
+/** Link for sharing a page: /s/<id> carries that page's own title and photo for Facebook and WhatsApp. */
+export const shareUrl = (id) => `${location.origin}/s/${id}${lang === 'en' ? '?l=en' : ''}`;
+
+/** Facebook, WhatsApp, email and copy-link row for one page. */
+export function shareRow(id, title) {
+  const u = shareUrl(id),
+    enc = encodeURIComponent(u),
+    en = lang === 'en';
+  return `<div class="art-share"><span>${en ? 'Share' : 'Сподели'}</span>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=${encodeURIComponent(title + ': ')}${enc}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:?subject=${encodeURIComponent(title)}&body=${enc}">Email</a>
+    <button type="button" data-copy="${u}">${en ? 'Copy link' : 'Копирај линк'}</button></div>`;
+}
+
 /* ---------- footer: the arrival home ---------- */
 
 // Ohrid at dusk: the flag's sun behind Galičica, the lake, and Kaneo on its cliff.

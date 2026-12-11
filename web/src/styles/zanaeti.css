@@ -1,0 +1,140 @@
+/* ---------- Traditional crafts (#zanaeti, #zanaet-<id>) and embroidery (#vez): views/zanaeti.js ----------
+   Lists before cards: hairline rows, a thumbnail only where there is a real photo. Tokens only. */
+
+.zan-intro { max-width: 65ch; margin-top: var(--s-5); }
+.zan-intro p { margin: 0 0 var(--s-3); }
+.zan-lead { font-size: var(--fs-4); line-height: 1.5; color: var(--ink); margin: 0 0 var(--s-4); max-width: 60ch; }
+
+/* Filters: chips, then a labelled search field */
+.zan-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-4) var(--s-6);
+  margin: var(--s-6) 0 var(--s-4);
+}
+.zan-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); flex: 1 1 480px; }
+.zan-q { display: grid; gap: var(--s-2); flex: 0 1 320px; min-width: min(100%, 240px); }
+.zan-q label { font: 500 var(--fs-2)/1.4 var(--ui); color: var(--muted); }
+.zan-q input {
+  width: 100%;
+  font: var(--fs-2)/1.4 var(--ui);
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: var(--s-3) var(--s-4);
+}
+.zan-q input:focus-visible { border-color: var(--wine); }
+
+/* The list */
+.zan-list { list-style: none; margin: 0; padding: 0; }
+.zan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--line);
+}
+.zan-row:last-child { border-bottom: 1px solid var(--line); }
+.zan-row.has-img { grid-template-columns: calc(var(--s-8) * 2) minmax(0, 1fr); }
+.zan-th {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r);
+  background: var(--sand);
+}
+.zan-tx h3 { font-family: var(--display); font-size: var(--fs-5); line-height: 1.25; margin: 0; text-wrap: balance; }
+.zan-tx h3 a { color: var(--wine-ink); text-decoration: none; }
+.zan-tx h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold-soft); text-underline-offset: 4px; }
+.zan-other { margin: var(--s-1) 0 0; font-style: italic; color: var(--muted); font-size: var(--fs-2); }
+.zan-meta { margin: var(--s-2) 0 0; font: var(--fs-1)/1.5 var(--ui); color: var(--gold-ink); }
+.zan-st { color: var(--muted); }
+.zan-st-active { color: var(--ok); }
+.zan-st-endangered { color: var(--no); }
+.zan-hist {
+  margin: var(--s-2) 0 0;
+  max-width: 65ch;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.zan-none { color: var(--muted); font-style: italic; padding: var(--s-5) 0; border-top: 1px solid var(--line); margin: 0; }
+.zan-chk { font: var(--fs-1)/1.5 var(--ui); color: var(--muted); margin: var(--s-4) 0 0; max-width: 90ch; }
+
+/* One craft */
+.zan-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-items: start; margin-top: var(--s-4); }
+.zan-top.has-img { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.zan-story p { max-width: 65ch; margin: 0 0 var(--s-4); }
+.zan-fig { margin: 0; }
+.zan-fig img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  background: var(--sand);
+  box-shadow: var(--sh-1);
+}
+.zan-fig figcaption { margin-top: var(--s-2); font: var(--fs-1)/1.4 var(--ui); color: var(--muted); }
+.zan-fig figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.zan-note {
+  background: var(--sand);
+  border-radius: var(--r);
+  padding: var(--s-4) var(--s-5);
+  max-width: 65ch;
+  margin: var(--s-4) 0;
+}
+
+/* Facts: label column and value, hairline between rows */
+.zan-facts { margin: var(--s-6) 0 0; max-width: 80ch; }
+.zan-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--s-5);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+}
+.zan-facts > div:last-child { border-bottom: 1px solid var(--line); }
+.zan-facts dt { font: 500 var(--fs-2)/1.5 var(--ui); color: var(--gold-ink); }
+.zan-facts dd { margin: 0; max-width: 60ch; }
+
+.zan-subs { margin-top: var(--s-7); }
+.zan-subs h2 { font-size: var(--fs-6); margin: 0 0 var(--s-4); text-wrap: balance; }
+.zan-sub { margin-bottom: var(--s-5); }
+.zan-sub h3 { font-family: var(--display); font-size: var(--fs-5); color: var(--wine-ink); margin: 0 0 var(--s-2); }
+.zan-sub p { margin: 0; max-width: 62ch; }
+.zan-sub + .names { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.zan-rel { margin: var(--s-6) 0 0; font-family: var(--ui); font-size: var(--fs-2); }
+.zan-back { margin: var(--s-4) 0 var(--s-7); font-family: var(--ui); font-size: var(--fs-2); }
+
+/* Embroidery */
+.vez-h2 { font-size: var(--fs-6); margin: var(--s-7) 0 var(--s-3); text-wrap: balance; }
+.vez-p { max-width: 65ch; margin: 0 0 var(--s-4); }
+.vez-reg { list-style: none; margin: 0; padding: 0; }
+.vez-reg li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-5);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+}
+.vez-reg li:last-child { border-bottom: 1px solid var(--line); }
+.vez-reg h3 { font-family: var(--display); font-size: var(--fs-4); color: var(--wine-ink); margin: 0; text-wrap: balance; }
+.vez-reg dl { margin: 0; display: grid; gap: var(--s-2); }
+.vez-reg dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: var(--s-3); }
+.vez-reg dt { font: 500 var(--fs-1)/1.6 var(--ui); color: var(--gold-ink); }
+.vez-reg dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .zan-top.has-img, .vez-reg li, .zan-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .zan-top.has-img { gap: var(--s-4); }
+}
+@media (max-width: 560px) {
+  .zan-row.has-img { grid-template-columns: var(--s-8) minmax(0, 1fr); gap: var(--s-4); }
+}

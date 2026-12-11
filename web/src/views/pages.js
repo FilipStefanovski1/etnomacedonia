@@ -1,4 +1,5 @@
 import { EXTRA } from './extra.js';
+import { MORE } from './more.js';
 import { cr } from '../data/credits.js';
 import { SUB, SUBPAGES, SUBSRC } from '../data/culture.js';
 import { PAR } from '../data/parishes.js';
@@ -6,7 +7,7 @@ import { PRAYERS } from '../data/prayers.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
 import { radioBar, shareBand } from './home.js';
-import { crumb } from './layout.js';
+import { crumb, shareRow } from './layout.js';
 import { relMosaic } from './people.js';
 import { TOPICS } from './org.js';
 import { st } from '../state.js';
@@ -65,7 +66,7 @@ export function contact() {
 }
 
 export function subpage(id) {
-  const p = SUBPAGES[id] || EXTRA[id],
+  const p = MORE[id] || SUBPAGES[id] || EXTRA[id],
     s = sec(p.parent || 'kultura'),
     name = L(p.t);
   return `<div class="wrap"><div class="phead"><div>
@@ -74,5 +75,6 @@ export function subpage(id) {
     <div></div></div>
     ${p.body()}
     ${p.src ? p.src() : SUBSRC[id] ? SUBSRC[id]() : ''}
+    ${shareRow(id, name)}
     ${shareBand()}</div>`;
 }

@@ -24,6 +24,7 @@ const SPACES = [
       ['#kultura', 'brush', X('Култура и традиција', 'Culture and tradition'), X('Носии, обичаи и верувања', 'Costumes, customs and beliefs')],
       ['#umetnost', 'phones', X('Народни инструменти', 'Folk instruments'), X('Какви се и како звучат', 'What they are and how they sound')],
       ['#zanaeti', 'brush', X('Занаети', 'Crafts'), X('Од колено на колено', 'Passed down the generations')],
+      ['#vez', 'brush', X('Македонски вез', 'Macedonian embroidery'), X('Шарите и боите на секој крај', 'The patterns and colours of every region')],
       ['#ora', 'people', X('Ора', 'Folk dances'), X('Од сите краеви на Македонија', 'From every region of Macedonia')],
       ['#obicai', 'cal', X('Обичаи низ годината', 'Customs through the year'), X('Од Бадник до Никољден', 'From Badnik to Nikoljden')],
       ['#nosii', 'heart', X('Народни носии', 'Folk costumes'), X('Носиите од секој крај', 'The costumes of every region')],
@@ -90,6 +91,7 @@ const SPACES = [
       ['#nastani', 'cal', X('Настани', 'Events'), X('Забави, вечери и собири низ Австралија', 'Dances, dinners and gatherings across Australia')],
       ['#ambasada', 'embassy', X('Амбасада и конзулати', 'Embassy and consulates'), X('Канбера, Мелбурн, Сиднеј, Перт', 'Canberra, Melbourne, Sydney, Perth')],
       ['#organizacija', 'heart', X('За нас', 'About us'), X('Кои сме, мисија и импресум', 'Who we are, our mission and masthead')],
+      ['#humanost', 'people', X('Хуманост', 'Humanity'), X('Солидарност и волонтерство', 'Solidarity and volunteering')],
       ['#kontakt', 'mic', X('Контакт', 'Contact'), X('Пишете ни или предложете приказна', 'Write to us or suggest a story')],
     ],
     feat() {
@@ -106,6 +108,7 @@ const SPACE_OF = {
   lugje: 'stories',
   kultura: 'stories',
   obicai: 'stories',
+  vez: 'stories',
   nosii: 'stories',
   manastiri: 'faith',
   izrazi: 'learn',
@@ -122,6 +125,7 @@ const SPACE_OF = {
   redakcija: 'community',
   kontakt: 'community',
   poddrska: 'community',
+  humanost: 'community',
 };
 
 const HOME = { id: 'home', icon: 'home', name: X('Почетна', 'Home'), href: '#home' };
@@ -259,6 +263,7 @@ export function drawer(open) {
   const org = [
     ['#organizacija', X('За организацијата', 'About us')],
     ['#redakcija', X('Импресум', 'Masthead')],
+    ['#humanost', X('Хуманост', 'Humanity')],
     ['#poddrska', X('Поддржете нè', 'Support us')],
     ['#kontakt', X('Контакт', 'Contact')],
   ];

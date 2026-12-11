@@ -12,8 +12,8 @@ export const COSTUMES = [
     region: { mk: 'Мијачки крај, Мала Река (Галичник)', en: 'Mijak region, Mala Reka (Galičnik)' },
     t: { mk: 'Галичка невестинска носија', en: 'Galičnik bridal costume' },
     p: {
-      mk: 'Женската мијачка носија од Мала Река има долга бела туниковидна кошула, по полите украсена со бел ажурен вез чикмиња, а по ракавите со везот кинатица и густи црвени волнени рески. Невестинската кошула тнока има ракави извезени со филигрански украси и сребрени пари, па затоа се викаат и ковани рокави; над неа мажената жена носи бел клашеник со срмен вез и срмени гајтани. Носијата ја дополнуваат сокајот и кованата дарпна на главата, скутината кифчена и масивниот сребрен накит: пафти, игла и низалка. Во Галичник свадбите традиционално се правеле околу Петровден, често по неколку одеднаш, бидејќи мажите со месеци биле на печалба, а црвената боја го симболизирала бракот.',
-      en: 'The Mijak woman’s costume of Mala Reka is built on a long white tunic-style shirt with white openwork embroidery (čikminja) along the hem, and sleeves worked in kinatica openwork and hung with thick red woollen fringes. The bridal shirt, the tnoka, has sleeves embroidered with filigree ornaments and silver coins, which is why they are also called kovani rokavi, “forged sleeves”; over it a married woman wore a white klašenik with silver-thread embroidery and braid. The sokaj and the coin-hung darpna on the head, the kifčena apron and massive silver jewellery, namely pafti buckles, a head pin and the nizalka, complete the costume. In Galičnik weddings were traditionally held around St Peter’s Day (Petrovden), often several at once, because the men spent months away working, and red symbolised marriage.',
+      mk: 'Женската мијачка носија од Мала Река има долга бела туниковидна кошула, по полите украсена со бел ажурен вез чикмиња, а по ракавите со везот кинатица и густи црвени волнени рески. Невестинската кошула тнока има ракави извезени со филигрански украси и сребрени пари, па затоа се викаат и ковани рокави; над неа мажената жена носи бел клашеник со срмен вез и срмени гајтани. Носијата ја дополнуваат сокајот и кованата дарпна на главата, скутината кифчена и масивниот сребрен накит: пафти, игла и низалка. Во Галичник свадбите традиционално се правеле околу Петровден, често по неколку одеднаш, бидејќи мажите со месеци биле на печалба, а црвената боја го симболизирала бракот. Галичник, заедно со Лазарополе, е едно од двете најголеми и најстари мијачки села.',
+      en: 'The Mijak woman’s costume of Mala Reka is built on a long white tunic-style shirt with white openwork embroidery (čikminja) along the hem, and sleeves worked in kinatica openwork and hung with thick red woollen fringes. The bridal shirt, the tnoka, has sleeves embroidered with filigree ornaments and silver coins, which is why they are also called kovani rokavi, “forged sleeves”; over it a married woman wore a white klašenik with silver-thread embroidery and braid. The sokaj and the coin-hung darpna on the head, the kifčena apron and massive silver jewellery, namely pafti buckles, a head pin and the nizalka, complete the costume. In Galičnik weddings were traditionally held around St Peter’s Day (Petrovden), often several at once, because the men spent months away working, and red symbolised marriage. Galičnik, together with Lazaropole, is one of the two largest and oldest Mijak villages.',
     },
     img: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Zena_vo_galicka_nosija.jpg',
@@ -33,12 +33,22 @@ export const COSTUMES = [
     img: null,
   },
   {
+    id: 'smilevo',
+    region: { mk: 'Смилево, Демирхисарско', en: 'Smilevo, Demir Hisar region' },
+    t: { mk: 'Смилевска носија', en: 'Smilevo costume' },
+    p: {
+      mk: 'Смилево е мијачко село во брсјачкиот крај, па Музејот во Битола го нарекува „мијачка оаза“. Според музејот, смилевската носија спаѓа во мијачко-дебарската група. Носиите од Смилево во збирката на музејот се од крајот на XIX и почетокот на XX век, женски и машки, меѓу нив свадбена (невестинска) носија и носија за постара жена.',
+      en: 'Smilevo is a Mijak village within the Brsjak area, which is why the Bitola Museum calls it a “Mijak oasis”. According to the museum, the Smilevo costume belongs to the Mijak-Debar group. The museum’s Smilevo costumes date from the late 19th and early 20th century, both women’s and men’s, among them a wedding (bridal) costume and a costume for an older woman.',
+    },
+    img: null,
+  },
+  {
     id: 'skopska-crna-gora',
     region: { mk: 'Скопска Црна Гора', en: 'Skopska Crna Gora' },
     t: { mk: 'Скопскоцрногорска носија', en: 'Skopska Crna Gora costume' },
     p: {
-      mk: 'Носијата од единаесетте планински села на Скопска Црна Гора се препознава по изразитиот црно-бел контраст: облеките се од бели природни материјали, а украсот е црн. Женската кошула е богато извезена по целата должина на ракавите, на градите и по скутовите, со црна волна во релјефна орнаментика, а над неа девојките носат бел з’бан, а мажените жени долама од бела клашна. Посебна одлика е забрадувањето со долгите домашно ткаени крпи пребрадник и прекривач, различно за девојки и за мажени жени. Една од невестинските скутини, срмената утајка, е целата извезена со сребрена и златна срма со релјефни кружни мотиви „колца“.',
-      en: 'The costume of the eleven mountain villages of Skopska Crna Gora is recognisable by its strong black-and-white contrast: the garments are made of white natural materials and the decoration is black. The woman’s shirt is richly embroidered along the full length of the sleeves, across the chest and around the hem in raised black wool patterns, and over it girls wear a white z’ban and married women a dolama of white klašna. A special feature is the head covering of two long homespun cloths, the prebradnik and prekrivač, arranged differently for girls and for married women. One of the bridal aprons, the srmena utajka, is embroidered all over in silver and gold thread with raised circle motifs called kolca.',
+      mk: 'Носијата од единаесетте планински села на Скопска Црна Гора се препознава по изразитиот црно-бел контраст: облеките се од бели природни материјали, а украсот е црн. Женската кошула е богато извезена по целата должина на ракавите, на градите и по скутовите, со црна волна во релјефна орнаментика, а над неа девојките носат бел з’бан, а мажените жени долама од бела клашна. Посебна одлика е забрадувањето со долгите домашно ткаени крпи пребрадник и прекривач, различно за девојки и за мажени жени. Една од невестинските скутини, срмената утајка, е целата извезена со сребрена и златна срма со релјефни кружни мотиви „колца“. Црниот релјефен вез е заедничка одлика на невестинските кошули од целата Скопска котлина.',
+      en: 'The costume of the eleven mountain villages of Skopska Crna Gora is recognisable by its strong black-and-white contrast: the garments are made of white natural materials and the decoration is black. The woman’s shirt is richly embroidered along the full length of the sleeves, across the chest and around the hem in raised black wool patterns, and over it girls wear a white z’ban and married women a dolama of white klašna. A special feature is the head covering of two long homespun cloths, the prebradnik and prekrivač, arranged differently for girls and for married women. One of the bridal aprons, the srmena utajka, is embroidered all over in silver and gold thread with raised circle motifs called kolca. Black raised embroidery is shared by the bridal shirts of the whole Skopje valley.',
     },
     img: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/5/55/Skopska_Crna_Gora%2C_traditional_costume.jpg',
@@ -112,8 +122,8 @@ export const COSTUMES = [
     region: { mk: 'Мариово', en: 'Mariovo' },
     t: { mk: 'Мариовска женска носија', en: 'Mariovo woman’s costume' },
     p: {
-      mk: 'Мариовската женска носија, од триесетината села на планинскиот сточарски крај Мариово, се вбројува во најубавите, но и најтешките носии во Македонија: невестинската тежела над 50 оки, околу 63 килограми. Врз белата кошула, густо извезена во техниките писано, лозено и грабено, се носи сагија (саја) од бело платно или клашна, украсена со вез и поткитена со рески. Околу половината се опашува долг црн плетен појас и ткаена скутина (прегач, вута) со ситни мотиви и густи волнени рески. Девојките носат бел тулбен, а мажените жени врз него обрус од бело платно со извезени и ткаени мотиви и густи рески на двата краја.',
-      en: 'The woman’s costume of Mariovo, from the thirty or so villages of this mountain herding district, is counted among the most beautiful and also the heaviest costumes in Macedonia: the bridal version weighed over 50 oka, about 63 kilograms. Over a white shirt densely embroidered in the pisano, lozeno and grabeno techniques goes a sagija (saja) of white linen or klašna, embroidered and hung with fringes. The waist is wrapped in a long black knitted sash and a woven apron (pregač, vuta) with small motifs and thick woollen fringes. Girls wear a white tulben, and married women add over it an obrus of white linen with embroidered and woven motifs and thick fringes at both ends.',
+      mk: 'Мариовската женска носија, од триесетината села на планинскиот сточарски крај Мариово, се вбројува во најубавите, но и најтешките носии во Македонија: невестинската тежела над 50 оки, околу 63 килограми. Врз белата кошула, густо извезена во техниките писано, лозено и грабено, се носи сагија (саја) од бело платно или клашна, украсена со вез и поткитена со рески. Околу половината се опашува долг црн плетен појас и ткаена скутина (прегач, вута) со ситни мотиви и густи волнени рески. Девојките носат бел тулбен, а мажените жени врз него обрус од бело платно со извезени и ткаени мотиви и густи рески на двата краја. Црвената боја е најизразена токму во носиите од Мариово и Прилепско. Невестинската носија била тешка за носење, но за младата невеста била гордост, затоа што покажувала колку е вешта.',
+      en: 'The woman’s costume of Mariovo, from the thirty or so villages of this mountain herding district, is counted among the most beautiful and also the heaviest costumes in Macedonia: the bridal version weighed over 50 oka, about 63 kilograms. Over a white shirt densely embroidered in the pisano, lozeno and grabeno techniques goes a sagija (saja) of white linen or klašna, embroidered and hung with fringes. The waist is wrapped in a long black knitted sash and a woven apron (pregač, vuta) with small motifs and thick woollen fringes. Girls wear a white tulben, and married women add over it an obrus of white linen with embroidered and woven motifs and thick fringes at both ends. Red is at its strongest in the costumes of Mariovo and the Prilep region. The bridal costume was heavy to wear, but it was a young bride’s pride, because it showed how skilled she was.',
     },
     img: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Mariovska_nosija_-_BT_Muzej.JPG/960px-Mariovska_nosija_-_BT_Muzej.JPG',
@@ -136,6 +146,54 @@ export const COSTUMES = [
       lic: 'CC BY-SA 3.0',
       u: 'https://commons.wikimedia.org/wiki/File:Prespanska_nosija.JPG',
     },
+  },
+];
+
+// Typology after Ǵ. Zdravev: two types, each divided into varieties. ids point into COSTUMES;
+// a variety with no costume on the page yet is not shown.
+export const COST_TYPES = [
+  {
+    type: { mk: 'Западномакедонски тип', en: 'Western Macedonian type' },
+    groups: [
+      {
+        g: { mk: 'Горновардарска варијанта', en: 'Upper Vardar variety' },
+        note: {
+          mk: 'Скопска Блатија и Горен Полог се преодни варијанти. Во Славиште, западниот дел спаѓа во оваа варијанта.',
+          en: 'Skopska Blatija and Upper Polog are transitional variants. In Slavište, the western part belongs to this variety.',
+        },
+        ids: ['skopska-crna-gora', 'kumanovo'],
+      },
+      {
+        g: { mk: 'Дебарско-мијачка варијанта', en: 'Debar-Mijak variety' },
+        note: {
+          mk: 'Мијаците се етнографска група Македонци од Долна Река, по течението на Радика. Нивното наследство се чува и надвор од Река.',
+          en: 'The Mijaks are an ethnographic group of Macedonians from Lower Reka, along the Radika river. Their heritage also lives on outside Reka.',
+        },
+        ids: ['galichnik', 'mijak-men', 'smilevo'],
+      },
+      {
+        g: { mk: 'Брсјачка варијанта', en: 'Brsjak variety' },
+        note: {
+          mk: 'Во збирката на Музејот во Битола, носиите од брсјачката етнографска целина се поделени по етнопредели: Горни (Потпелистерски) села, Битолско Поле, Цапарско Поле, Мариово, Моштенски села и Демир Хисар – Железнец.',
+          en: 'In the Bitola Museum collection, costumes of the Brsjak ethnographic area are divided by sub-regions: the Upper (Pelister) villages, Bitola Plain, Čapari Plain, Mariovo, the Moštenica villages and Demir Hisar – Železenec.',
+        },
+        ids: ['kichevo-poreche', 'prilep-bitola', 'mariovo', 'prespa'],
+      },
+    ],
+  },
+  {
+    type: { mk: 'Источномакедонски тип', en: 'Eastern Macedonian type' },
+    groups: [
+      { g: { mk: 'Средновардарска варијанта', en: 'Middle Vardar variety' }, ids: ['ovche-pole'] },
+      {
+        g: { mk: 'Шопско-македонска варијанта', en: 'Shop-Macedonian variety' },
+        note: {
+          mk: 'Источниот дел на Славиште спаѓа во оваа варијанта.',
+          en: 'The eastern part of Slavište belongs to this variety.',
+        },
+        ids: [],
+      },
+    ],
   },
 ];
 
@@ -197,4 +255,10 @@ export const COST_SRC = [
   ['https://mk.wikipedia.org/wiki/Народни_носии_од_Преспа', 'Википедија: Народни носии од Преспа'],
   ['https://artsandculture.google.com/asset/bride-s-costume-from-gali%C4%8Dnik/WgHc1Iy4G2ed-g', 'British Museum: Bride’s costume from Galičnik (Google Arts & Culture)'],
   ['https://en.wikipedia.org/wiki/Macedonian_national_costume', 'Wikipedia: Macedonian national costume'],
+  ['https://journals.ukim.mk/index.php/eaz/article/view/4203', 'Здравев: Типологија и класификација на македонските народни носии (УКИМ)'],
+  ['https://muzejbitola.mk/en/ethnology-department', 'Музеј Битола: Етнолошки оддел'],
+  ['https://muzejbitola.mk/en/memorial-museum-in-smilevo-village', 'Музеј Битола: Смилево'],
+  ['https://en.wikipedia.org/wiki/Gali%C4%8Dnik', 'Wikipedia: Galičnik'],
+  ['https://www.sbs.com.au/language/macedonian/en/podcast-episode/macedonian-folk-costumes-prilep/u3oft0tci', 'SBS Македонски: Мариово и Прилеп'],
+  ['https://www.ceeol.com/search/article-detail?id=253012', 'Крстева: Невестинските кошули во скопската котлина'],
 ];

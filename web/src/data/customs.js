@@ -3,7 +3,7 @@
 // Movable feasts: `movable` gives the offset in days from Easter Sunday.
 
 export const CUSTOMS_INTRO = {
-  mk: 'Црковните празници и народните обичаи го делат македонското семејно лето на делови, од Бадник до Никољден. Еве ги најпознатите, по ред како што доаѓаат во годината.',
+  mk: 'Црковните празници и народните обичаи ја обележуваат годината на македонското семејство, од Бадник до Никољден. Еве ги најпознатите, по ред како што доаѓаат во годината.',
   en: 'Church feasts and folk customs mark out the Macedonian family year, from Badnik to Nikoljden. Here are the best known, in the order they come around.',
 };
 

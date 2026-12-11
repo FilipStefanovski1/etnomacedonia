@@ -6,7 +6,7 @@ import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
 import { homeFeastLine } from './calendar.js';
 import { intCard, shareBand } from './home.js';
-import { crumb } from './layout.js';
+import { crumb, shareRow } from './layout.js';
 
 export function lugje(filter = 'all') {
   const s = sec('lugje');
@@ -74,8 +74,6 @@ export function artPage(m) {
   // English mode swaps in the translation; pull quotes and figures stay keyed to the Macedonian headings.
   const tr = lang === 'en' ? ARTS_EN[m.id] : null;
   const a = tr ? { ...m, ...tr, title: m.enT, stand: m.enS } : m;
-  const url = location.origin + '/#int-' + a.id,
-    enc = encodeURIComponent(url);
   let qn = 0;
   const body = a.blocks
     .map((b, i) => {
@@ -118,11 +116,7 @@ export function artPage(m) {
      ${a.bio ? `<aside class="art-bio">${a.photo ? `<div class="art-bio-ph" style="${bg(a.photo)}" role="img" aria-label="${lang === 'en' ? a.nameEn : a.name}"></div>` : ''}<div><div class="art-kick" style="text-align:left">${lang === 'en' ? 'About the interviewee' : 'За соговорникот'}</div><h3>${lang === 'en' ? a.nameEn : a.name}</h3><p>${L(a.bio)}</p></div></aside>` : ''}
      <p class="art-edit">${lang === 'en' ? 'This interview has been edited and condensed for clarity.' : 'Разговорот е уреден и скратен заради јасност.'}</p>
      <div class="art-sign">${a.pc ? `<p class="pcred" style="margin:0 0 10px">${L(a.pc)}</p>` : ''}<p>${lang === 'en' ? 'Interview by' : 'Разговорот го води'}: <b>${lang === 'en' ? 'Maja Vukicevic' : 'Маја Вукиќевиќ'}</b></p><p>${lang === 'en' ? 'Editor-in-chief · ETNO MACEDONIA · Culture • Music • Stories' : 'Главен и одговорен уредник · ЕТНО МАКЕДОНИЈА · Култура • Музика • Приказни'}</p></div>
-     <div class="art-share"><span>${lang === 'en' ? 'Share' : 'Сподели'}</span>
-       <a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">Facebook</a>
-       <a href="https://wa.me/?text=${encodeURIComponent(a.title + ': ')}${enc}" target="_blank" rel="noopener">WhatsApp</a>
-       <a href="mailto:?subject=${encodeURIComponent(a.title)}&body=${enc}">Email</a>
-       <button type="button" id="art-copy">${lang === 'en' ? 'Copy link' : 'Копирај линк'}</button></div>
+     ${shareRow('int-' + a.id, a.title)}
      <p class="art-more"><a class="btn ghost" href="#lugje">${lang === 'en' ? 'More interviews and stories' : 'Уште интервјуа и приказни'} →</a></p>
    </div></article>`;
 }

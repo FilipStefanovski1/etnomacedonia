@@ -1,4 +1,7 @@
+import { CRAFT_MEDIA, INSTRUMENT_MASTERS, INSTRUMENT_MEDIA } from './culture-media.js';
+import { DANCE_METER, DANCE_SRC, DANCE_VIDEO, REGION_IMG } from './dance-media.js';
 import { L, lang } from '../lib/i18n.js';
+import { svg } from '../lib/util.js';
 import { lk, srcLine } from '../views/layout.js';
 
 export const INSTR = [
@@ -263,6 +266,60 @@ export const SUB = {
   4: { id: 'ora', hint: { mk: 'Ора од сите краеви', en: 'Dances from every region' } },
 };
 
+
+// Instrument and craft media: photo, and a recording where Commons has one (data/culture-media.js).
+const credit = (m, kind) =>
+  `${kind}: <a href="${m.u}" target="_blank" rel="noopener">${m.by}</a>, ${m.lic}, ${lang === 'en' ? 'Wikimedia Commons' : 'Викимедија Комонс'}`;
+// A master of the instrument and links to their playing on YouTube (thumbnail only, no embedded player).
+function masterHtml(n, ms) {
+  if (!ms) return '';
+  const en = lang === 'en';
+  const who = L(ms.m);
+  const cards = (ms.v || [])
+    .map(
+      (id, i, all) => `<a class="ytc" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ytc-t">${svg('play')}${who}: ${L(n)}${all.length > 1 ? ` (${i + 1})` : ''}<small>${en ? 'Watch on YouTube' : 'Погледни на YouTube'}</small></span></a>`,
+    )
+    .join('');
+  return `<div class="mast">${ms.named === false ? '' : `<p class="mast-n">${en ? 'Master' : 'Мајстор'}: <b>${who}</b></p>`}${cards ? `<div class="ytcs">${cards}</div>` : ''}</div>`;
+}
+function mediaRow(n, d, m, alt, ms) {
+  const en = lang === 'en';
+  const img = m && (m.img || (m.src ? m : null));
+  const au = m && m.audio;
+  const cred = [img ? credit(img, en ? 'Photo' : 'Фото') : '', au ? credit(au, en ? 'Recording' : 'Снимка') : ''].filter(Boolean).join(' · ');
+  return `<div class="mrow">${img ? `<img src="${img.src}" alt="${alt || L(n)}" loading="lazy">` : '<span></span>'}
+    <div><h4>${L(n)}</h4><p>${L(d)}</p>
+    ${masterHtml(n, ms)}
+    ${au ? `<div class="maud"><audio controls preload="none" src="${au.src}"></audio>${au.note ? `<span>${L(au.note)}</span>` : ''}</div>` : ''}
+    ${cred ? `<p class="mcred">${cred}</p>` : ''}</div></div>`;
+}
+const CRAFT_KEY = { 'ohrid pearl': 'ohrid-pearl', coppersmithing: 'copper' };
+
+// Dance media: rhythm, video and a photo per region (data/dance-media.js).
+const REG_KEY = ['west', 'southwest', 'south', 'north', 'east'];
+const dKey = (n) => n.en.replace(/[Ǵǵ]/g, 'gj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-');
+// Maško oro: the only sourced meter is for the Voden dance, which may not be the one meant here.
+const meterOf = (n) => (dKey(n) === 'masko-oro' ? null : DANCE_METER[dKey(n)]);
+function rhythm(n) {
+  const m = meterOf(n);
+  if (!m) return '';
+  const label = lang === 'en' ? `Rhythm ${m.meter}, counted ${m.groups.join('+')}` : `Ритам ${m.meter}, се брои ${m.groups.join('+')}`;
+  return `<span class="rhy" role="img" aria-label="${label}" title="${label}"><b>${m.meter}</b>${m.groups.map((g) => `<i style="flex:${g}" class="${g > 2 ? 'l' : ''}"></i>`).join('')}</span>`;
+}
+function video(n) {
+  const v = DANCE_VIDEO[dKey(n)];
+  if (!v) return '';
+  const u = v.yt || v.url;
+  return ` <a class="lnk dvid" href="${u}" target="_blank" rel="noopener">${lang === 'en' ? 'Watch' : 'Погледни'} ▶</a>`;
+}
+function regFig(i) {
+  const im = REGION_IMG[REG_KEY[i]];
+  if (!im) return '';
+  return `<figure class="reg-fig"><img src="${im.src}" alt="${L(im.alt)}" loading="lazy"><figcaption>${lang === 'en' ? 'Photo' : 'Фото'}: <a href="${im.u}" target="_blank" rel="noopener">${im.by}</a>, ${im.lic}, ${lang === 'en' ? 'Wikimedia Commons' : 'Викимедија Комонс'}</figcaption></figure>`;
+}
+
 export const SUBPAGES = {
   umetnost: {
     t: { mk: 'Уметност', en: 'Art' },
@@ -271,7 +328,7 @@ export const SUBPAGES = {
       en: 'The traditional instruments of Macedonian folk music: what they are and how they sound.',
     },
     body: () => `<div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Traditional Macedonian instruments' : 'Традиционални македонски инструменти'}</h2><span class="rule"></span></div>
-    ${INSTR.map((gr) => `<section class="cx"><h3 class="cx-h">${L(gr.g)}</h3><dl class="defs">${gr.items.map(([n, d]) => `<div><dt>${L(n)}</dt><dd>${L(d)}</dd></div>`).join('')}</dl></section>`).join('')}`,
+    ${INSTR.map((gr) => `<section class="cx"><h3 class="cx-h">${L(gr.g)}</h3><div class="mlist">${gr.items.map(([n, d]) => mediaRow(n, d, INSTRUMENT_MEDIA[dKey(n)], '', INSTRUMENT_MASTERS[dKey(n)])).join('')}</div></section>`).join('')}`,
   },
   zanaeti: {
     t: { mk: 'Занаети', en: 'Crafts' },
@@ -280,7 +337,11 @@ export const SUBPAGES = {
       en: 'The crafts passed down from generation to generation.',
     },
     body: () => `<div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Traditional crafts' : 'Традиционални занаети'}</h2><span class="rule"></span></div>
-    <dl class="defs">${CRAFTS.map(([n, d]) => `<div><dt>${L(n)}</dt><dd>${L(d)}</dd></div>`).join('')}</dl>`,
+    <div class="mlist">${CRAFTS.map(([n, d]) => {
+      const k = n.en.toLowerCase();
+      const m = CRAFT_MEDIA[CRAFT_KEY[k] || k];
+      return mediaRow(n, d, m, m && m.alt ? L(m.alt) : '');
+    }).join('')}</div>`,
   },
   ora: {
     t: { mk: 'Ора од сите краеви на Македонија', en: 'Dances from every region of Macedonia' },
@@ -289,13 +350,13 @@ export const SUBPAGES = {
       en: 'Every region has its own dances, with their own rhythm, step and character. They are usually danced in a circle, moving to the right, most often in 2/4 and 7/8.',
     },
     body: () =>
-      ORA.map((g) => {
+      ORA.map((g, gi) => {
         const told = g.d.filter(([, d]) => d && L(d).length > 40);
         const rest = g.d.filter((x) => !told.includes(x));
         return `<section class="reg">
-      <header class="reg-h"><h3>${L(g.r)}</h3><p class="reg-t">${L(g.towns)}</p><p class="reg-c">${L(g.c)}</p></header>
-      <div class="reg-d">${told.map(([n, d]) => `<div class="dance"><h4>${L(n)}</h4><p>${L(d)}</p></div>`).join('')}
-        <ul class="names">${rest.map(([n, d]) => `<li>${L(n)}${d ? ` <span>${L(d).replace(/\.$/, '')}</span>` : ''}</li>`).join('')}</ul></div>
+      <header class="reg-h"><h3>${L(g.r)}</h3><p class="reg-t">${L(g.towns)}</p><p class="reg-c">${L(g.c)}</p>${regFig(gi)}</header>
+      <div class="reg-d">${told.map(([n, d]) => `<div class="dance"><h4>${L(n)}</h4>${rhythm(n)}<p>${L(d)}</p>${video(n)}</div>`).join('')}
+        <ul class="names">${rest.map(([n, d]) => `<li>${L(n)}${d ? ` <span>${L(d).replace(/\.$/, '')}</span>` : ''}${rhythm(n)}${video(n)}</li>`).join('')}</ul></div>
     </section>`;
       }).join(''),
   },
@@ -306,6 +367,7 @@ export const SUBSRC = {
     srcLine([
       lk('https://en.wikipedia.org/wiki/Music_of_North_Macedonia', 'Wikipedia: Music of Macedonia'),
       lk('https://eprints.ugd.edu.mk/15092/', 'УГД: Народните музички инструменти'),
+      lk('https://izvormusic.com/bios/angele.html', 'Izvor Music: Mile Kolarov'),
     ]),
   zanaeti: () =>
     srcLine([
@@ -330,5 +392,6 @@ export const SUBSRC = {
         'https://ich.unesco.org/en/RL/kopachkata-a-social-dance-from-the-village-of-dramche-pijanec-00995',
         'UNESCO: Kopachkata',
       ),
+      ...DANCE_SRC.filter(([u]) => !/macedonians\.co\.uk\/\?p=265|Te%C5%A1koto|kopachkata/.test(u)).map(([u, t]) => lk(u, t)),
     ]),
 };

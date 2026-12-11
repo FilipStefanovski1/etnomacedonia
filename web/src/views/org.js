@@ -17,6 +17,17 @@ export function about() {
         'Etno Macedonia is the cultural and media platform of the not-for-profit association Cultural Bridge to the Homeland Incorporated, registered in New South Wales, Australia.',
       )}</p></div><div></div></div>
 
+    <section class="org-mis" aria-labelledby="org-mis-h">
+      <h2 id="org-mis-h">${X('Ги чуваме корените. Го пренесуваме знаењето. Градиме мостови на хуманоста.', 'Preserving heritage. Sharing knowledge. Building bridges of humanity.')}</h2>
+      <p class="org-mis-alt" lang="${lang === 'en' ? 'mk' : 'en'}">${X('Preserving heritage. Sharing knowledge. Building bridges of humanity.', 'Ги чуваме корените. Го пренесуваме знаењето. Градиме мостови на хуманоста.')}</p>
+      <p class="org-mis-by">${X('Официјална мисија на Cultural Bridge to the Homeland Incorporated', 'Official mission of Cultural Bridge to the Homeland Incorporated')}</p>
+      <ul class="org-mis-p">
+        <li><a href="#kultura">${X('Култура', 'Culture')}</a></li>
+        <li><a href="#recnik">${X('Образование', 'Education')}</a></li>
+        <li><a href="#humanost">${X('Хуманост', 'Humanity')}</a></li>
+      </ul>
+    </section>
+
     <section class="org-why">
       <h2>${X('Зошто постоиме', 'Why we exist')}</h2>
       <p>${X(

@@ -18,6 +18,10 @@
     {
       "source": "/admin/:path*",
       "destination": "/api"
+    },
+    {
+      "source": "/s/:path*",
+      "destination": "/api"
     }
   ],
   "headers": [
