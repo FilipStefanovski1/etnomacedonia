@@ -61,7 +61,14 @@ export function contact() {
       <input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <button class="btn" type="submit" style="justify-self:start">${t('send')} ${svg('arr', 'arr')}</button>
     </form>
-    <div class="feature" style="${bg('share')};min-height:260px;background-position:center"></div>
+    <aside class="cinfo">
+      <div class="feature" style="${bg('share')};min-height:220px;background-position:center"></div>
+      <dl>
+        <div><dt>${lang === 'en' ? 'Email' : 'Е-пошта'}</dt><dd><a href="mailto:etnomacedonia@gmail.com">etnomacedonia@gmail.com</a></dd></div>
+        <div><dt>${lang === 'en' ? 'Organisation' : 'Организација'}</dt><dd>Cultural Bridge to the Homeland Incorporated</dd></div>
+        <div><dt>${lang === 'en' ? 'Based in' : 'Седиште'}</dt><dd>${lang === 'en' ? 'New South Wales, Australia' : 'Нов Јужен Велс, Австралија'}</dd></div>
+      </dl>
+    </aside>
    </div></div>`;
 }
 

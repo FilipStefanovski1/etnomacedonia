@@ -82,7 +82,7 @@ export function artPage(m) {
       const key = k[0] === 'h' ? 'h:' + k[1] : k[0] === 'q' ? 'q:' + k[1] : k[0] === 'rh' ? 'rh:' + k[1] : '';
       const pq = (a.pulls || [])
         .filter((x) => key && (key === x.before || (x.before.startsWith('h:') && key.startsWith(x.before))))
-        .map((x) => `<blockquote class="art-pull"><p>${lang === 'en' ? '“' + x.q + '”' : '„' + x.q + '“'}</p><cite>${lang === 'en' ? m.nameEn : a.pullBy}</cite></blockquote>`)
+        .map((x) => `<blockquote class="art-pull"><p>${x.q}</p><cite>${lang === 'en' ? m.nameEn : a.pullBy}</cite></blockquote>`)
         .join('');
       if (b[0] === 'h') return pq + `<h2 class="art-h${b[1] === b[1].toUpperCase() ? ' caps' : ''}">${b[1]}</h2>`;
       const fg = (a.figs || []).filter((x) => key && key === x.before);
@@ -103,6 +103,7 @@ export function artPage(m) {
     .join('');
   return `<article class="wrap art">
    <nav class="crumb"><a href="#home">${t('home') || 'Почетна'}</a> / <a href="#lugje">${lang === 'en' ? 'People & Stories' : 'Луѓе и приказни'}</a></nav>
+   <div class="art-open">
    <header class="art-head">
      <div class="art-kick">${lang === 'en' ? 'Interview' : a.kick}</div>
      <h1>${a.title}</h1>
@@ -111,10 +112,12 @@ export function artPage(m) {
      <div class="art-by"><span>${lang === 'en' ? 'Interview by' : 'Разговорот го води'} <b>${lang === 'en' ? 'Maja Vukicevic' : a.by}</b></span><span>${lang === 'en' ? a.dateEn : a.date}</span></div>
    </header>
    <figure class="art-lfig"><div class="art-ph" style="${bg(a.img)}" role="img" aria-label="${a.cap ? L(a.cap) : a.title}"></div>${a.cap ? `<figcaption>${L(a.cap)}</figcaption>` : ''}</figure>
+   </div>
    <div class="art-body">
      ${a.intro.map((p, i) => `<p class="art-lead${i ? '' : ' drop'}">${p}</p>`).join('')}
      ${body}
      ${a.bio ? `<aside class="art-bio">${a.photo ? `<div class="art-bio-ph" style="${bg(a.photo)}" role="img" aria-label="${lang === 'en' ? a.nameEn : a.name}"></div>` : ''}<div><div class="art-kick" style="text-align:left">${lang === 'en' ? 'About the interviewee' : 'За соговорникот'}</div><h3>${lang === 'en' ? a.nameEn : a.name}</h3><p>${L(a.bio)}</p></div></aside>` : ''}
+     <div class="art-fin" aria-hidden="true">${svg('orn')}</div>
      <p class="art-edit">${lang === 'en' ? 'This interview has been edited and condensed for clarity.' : 'Разговорот е уреден и скратен заради јасност.'}</p>
      <div class="art-sign">${a.pc ? `<p class="pcred" style="margin:0 0 10px">${L(a.pc)}</p>` : ''}<p>${lang === 'en' ? 'Interview by' : 'Разговорот го води'}: <b>${lang === 'en' ? 'Maja Vukicevic' : 'Маја Вукиќевиќ'}</b></p><p>${lang === 'en' ? 'Editor-in-chief · ETNO MACEDONIA · Culture • Music • Stories' : 'Главен и одговорен уредник · ЕТНО МАКЕДОНИЈА · Култура • Музика • Приказни'}</p></div>
      ${shareRow('int-' + a.id, a.title)}

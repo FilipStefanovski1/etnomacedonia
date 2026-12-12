@@ -1,4 +1,6 @@
 import { FAST_FROM, FAST_KIND, FAST_TO, FASTK, FASTL, FEAST_INFO, FIXED, KDOW, KMON, MOVABLE, SUNNAMES } from '../data/church.js';
+// Macedonian writes month names in lower case mid-sentence; English keeps the capital.
+const monthLc = (m) => (lang === 'en' ? KMON.en[m] : KMON.mk[m].toLowerCase());
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { st } from '../state.js';
 import { lk, srcLine } from './layout.js';
@@ -128,7 +130,7 @@ export function postiChart(td = todayUTC()) {
     const k = t === xmas ? 'xmas' : fastKind(t),
       d = new Date(t),
       lab = t === xmas ? (en ? 'Christmas' : 'Божиќ') : L(FASTK[k]),
-      full = `${d.getUTCDate()} ${L(KMON)[d.getUTCMonth()].toLowerCase()}: ${lab}`;
+      full = `${d.getUTCDate()} ${monthLc(d.getUTCMonth())}: ${lab}`;
     return `<button class="pt pt-${k}${t === td ? ' is-today' : ''}${t < td ? ' is-past' : ''}" data-t="${t}" title="${full}" aria-label="${full}"><span class="pt-n">${d.getUTCDate()}</span>${PI[k]}${t === td ? `<span class="pt-td">${en ? 'today' : 'денес'}</span>` : ''}</button>`;
   };
   const months = mons
@@ -189,7 +191,7 @@ export function todayUTC() {
 
 export function fmtDate(t) {
   const d = new Date(t);
-  return `${d.getUTCDate()} ${L(KMON)[d.getUTCMonth()].toLowerCase()}${lang === 'en' ? '' : ''}`;
+  return `${d.getUTCDate()} ${monthLc(d.getUTCMonth())}${lang === 'en' ? '' : ''}`;
 }
 
 export function kalendar() {
@@ -316,7 +318,7 @@ export function drawDay() {
   const info = fs.filter((f) => f.info && FEAST_INFO[f.info]);
   box.innerHTML = `<div class="kday">
     <div class="kday-h"><span class="dblock big"><b>${d.getUTCDate()}</b><i>${L(KMON)[d.getUTCMonth()].slice(0, 3).toUpperCase()}</i><small>${L(KDOW)[dow]}</small></span>
-      <div><h3>${d.getUTCDate()} ${L(KMON)[d.getUTCMonth()].toLowerCase()} ${d.getUTCFullYear()}</h3><p class="muted" style="margin:2px 0 0">${lang === 'en' ? 'Old style' : 'Стар стил'}: ${j.getUTCDate()} ${L(KMON)[j.getUTCMonth()].toLowerCase()}</p></div></div>
+      <div><h3>${d.getUTCDate()} ${monthLc(d.getUTCMonth())} ${d.getUTCFullYear()}</h3><p class="muted" style="margin:2px 0 0">${lang === 'en' ? 'Old style' : 'Стар стил'}: ${j.getUTCDate()} ${monthLc(j.getUTCMonth())}</p></div></div>
     <div class="ksec"><p class="ksl">${lang === 'en' ? 'Feasts and saints' : 'Празници и светители'}</p>
       ${su ? `<div class="kfe sun"><b>${L({ mk: su.name[0], en: su.name[1] })}</b>${su.tone ? ` <span class="muted">· ${lang === 'en' ? 'Tone' : 'Глас'} ${su.tone}</span>` : ''}</div>` : ''}
       ${
@@ -360,7 +362,7 @@ export function drawMonthList() {
         : '';
     rows += `<button class="kl-row ${top} ${dow === 6 ? 'sunday' : ''}" data-t="${t}"><span class="kl-d"><b>${d}</b><i>${L(KDOW)[dow]}</i></span><span class="kl-i">${items.join('<span class="sep">; </span>')}</span>${fastOf(t) === 'fast' ? '<i class="fd"></i>' : ''}</button>`;
   }
-  box.innerHTML = `<h2 class="kl-h">${lang === 'en' ? 'Feasts in' : 'Празници во'} ${L(KMON)[st.calM].toLowerCase()} ${st.calY}</h2>${rows}`;
+  box.innerHTML = `<h2 class="kl-h">${lang === 'en' ? 'Feasts in' : 'Празници во'} ${monthLc(st.calM)} ${st.calY}</h2>${rows}`;
   box.querySelectorAll('[data-t]').forEach(
     (b) =>
       (b.onclick = () => {

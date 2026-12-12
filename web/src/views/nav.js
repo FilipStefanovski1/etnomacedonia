@@ -21,6 +21,7 @@ const SPACES = [
     links: [
       ['#lugje', 'mic', X('Интервјуа и животни приказни', 'Interviews and life stories'), X('Македонци во Австралија и светот', 'Macedonians in Australia and the world')],
       ['#kultura', 'brush', X('Култура и традиција', 'Culture and tradition'), X('Носии, обичаи и верувања', 'Costumes, customs and beliefs')],
+      ['#karta', 'pin', X('Карта на краевите', 'Map of the regions'), X('Ора, носии и занаети по место', 'Dances, costumes and crafts by place')],
       ['#umetnost', 'phones', X('Народни инструменти', 'Folk instruments'), X('Какви се и како звучат', 'What they are and how they sound')],
       ['#zanaeti', 'brush', X('Занаети', 'Crafts'), X('Од колено на колено', 'Passed down the generations')],
       ['#vez', 'brush', X('Македонски вез', 'Macedonian embroidery'), X('Шарите и боите на секој крај', 'The patterns and colours of every region')],
@@ -265,7 +266,7 @@ export function drawer(open) {
     ['#humanost', X('Хуманост', 'Humanity')],
     ['#poddrska', X('Поддржете нè', 'Support us')],
     ['#kontakt', X('Контакт', 'Contact')],
-  ];
+  ].filter(([h]) => !SPACES.some((sp) => (sp.links || []).some(([lh]) => lh === h))); // each link once
   document.getElementById('drawerlist').innerHTML = `
     <button type="button" class="sh-search" data-open-search>${svg('search')}<span>${en() ? 'Search recipes, words…' : 'Пребарај рецепти, зборови…'}</span></button>
     <a class="sh-home${current === 'home' ? ' on' : ''}" href="#home"><span class="itile">${svg('home')}</span><b>${L(HOME.name)}</b></a>

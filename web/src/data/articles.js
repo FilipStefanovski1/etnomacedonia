@@ -822,7 +822,7 @@ export const INT = [
     t: { mk: 'Далеку од дома, меѓу своите', en: 'Far from home, among our own' },
     s: {
       mk: 'Разговор со Н.Е. г. Стојанче Китаноски, амбасадор на Република Македонија во Австралија',
-      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of Macedonia to Australia',
+      en: 'A conversation with H.E. Mr Stojanche Kitanoski, Ambassador of the Republic of Macedonia to Australia',
     },
   },  {
     id: 'mladenovski',

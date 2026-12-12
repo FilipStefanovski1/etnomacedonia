@@ -30,7 +30,12 @@ export const COSTUMES = [
       mk: 'Машката носија од Мала Река спаѓа во западните носии: речиси целата е од дебела валана бела клашна, украсена со црни гајтани. Клашнените бечви имаат редови црни гајтани, а зетовските, за младоженецот, дури седум реда; половината се опашува со темноцрвен, четворно ткаен волнен појас со бели пруги, а на главата се носи плитко црно кече. Врз сите облеки се облекува бела долама до колена, тесна горе и многу набрана долу, украсена со црни гајтани и бикме, а младоженецот носел зелена зетовска долама со зелени гајтани. Вакви или слични носии се носеле и околу Дебар и на југ сè до Охридско и Струшко Поле, Порече, Кичевија, Железник и Дебрца.',
       en: 'The men’s costume of Mala Reka belongs to the western type: almost all of it is thick, fulled white klašna decorated with black braid (gajtan). The woollen breeches (bečvi) carry rows of black braid, and the groom’s pair as many as seven rows; the waist is wrapped in a dark red, four-shaft woven woollen sash with white stripes, and a flat black felt cap (keče) is worn on the head. Over everything goes a white knee-length dolama, narrow at the top and heavily gathered below, trimmed with black braid, while the groom wore a “green groom’s dolama” trimmed with green braid. The same or similar costumes were worn around Debar and south as far as the Ohrid and Struga plains, Poreče, Kičevija, Železnik and Debrca.',
     },
-    img: null,
+    img: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/The_groom%2C_the_best_man_%22_dever%22_and_grooms_friend_take_rakija%2C_traditional_Macedonian_drink_and_on_the_way_to_invite_the_Godfather.jpg/960px-The_groom%2C_the_best_man_%22_dever%22_and_grooms_friend_take_rakija%2C_traditional_Macedonian_drink_and_on_the_way_to_invite_the_Godfather.jpg',
+      by: 'Biljana Jurukovski',
+      lic: 'CC BY-SA 4.0',
+      u: 'https://commons.wikimedia.org/wiki/File:The_groom,_the_best_man_%22_dever%22_and_grooms_friend_take_rakija,_traditional_Macedonian_drink_and_on_the_way_to_invite_the_Godfather.jpg',
+    },
   },
   {
     id: 'smilevo',
@@ -40,7 +45,12 @@ export const COSTUMES = [
       mk: 'Смилево е мијачко село во брсјачкиот крај, па Музејот во Битола го нарекува „мијачка оаза“. Според музејот, смилевската носија спаѓа во мијачко-дебарската група. Носиите од Смилево во збирката на музејот се од крајот на XIX и почетокот на XX век, женски и машки, меѓу нив свадбена (невестинска) носија и носија за постара жена.',
       en: 'Smilevo is a Mijak village within the Brsjak area, which is why the Bitola Museum calls it a “Mijak oasis”. According to the museum, the Smilevo costume belongs to the Mijak-Debar group. The museum’s Smilevo costumes date from the late 19th and early 20th century, both women’s and men’s, among them a wedding (bridal) costume and a costume for an older woman.',
     },
-    img: null,
+    img: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/1/19/Nosija_od_Smilevo%2C_1905.jpg',
+      by: 'Manaki brothers, 1905',
+      lic: 'Public domain',
+      u: 'https://commons.wikimedia.org/wiki/File:Nosija_od_Smilevo,_1905.jpg',
+    },
   },
   {
     id: 'skopska-crna-gora',

@@ -49,6 +49,7 @@ export function allCredits() {
   const en = lang === 'en';
   const list = new Set(Object.keys(CREDIT).map(creditText).filter(Boolean));
   list.add(en ? 'Photo: kallerna, CC BY-SA 4.0, Wikimedia Commons' : 'Фото: Калерна, CC BY-SA 4.0, Викимедија Комонс');
+  list.add(en ? 'Map data: © OpenStreetMap contributors, ODbL' : 'Податоци за картата: © OpenStreetMap соработници, ODbL');
   return [...list];
 }
 

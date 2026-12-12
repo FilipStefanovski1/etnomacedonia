@@ -31,7 +31,7 @@ export function dish(r) {
   const p = RPH[r.id];
   if (p)
     return `<div class="dish has-ph" style="background:url('${p.src}') ${p.pos || 'center'}/cover no-repeat" role="img" aria-label="${L(r.t)}"></div>`;
-  return `<div class="dish" aria-hidden="true"><span class="ini">${L(r.t).charAt(0)}</span></div>`;
+  return `<div class="dish no-ph" aria-hidden="true"><span class="ini">${svg('pot')}</span></div>`;
 }
 
 export function recipeCard(r) {
@@ -41,7 +41,7 @@ export function recipeCard(r) {
 
 export function cuisine(s) {
   return `<div class="wrap"><div class="phead"><div>${crumb(s)}<h1>${L(s)}</h1><p class="intro">${L(s.d)}</p></div>
-    <div class="feature" style="${bg(s.img)};min-height:180px;background-position:center"></div></div>
+    <div class="feature" style="${bg(s.img)};min-height:300px;background-position:center 58%"></div></div>
     <div class="shead" style="margin-top:22px"><h2>${lang === 'en' ? 'Recipes' : 'Рецепти'}</h2><span class="rule"></span></div>
     <div class="rgrid">${recSorted().map(recipeCard).join('')}</div>
     ${shareBand()}</div>`;

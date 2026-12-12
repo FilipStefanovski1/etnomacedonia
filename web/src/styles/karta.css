@@ -1,0 +1,183 @@
+/* Map of the regions (#karta) */
+.km {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+  margin: var(--s-5) 0 var(--s-3);
+}
+.km-map {
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s-4);
+}
+.km-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.km-land {
+  fill: var(--paper);
+}
+.km-tex {
+  fill: url(#km-vez);
+}
+.km-motif {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wine) 9%, transparent);
+  stroke-width: 1.2;
+}
+.km-lake {
+  fill: color-mix(in srgb, #3c7a9e 30%, var(--paper));
+}
+.km-edge {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.km-pin {
+  cursor: pointer;
+  outline: none;
+}
+.km-hit {
+  fill: transparent;
+}
+.km-dia {
+  fill: var(--wine);
+  stroke: var(--paper);
+  stroke-width: 3;
+  transition: transform 0.2s ease, fill 0.2s ease;
+}
+.km-pin text {
+  font: 600 19px/1 var(--ui);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.km-pin:hover .km-dia,
+.km-pin:focus-visible .km-dia {
+  transform: scale(1.3);
+}
+.km-pin:focus-visible text {
+  text-decoration: underline;
+}
+.km-pin.on .km-dia {
+  fill: var(--gold);
+  stroke: var(--wine);
+  transform: scale(1.45);
+}
+.km-pin.on text {
+  fill: var(--wine);
+  font-weight: 800;
+}
+.km-side {
+  position: sticky;
+  top: 96px;
+}
+.km-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s-5);
+  scroll-margin-top: 90px;
+}
+.km-h {
+  font-size: var(--fs-6);
+  margin: 0 0 var(--s-1);
+  color: var(--wine);
+}
+.km-n {
+  margin: 0;
+  color: var(--muted);
+  font: var(--fs-2)/1.5 var(--ui);
+}
+.km-list {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.km-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border-radius: calc(var(--r) - 4px);
+  background: var(--sand);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.km-list a:hover {
+  background: var(--tint-2);
+}
+.km-list b {
+  font: 700 var(--fs-3)/1.3 var(--display, inherit);
+}
+.km-w {
+  grid-column: 2;
+  font: var(--fs-1)/1.4 var(--ui);
+  color: var(--muted);
+}
+.km-k {
+  grid-row: span 2;
+  align-self: start;
+  margin-top: 3px;
+  min-width: 78px;
+  text-align: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font: 700 var(--fs-1)/1.3 var(--ui);
+  background: var(--wine);
+  color: #fff;
+}
+.km-nos { background: var(--gold-ink); }
+.km-zan { background: var(--night); }
+.km-vez { background: var(--wine-deep); }
+.km-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--s-4);
+}
+.km-chips .tchip small {
+  opacity: 0.65;
+  font-weight: 600;
+}
+.km-chips .tchip.on {
+  background: var(--wine);
+  color: #fff;
+  border-color: var(--wine);
+}
+.km-cr {
+  font: var(--fs-1)/1.5 var(--ui);
+  color: var(--muted);
+  margin: 0 0 var(--s-6);
+}
+@media (max-width: 900px) {
+  .km {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .km-side {
+    position: static;
+  }
+  .km-map {
+    padding: var(--s-2);
+  }
+  .km-pin text {
+    font-size: 26px;
+    stroke-width: 6px;
+  }
+  .km-dia {
+    transform: scale(1.3);
+  }
+}

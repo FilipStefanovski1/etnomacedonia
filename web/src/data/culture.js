@@ -289,7 +289,10 @@ function mediaRow(n, d, m, alt, ms) {
   const img = m && (m.img || (m.src ? m : null));
   const au = m && m.audio;
   const cred = [img ? credit(img, en ? 'Photo' : 'Фото') : '', au ? credit(au, en ? 'Recording' : 'Снимка') : ''].filter(Boolean).join(' · ');
-  return `<div class="mrow">${img ? `<img src="${img.src}" alt="${alt || L(n)}" loading="lazy">` : '<span></span>'}
+  // Wikimedia thumbnails at 500px: sharp at the size shown, and small enough to load at once
+  // (lazy loading left empty beige boxes until you scrolled to them).
+  const isrc = img ? img.src.replace(/\/(960|1280)px-/, '/500px-') : '';
+  return `<div class="mrow">${img ? `<img src="${isrc}" alt="${alt || L(n)}" decoding="async">` : '<span></span>'}
     <div><h4>${L(n)}</h4><p>${L(d)}</p>
     ${masterHtml(n, ms)}
     ${au ? `<div class="maud"><audio controls preload="none" src="${au.src}"></audio>${au.note ? `<span>${L(au.note)}</span>` : ''}</div>` : ''}

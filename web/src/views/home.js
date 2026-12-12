@@ -1,5 +1,7 @@
 import { ARTS, INT } from '../data/articles.js';
 import { FASTL, KMON } from '../data/church.js';
+// Macedonian writes month names in lower case mid-sentence; English keeps the capital.
+const monthLc = (m) => (lang === 'en' ? KMON.en[m] : KMON.mk[m].toLowerCase());
 import { cr } from '../data/credits.js';
 import { WOTDG } from '../data/dictionary.js';
 import { IMG } from '../data/images.js';
@@ -57,7 +59,13 @@ function greeting(en) {
   return en ? 'Good evening' : 'Добра вечер';
 }
 
-const monthName = (m) => L(KMON)[m].toLowerCase();
+const monthName = (m) => monthLc(m);
+/** Shorten at a whole word and end with an ellipsis, never mid-word. */
+const clip = (s, n) => {
+  if (!s || s.length <= n) return s;
+  const cut = s.slice(0, n);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:–—-]+$/, '') + '…';
+};
 
 function todayHead(en) {
   const td = todayUTC(),
@@ -148,7 +156,7 @@ function explore(en) {
 function newStrip(en) {
   const fmt = (d) => {
     const x = new Date(d + 'T00:00:00Z');
-    return `${x.getUTCDate()} ${L(KMON)[x.getUTCMonth()].slice(0, 3).toLowerCase()}.`;
+    return `${x.getUTCDate()} ${monthLc(x.getUTCMonth()).slice(0, 3)}.`;
   };
   const ph = (u) =>
     u.img.startsWith('hero-')
@@ -158,7 +166,7 @@ function newStrip(en) {
     <div class="shead"><h2 id="nw-h">${en ? 'New on the site' : 'Ново на сајтот'}</h2><span class="rule"></span></div>
     <div class="nw">${UPDATES.slice(0, 4)
       .map(
-        (u) => `<a class="nw-c" href="${u.h}">${ph(u)}<div class="nw-tx"><p class="nw-k"><span>${L(UPD_K[u.k])}</span><time datetime="${u.d}">${fmt(u.d)}</time></p><h3>${L(u.t)}</h3><p>${L(u.s)}</p></div></a>`,
+        (u) => `<a class="nw-c" href="${u.h}">${ph(u)}<div class="nw-tx"><p class="nw-k"><span>${L(UPD_K[u.k])}</span><time datetime="${u.d}">${fmt(u.d)}</time></p><h3>${L(u.t)}</h3><p>${clip(L(u.s), 90)}</p></div></a>`,
       )
       .join('')}</div></section>`;
 }

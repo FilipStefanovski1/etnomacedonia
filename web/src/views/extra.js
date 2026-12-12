@@ -8,6 +8,7 @@ import { L, lang } from '../lib/i18n.js';
 import { esc, svg } from '../lib/util.js';
 import { pascha } from './calendar.js';
 import { lk, srcLine } from './layout.js';
+import { karta } from './karta.js';
 
 const en = () => lang === 'en';
 const src = (list) => srcLine(list.map(([u, t]) => lk(u, t)));
@@ -36,10 +37,10 @@ function movableDate(m) {
 function customs() {
   return `<ol class="xp-time">${CUSTOMS.map((c) => {
     const md = movableDate(c.movable);
-    return `<li class="xp-row${c.img ? ' has-img' : ''}" id="ob-${c.id}">
+    return `<li class="xp-row has-img" id="ob-${c.id}">
       <div class="xp-when"><b>${L(c.when)}</b>${md ? `<span>${en() ? 'Next' : 'Следно'}: ${md}</span>` : ''}</div>
       <div class="xp-tx"><h2>${L(c.t)}</h2><p>${L(c.p)}</p></div>
-      ${photo(c.img, L(c.t))}
+      ${c.img ? photo(c.img, L(c.t)) : `<div class="xp-tile" aria-hidden="true"><span>${svg('church')}</span><b>${L(c.when).replace(/\s*\(.*\)/, "")}</b></div>`}
     </li>`;
   }).join('')}</ol>`;
 }
@@ -144,6 +145,15 @@ function monasteries() {
 }
 
 export const EXTRA = {
+  karta: {
+    parent: 'kultura',
+    t: { mk: 'Карта на краевите', en: 'Map of the regions' },
+    intro: {
+      mk: 'Ората, носиите, занаетите и везот на страницата, поставени таму од каде што потекнуваат.',
+      en: 'The dances, costumes, crafts and embroidery on this site, placed where they come from.',
+    },
+    body: karta,
+  },
   obicai: {
     parent: 'kultura',
     t: { mk: 'Обичаи низ годината', en: 'Customs through the year' },

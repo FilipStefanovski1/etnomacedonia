@@ -158,11 +158,11 @@ export const S = [
         r: { mk: 'Главен и одговорен уредник', en: 'Editor-in-chief' },
       },
       {
-        n: { mk: 'шеф Бобан Билбиловски', en: 'Chef Boban Bilbilovski' },
+        n: { mk: 'Шеф Бобан Билбиловски', en: 'Chef Boban Bilbilovski' },
         r: { mk: 'Автор на регионалните рецепти', en: 'Author of regional recipes' },
       },
       {
-        n: { mk: 'отец Игор Младеновски', en: 'Father Igor Mladenovski' },
+        n: { mk: 'Отец Игор Младеновски', en: 'Father Igor Mladenovski' },
         r: {
           mk: 'Соработник за религиозни и црковни содржини',
           en: 'Contributor on faith and church content',
@@ -174,6 +174,7 @@ export const S = [
       },
       {
         n: { mk: 'Ангел Стиновски-Бојс', en: 'Angel Stinovski-Boys' },
+        r: { mk: 'Фотограф', en: 'Photographer' },
       },
     ],
   },

@@ -6,8 +6,10 @@ import { humanost } from './views/humanost.js';
 import { MORE } from './views/more.js';
 import { bindOro, oroById, oroPage } from './views/oro.js';
 import { bindZan, zanById, zanPage } from './views/zanaeti.js';
+import { bindKarta } from './views/karta.js';
 import { L, lang, sec, t } from './lib/i18n.js';
 import { svg, toast } from './lib/util.js';
+import { reveal } from './lib/motion.js';
 import { st } from './state.js';
 import { drawDay, drawKal, drawMonthList, kalendar, todayUTC, wirePosti } from './views/calendar.js';
 import { bindBoenki, boenki } from './views/coloring.js';
@@ -153,6 +155,7 @@ export function route() {
   bind(id);
   if (id === 'zanaeti') bindZan();
   if (id === 'izrazi') bindSayings();
+  if (id === 'karta') bindKarta();
   if (id === 'ora' || od) bindOro();
   // Old words on the sayings page open the dictionary at that word.
   if (EXTRA[id])
@@ -225,6 +228,13 @@ export function route() {
     });
   }
   window.scrollTo({ top: 0 });
+  requestAnimationFrame(reveal);
+  // A link from the regions map can point at one item further down the page.
+  if (st.jump) {
+    const el = document.getElementById(st.jump);
+    st.jump = null;
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  }
 }
 
 export function showSlide(n) {

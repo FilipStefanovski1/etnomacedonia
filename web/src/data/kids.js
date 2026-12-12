@@ -341,7 +341,7 @@ export const VEZ = [
 export const HDREAM = {
   gorjan: { mk: 'тенисер', en: 'a tennis player', e: '🎾' },
   mila: { mk: 'докторка', en: 'a doctor', e: '🩺' },
-  gorazd: { mk: 'сметководител', en: 'an accountant', e: '🧮' },
+  gorazd: { mk: 'математичар', en: 'a mathematician', e: '🧮' },
   stefan: { mk: 'пилот', en: 'a pilot', e: '✈️' },
 };
 
@@ -350,7 +350,7 @@ export const DREAMS = [
   ['✈️', 'пилот', '', 'pilot'],
   ['📚', 'учител', 'учителка', 'teacher'],
   ['🎾', 'тенисер', 'тенисерка', 'tennis player'],
-  ['🧮', 'сметководител', '', 'accountant'],
+  ['🧮', 'математичар', 'математичарка', 'mathematician'],
   ['🍳', 'готвач', 'готвачка', 'chef'],
   ['🎤', 'пејач', 'пејачка', 'singer'],
   ['🎨', 'сликар', 'сликарка', 'painter'],

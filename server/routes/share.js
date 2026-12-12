@@ -7,6 +7,7 @@ import { IMG } from '../../web/src/data/images.js';
 import { HEROES, STORY } from '../../web/src/data/kids.js';
 import { MONAST, MON_INTRO } from '../../web/src/data/monasteries.js';
 import { OROS } from '../../web/src/data/oros.js';
+import { REGION_IMG } from '../../web/src/data/dance-media.js';
 import { VEZ_PAGE } from '../../web/src/data/vez.js';
 import { ZAN } from '../../web/src/data/zanaeti.js';
 import { CRAFT_MEDIA } from '../../web/src/data/culture-media.js';
@@ -14,6 +15,7 @@ import { REC, RPH } from '../../web/src/data/recipes.js';
 import { REC_EN } from '../../web/src/data/recipes-en.js';
 import { SAY_INTRO } from '../../web/src/data/sayings.js';
 import { S } from '../../web/src/data/sections.js';
+import OG from '../og-ids.json' with { type: 'json' };
 
 /**
  * Share links: /s/<page>. The site uses #addresses, which Facebook, WhatsApp and Messenger never see,
@@ -42,6 +44,7 @@ const PAGES = {
   izrazi: [X('Изрази, поговорки и стари зборови', 'Sayings and old words'), SAY_INTRO, 'c_dict'],
   vez: [VEZ_PAGE.t, VEZ_PAGE.intro, null, () => CRAFT_MEDIA.embroidery?.src],
   humanost: [X('Хуманост', 'Humanity'), X('Мост на хуманоста: солидарност, волонтерство и добротворни иницијативи', 'Bridge of Humanity: solidarity, volunteering and charitable initiatives'), 'share'],
+  karta: [X('Карта на краевите', 'Map of the regions'), X('Ората, носиите, занаетите и везот на Македонија, поставени таму од каде што потекнуваат.', 'The dances, costumes, crafts and embroidery of Macedonia, placed where they come from.'), 'c_costume'],
   manastiri: [X('Манастирите на Македонија', 'Monasteries of Macedonia'), MON_INTRO, null, () => MONAST.find((m) => m.img)?.img?.src],
 };
 
@@ -54,7 +57,7 @@ const clip = (s, n = 180) => {
 };
 
 /** Title, description and image for a page address, in the requested language. */
-function meta(id, en) {
+export function meta(id, en) {
   const L = (o) => (o ? (en ? o.en : o.mk) || o.mk || '' : '');
   if (id.startsWith('int-')) {
     const a = ARTS[id.slice(4)];
@@ -63,7 +66,7 @@ function meta(id, en) {
   }
   if (id.startsWith('recept-')) {
     const r = REC.find((x) => x.id === id.slice(7));
-    if (r) return { t: L(r.t), d: clip(en && REC_EN[r.id] ? REC_EN[r.id].lead : r.lead), i: abs(RPH[r.id]?.src) || img('c_food') };
+    if (r) return { t: L(r.t), d: clip(en && REC_EN[r.id] ? REC_EN[r.id].lead : r.lead), i: abs(RPH[r.id]?.src) || null };
   }
   if (id.startsWith('heroj-')) {
     const h = HEROES.find((x) => x.id === id.slice(6));
@@ -78,7 +81,7 @@ function meta(id, en) {
   }
   if (id.startsWith('oro-')) {
     const o = OROS.find((x) => x.id === id.slice(4) && x.status !== 'draft');
-    if (o) return { t: L(o.n), d: clip(L(o.d)), i: o.v?.[0]?.id ? `https://i.ytimg.com/vi/${o.v[0].id}/hqdefault.jpg` : img('dancers') };
+    if (o) return { t: L(o.n), d: clip(L(o.d)), i: REGION_IMG[{ sw: 'southwest' }[o.reg?.[0]] || o.reg?.[0]]?.src || img('dancers') };
   }
   if (id.startsWith('zanaet-')) {
     const z = ZAN.find((x) => x.id === id.slice(7) && x.status !== 'draft');
@@ -92,6 +95,21 @@ function meta(id, en) {
   return null;
 }
 
+/** Every address that has its own share card (used to draw the preview images). */
+export function shareIds() {
+  return [
+    'home',
+    ...Object.keys(PAGES),
+    ...S.map((s) => s.id),
+    ...INT.filter((x) => ARTS[x.id]).map((x) => 'int-' + x.id),
+    ...REC.map((r) => 'recept-' + r.id),
+    ...OROS.filter((o) => o.status !== 'draft').map((o) => 'oro-' + o.id),
+    ...ZAN.filter((z) => z.status !== 'draft').map((z) => 'zanaet-' + z.id),
+    ...HEROES.map((h) => 'heroj-' + h.id),
+    ...Object.keys(STORY).map((k) => 'prikazna-' + k),
+  ].filter((id, i, all) => all.indexOf(id) === i && meta(id, false));
+}
+
 share.get('/:id', (c) => {
   const id = c.req.param('id').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
   const en = c.req.query('l') === 'en';
@@ -99,7 +117,8 @@ share.get('/:id', (c) => {
   const to = `${config.siteUrl}/#${meta(id, en) ? id : 'home'}`;
   const site = en ? SITE.en : SITE.mk;
   const title = m.t === site || m.t.startsWith(site) ? m.t : `${m.t} · ${site}`;
-  const image = m.i || abs(DEFAULT_IMG);
+  const card = OG.includes(id) ? `${config.siteUrl}/og/${id}${en ? '-en' : ''}.jpg` : null;
+  const image = card || m.i || abs(DEFAULT_IMG);
   c.header('Cache-Control', 'public, max-age=3600');
   return c.html(`<!doctype html>
 <html lang="${en ? 'en' : 'mk'}"><head><meta charset="utf-8">
@@ -109,7 +128,7 @@ share.get('/:id', (c) => {
 <meta property="og:site_name" content="${esc(site)}">
 <meta property="og:title" content="${esc(m.t)}">
 <meta property="og:description" content="${esc(m.d)}">
-<meta property="og:image" content="${esc(image)}">
+<meta property="og:image" content="${esc(image)}">${card ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ''}
 <meta property="og:url" content="${esc(`${config.siteUrl}/s/${id}${en ? '?l=en' : ''}`)}">
 <meta property="og:locale" content="${en ? 'en_AU' : 'mk_MK'}">
 <meta name="twitter:card" content="summary_large_image">

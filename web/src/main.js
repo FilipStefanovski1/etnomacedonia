@@ -1,3 +1,4 @@
+import { withTransition } from './lib/motion.js';
 import './styles/main.css';
 import { applyLang, lang, setLang } from './lib/i18n.js';
 import { toast } from './lib/util.js';
@@ -128,6 +129,9 @@ document.addEventListener('submit', async (e) => {
 // being treated as a page; the address bar keeps the page's own hash so reload and share still work.
 let pageHash = location.hash || '#home';
 window.addEventListener('hashchange', () => {
+  // A new page never opens under the search panel or the phone menu (Back button included).
+  if (!document.getElementById('gs').hidden) openSearch(false);
+  if (!document.getElementById('drawer').hidden) drawer(false);
   const id = decodeURIComponent(location.hash.slice(1));
   const el = id && document.getElementById(id);
   if (el && document.getElementById('view').contains(el)) {
@@ -138,7 +142,7 @@ window.addEventListener('hashchange', () => {
     return;
   }
   pageHash = location.hash || '#home';
-  route();
+  withTransition(route);
 });
 
 applyLang();
