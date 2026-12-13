@@ -1,6 +1,5 @@
 import { noteCredit } from '../data/credits.js';
 import { INT } from '../data/articles.js';
-import { ARTS_EN } from '../data/articles-en.js';
 import { IMG } from '../data/images.js';
 import { PAR } from '../data/parishes.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
@@ -71,7 +70,8 @@ export function relMosaic() {
   </div>`;
 }
 
-export function artPage(m) {
+/** `ARTS_EN` (English translations) is loaded by the router only when the page is shown in English. */
+export function artPage(m, ARTS_EN = {}) {
   // English mode swaps in the translation; pull quotes and figures stay keyed to the Macedonian headings.
   const tr = lang === 'en' ? ARTS_EN[m.id] : null;
   const a = tr ? { ...m, ...tr, title: m.enT, stand: m.enS } : m;

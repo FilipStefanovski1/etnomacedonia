@@ -28,11 +28,13 @@ Emails are printed in the terminal until you fill in the SMTP settings.
 web/                    the website
   index.html            page shell (header, footer, newsletter)
   src/main.js           start-up: menus, search, language switch
-  src/router.js         picks the page for each #address
+  src/router.js         picks the page for each address (/ora, /en/ora)
+  src/lib/paths.js      page addresses; old #addresses are moved to the new form
   src/views/            one file per section (recipes, calendar, events, kids...)
   src/data/             all the content: texts, recipes, feasts, parishes, events
   src/styles/           CSS, one file per section
-  public/               images, audio, dictionary data, robots.txt, sitemap.xml
+  public/               images, audio, dictionary data, robots.txt
+scripts/prerender.mjs   runs after the build: one ready-made HTML file per page and language, plus sitemap.xml
 server/
   index.js              starts the server, serves the built site
   routes/api.js         /api/... (newsletter, contact, events, reports)
@@ -92,12 +94,15 @@ On a Premium or Single plan there is no Node.js; you would need to upgrade.
    and the `SMTP_*` / `MAIL_FROM` / `NOTIFY_EMAIL` values from your Hostinger mailbox.
 4. Point the domain **etnomacedonia.com** at the app and turn on SSL. Then change
    `etnomacedonia.vercel.app` back to `etnomacedonia.com` in `web/index.html`, `web/public/robots.txt`
-   and `web/public/sitemap.xml` (they point at the Vercel address until the domain moves).
+   and `scripts/prerender.mjs` (they point at the Vercel address until the domain moves).
 5. Every push to `main` can redeploy automatically (turn on auto-deploy in the app settings).
 
 ## Getting found on Google
 
-The site ships with a page description, social-media preview tags, `robots.txt` and `sitemap.xml`.
+Every page has its own address in both languages (`/recept-kachamak`, `/en/recept-kachamak`). The build
+writes a ready-made HTML file for each one with its own title, description, preview tags, language
+links, menu and text, so Google can read it without running the site's code. `sitemap.xml` lists them all
+and is regenerated on every build.
 After it is live:
 
 1. Open [Google Search Console](https://search.google.com/search-console), add `etnomacedonia.com`
@@ -105,6 +110,5 @@ After it is live:
 2. Submit `https://etnomacedonia.com/sitemap.xml`.
 3. Do the same in [Bing Webmaster Tools](https://www.bing.com/webmasters) (it can import from Google).
 
-Note: pages use `#` addresses (`/#recept-kachamak`), so Google indexes the site as one page.
-Giving every page its own address (`/recept/kachamak`) would let each recipe and interview show up
-in search on its own.
+Old `#` links (`/#recept-kachamak`) still work: they are moved to the page's own address on arrival.
+A new page only needs adding to the site's data; the next build gives it its own file and sitemap entry.

@@ -66,7 +66,7 @@ export function renderFooter() {
         </div></div>
     </div>
     <div class="fl-plaque">
-      <span class="fl-seal"><img src="assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of Macedonia' : 'Грб на Република Македонија'}" width="54" height="58"></span>
+      <span class="fl-seal"><img src="/assets/brand/emblem-mk.svg" alt="${en ? 'Coat of arms of the Republic of Macedonia' : 'Грб на Република Македонија'}" width="54" height="58"></span>
       <p>${t('support')}</p>
       <a class="fl-mfa" href="https://www.mfa.gov.mk/" target="_blank" rel="noopener">mfa.gov.mk ${svg('arr', 'arr')}</a>
     </div>

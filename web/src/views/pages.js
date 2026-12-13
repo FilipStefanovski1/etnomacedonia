@@ -1,4 +1,3 @@
-import { EXTRA } from './extra.js';
 import { MORE } from './more.js';
 import { cr, creditsBlock } from '../data/credits.js';
 import { SUB, SUBPAGES, SUBSRC } from '../data/culture.js';
@@ -72,8 +71,9 @@ export function contact() {
    </div></div>`;
 }
 
-export function subpage(id) {
-  const p = MORE[id] || SUBPAGES[id] || EXTRA[id],
+/** A culture page; pages from views/extra.js (loaded on demand) pass their entry in as `page`. */
+export function subpage(id, page) {
+  const p = page || MORE[id] || SUBPAGES[id],
     s = sec(p.parent || 'kultura'),
     name = L(p.t);
   return `<div class="wrap"><div class="phead"><div>

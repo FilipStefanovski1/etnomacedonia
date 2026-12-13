@@ -44,7 +44,7 @@ export function weekly() {
 }
 
 const fig = (h, cls = 'hero-st') =>
-  `<div class="${cls}"><img src="assets/img/hero-${h.id}.webp" alt="" loading="lazy" decoding="async"></div>`;
+  `<div class="${cls}"><img src="/assets/img/hero-${h.id}.webp" alt="" loading="lazy" decoding="async"></div>`;
 
 function status(id, p) {
   const s = p[id];

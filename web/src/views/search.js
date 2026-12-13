@@ -1,3 +1,4 @@
+import { currentId } from '../lib/paths.js';
 import { INT } from '../data/articles.js';
 import { CRAFTS, INSTR, ORA } from '../data/culture.js';
 import { GS_G } from '../data/dictionary.js';
@@ -123,7 +124,7 @@ export async function runSearch(v) {
     a.addEventListener('click', () => {
       st.dQuery = a.dataset.dq;
       st.dDir = a.dataset.dd || 'mk';
-      if (location.hash === '#recnik') route();
+      if (currentId() === 'recnik') route();
     }),
   );
 }

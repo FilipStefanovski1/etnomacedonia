@@ -2,7 +2,8 @@ import { withTransition } from './lib/motion.js';
 import './styles/main.css';
 import { applyLang, lang, setLang } from './lib/i18n.js';
 import { toast } from './lib/util.js';
-import { route } from './router.js';
+import { isPage, linkify, route } from './router.js';
+import { currentId, isPageUrl, pathFor, pathLang } from './lib/paths.js';
 import { st } from './state.js';
 import { loadEvents } from './views/events.js';
 import { renderFooter } from './views/layout.js';
@@ -14,6 +15,7 @@ document.getElementById('lang-mk').onclick = () => {
   try {
     localStorage.setItem('em-lang', lang);
   } catch (e) {}
+  history.replaceState(null, '', pathFor(currentId()));
   applyLang();
   renderFooter();
   route();
@@ -24,6 +26,7 @@ document.getElementById('lang-en').onclick = () => {
   try {
     localStorage.setItem('em-lang', lang);
   } catch (e) {}
+  history.replaceState(null, '', pathFor(currentId()));
   applyLang();
   renderFooter();
   route();
@@ -125,30 +128,81 @@ document.addEventListener('submit', async (e) => {
   }
 });
 
-// A hash that names an element on the current page (e.g. #predlog) scrolls to it instead of
-// being treated as a page; the address bar keeps the page's own hash so reload and share still work.
-let pageHash = location.hash || '#home';
-window.addEventListener('hashchange', () => {
-  // A new page never opens under the search panel or the phone menu (Back button included).
+/** Opens a page by address without reloading; `push` adds a Back-button step. */
+function go(url, push = true) {
+  // A new page never opens under the search panel or the phone menu.
   if (!document.getElementById('gs').hidden) openSearch(false);
   if (!document.getElementById('drawer').hidden) drawer(false);
+  if (push) history.pushState(null, '', url);
+  const l = pathLang() || 'mk';
+  if (l !== lang) {
+    setLang(l);
+    applyLang();
+    renderFooter();
+  }
+  withTransition(route);
+}
+
+// Links to pages of the site open here instead of reloading the whole site.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]');
+  if (!a || a.target || a.hasAttribute('download')) return;
+  const href = a.getAttribute('href');
+  if (href.startsWith('#')) {
+    // #page links rendered after the page was drawn; in-page anchors are handled by hashchange below.
+    const id = decodeURIComponent(href.slice(1));
+    if (id && !document.getElementById(id) && isPage(id)) {
+      e.preventDefault();
+      go(pathFor(id));
+    }
+    return;
+  }
+  const u = new URL(a.href);
+  if (!isPageUrl(u)) return;
+  e.preventDefault();
+  if (u.pathname === location.pathname && u.hash) {
+    location.hash = u.hash;
+    return;
+  }
+  go(u.pathname + u.search + u.hash);
+});
+
+window.addEventListener('popstate', () => go(location.href, false));
+
+// A #hash that names an element on the current page (e.g. #predlog) scrolls to it; one that names a
+// page (old links such as /#kultura, or a link not yet turned into an address) opens that page.
+function onHash() {
   const id = decodeURIComponent(location.hash.slice(1));
-  const el = id && document.getElementById(id);
+  if (!id) return;
+  const el = document.getElementById(id);
   if (el && document.getElementById('view').contains(el)) {
-    history.replaceState(null, '', pageHash);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!document.getElementById('gs').hidden) openSearch(false);
+    if (!document.getElementById('drawer').hidden) drawer(false);
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const focusable = el.querySelector('input, select, textarea, button');
     if (focusable) setTimeout(() => focusable.focus({ preventScroll: true }), 400);
     return;
   }
-  pageHash = location.hash || '#home';
-  withTransition(route);
-});
+  if (isPage(id)) {
+    history.replaceState(null, '', pathFor(id));
+    go(pathFor(id), false);
+  }
+}
+window.addEventListener('hashchange', onHash);
+
+// An old #address arriving from outside (bookmark, shared link) becomes the page's real address.
+{
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && (location.pathname === '/' || location.pathname === '/en') && isPage(h)) history.replaceState(null, '', pathFor(h));
+  else if (!pathLang() && lang === 'en') history.replaceState(null, '', pathFor(currentId()) + location.hash);
+}
 
 applyLang();
 renderFooter();
 
-route();
+route().then(onHash);
 
 loadEvents();
 
@@ -175,6 +229,8 @@ loadEvents();
   window.addEventListener('scroll', prog, { passive: true });
   window.addEventListener('resize', prog);
   window.addEventListener('hashchange', () => setTimeout(prog, 60));
+  window.addEventListener('popstate', () => setTimeout(prog, 60));
+  document.addEventListener('em:route', () => setTimeout(prog, 60));
   setTimeout(prog, 60);
   const lb = document.createElement('div');
   lb.id = 'lbx';

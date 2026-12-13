@@ -1,3 +1,4 @@
+import { currentId } from '../lib/paths.js';
 import { KDOW, KMON } from '../data/church.js';
 import { EV_CATS, EV_ST, evWhere } from '../data/events.js';
 import { IMG } from '../data/images.js';
@@ -450,8 +451,8 @@ export function loadEvents() {
     .then((j) => {
       if (Array.isArray(j) && j.length) {
         st.EVENTS = j;
-        const h = (location.hash || '#home').slice(1);
-        if (h === 'nastani' || h === 'home' || h === '') route();
+        const h = currentId();
+        if (h === 'nastani' || h === 'home') route();
       }
     })
     .catch(() => {});

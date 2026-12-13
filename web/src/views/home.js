@@ -160,7 +160,7 @@ function newStrip(en) {
   };
   const ph = (u) =>
     u.img.startsWith('hero-')
-      ? `<div class="nw-ph hero-st"><img src="assets/img/${u.img}.webp" alt="" loading="lazy"></div>`
+      ? `<div class="nw-ph hero-st"><img src="/assets/img/${u.img}.webp" alt="" loading="lazy"></div>`
       : `<div class="nw-ph" style="${bg(u.img)}"></div>`;
   return `<section class="wrap blk" aria-labelledby="nw-h">
     <div class="shead"><h2 id="nw-h">${en ? 'New on the site' : 'Ново на сајтот'}</h2><span class="rule"></span></div>
@@ -178,7 +178,7 @@ function storyBand(en) {
     got = ORDER.filter((id) => p[id] && p[id].stamp).length,
     h = HEROES.find((x) => x.id === wk);
   return `<section class="wrap blk"><div class="sb" style="--kc:${HERO_C[wk]}">
-    <div class="sb-fig hero-st"><img src="assets/img/hero-${wk}.webp" alt="${L(h.name)}" loading="lazy"></div>
+    <div class="sb-fig hero-st"><img src="/assets/img/hero-${wk}.webp" alt="${L(h.name)}" loading="lazy"></div>
     <div class="sb-tx"><p class="sl-eye">★ ${en ? 'Story of the week for kids' : 'Приказна на неделата за децата'}</p>
       <h2>${L(STORY[wk].t)}</h2>
       <p>${en ? `A ${minutes(wk)}-minute bedtime story in Macedonian and English. Tap the coloured words to hear them, answer two questions and earn a passport stamp.` : `Приказна за пред спиење од ${minutes(wk)} мин., на македонски и англиски. Допри ги обоените зборови, одговори на две прашања и добиј печат во пасошот.`}</p>
@@ -186,7 +186,7 @@ function storyBand(en) {
         <a class="sb-pass" href="#prikazni" aria-label="${en ? 'Story passport' : 'Пасош на приказни'}">${ORDER.map((id) => `<span class="sb-st${p[id] && p[id].stamp ? ' on' : ''}" style="--kc:${HERO_C[id]}"></span>`).join('')}<b>${got}/${ORDER.length}</b> ${en ? 'stamps' : 'печати'}</a></div>
     </div>
     <div class="sb-heroes" aria-hidden="true">${HEROES.filter((x) => x.id !== wk)
-      .map((x) => `<img src="assets/img/hero-${x.id}.webp" alt="" loading="lazy">`)
+      .map((x) => `<img src="/assets/img/hero-${x.id}.webp" alt="" loading="lazy">`)
       .join('')}</div>
   </div></section>`;
 }

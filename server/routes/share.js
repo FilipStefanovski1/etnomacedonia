@@ -25,8 +25,8 @@ import OG from '../og-ids.json' with { type: 'json' };
 export const share = new Hono();
 
 const X = (mk, en) => ({ mk, en });
-const SITE = X('Етно Македонија', 'Etno Macedonia');
-const DEFAULT_IMG = 'assets/img/img-29.jpg';
+export const SITE = X('Етно Македонија', 'Etno Macedonia');
+export const DEFAULT_IMG = 'assets/img/img-29.jpg';
 
 // Pages whose text lives in view code rather than data.
 const PAGES = {
@@ -48,13 +48,16 @@ const PAGES = {
   manastiri: [X('Манастирите на Македонија', 'Monasteries of Macedonia'), MON_INTRO, null, () => MONAST.find((m) => m.img)?.img?.src],
 };
 
-const abs = (p) => (!p ? null : /^https?:/.test(p) ? p : `${config.siteUrl}/${p.replace(/^\//, '')}`);
+export const abs = (p) => (!p ? null : /^https?:/.test(p) ? p : `${config.siteUrl}/${p.replace(/^\//, '')}`);
 const img = (k) => abs(IMG[k] || k);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clip = (s, n = 180) => {
   const t = String(s || '').replace(/\s+/g, ' ').trim();
   return t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t;
 };
+
+/** A page's own address on the site: /ora, /en/ora, / and /en for the homepage. */
+export const pagePath = (id, en) => (en ? '/en' : '') + (id === 'home' ? (en ? '' : '/') : '/' + id);
 
 /** Title, description and image for a page address, in the requested language. */
 export function meta(id, en) {
@@ -114,7 +117,7 @@ share.get('/:id', (c) => {
   const id = c.req.param('id').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
   const en = c.req.query('l') === 'en';
   const m = meta(id, en) || meta('home', en);
-  const to = `${config.siteUrl}/#${meta(id, en) ? id : 'home'}`;
+  const to = `${config.siteUrl}${pagePath(meta(id, en) ? id : 'home', en)}`;
   const site = en ? SITE.en : SITE.mk;
   const title = m.t === site || m.t.startsWith(site) ? m.t : `${m.t} · ${site}`;
   const card = OG.includes(id) ? `${config.siteUrl}/og/${id}${en ? '-en' : ''}.jpg` : null;

@@ -14,7 +14,7 @@ export const HERO_C = { gorjan: 'var(--k-gorjan)', mila: 'var(--k-mila)', gorazd
 
 /** Full-body cut-out of each hero (transparent WebP), standing on a soft stage in their colour. */
 const heroBody = (h, cls = 'hero-st') =>
-  `<div class="${cls}"><img src="assets/img/hero-${h.id}.webp" alt="${L(h.name)}, ${L(h.role)}" loading="lazy" decoding="async"></div>`;
+  `<div class="${cls}"><img src="/assets/img/hero-${h.id}.webp" alt="${L(h.name)}, ${L(h.role)}" loading="lazy" decoding="async"></div>`;
 
 export function heroCard(h) {
   return `<a class="hero-c" href="#heroj-${h.id}" style="--kc:${HERO_C[h.id]}">${heroBody(h)}

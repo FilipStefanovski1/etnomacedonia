@@ -44,7 +44,7 @@ function vevent(e, siteUrl) {
     lines.push(`DTSTART;VALUE=DATE:${compact(e.d)}`, `DTEND;VALUE=DATE:${compact(nextDay(e.d2 || e.d))}`);
   }
   lines.push(`SUMMARY:${esc(e.t)}`);
-  const desc = [pick(e.desc), e.org ? `Organiser: ${e.org}` : '', e.url || `${siteUrl}/#nastani`]
+  const desc = [pick(e.desc), e.org ? `Organiser: ${e.org}` : '', e.url || `${siteUrl}/nastani`]
     .filter(Boolean)
     .join('\n');
   lines.push(`DESCRIPTION:${esc(desc)}`);

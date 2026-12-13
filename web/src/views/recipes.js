@@ -1,5 +1,4 @@
 import { AUTHOR, BYMK, REC, RPH } from '../data/recipes.js';
-import { REC_EN } from '../data/recipes-en.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { bg, svg } from '../lib/util.js';
 import { shareBand } from './home.js';
@@ -47,7 +46,8 @@ export function cuisine(s) {
     ${shareBand()}</div>`;
 }
 
-export function recipe(r0) {
+/** `REC_EN` (English translations) is loaded by the router only when the page is shown in English. */
+export function recipe(r0, REC_EN = {}) {
   const s = sec('zivot');
   // English mode swaps in the translated text; title, region and photos stay as they are.
   const r = lang === 'en' && REC_EN[r0.id] ? { ...r0, ...REC_EN[r0.id] } : r0;

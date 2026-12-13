@@ -9,6 +9,7 @@ import { esc, svg } from '../lib/util.js';
 import { pascha } from './calendar.js';
 import { lk, srcLine } from './layout.js';
 import { karta } from './karta.js';
+import { EXTRA_META as M } from './extra-meta.js';
 
 const en = () => lang === 'en';
 const src = (list) => srcLine(list.map(([u, t]) => lk(u, t)));
@@ -146,8 +147,7 @@ function monasteries() {
 
 export const EXTRA = {
   karta: {
-    parent: 'kultura',
-    t: { mk: 'Карта на краевите', en: 'Map of the regions' },
+    ...M.karta,
     intro: {
       mk: 'Ората, носиите, занаетите и везот на страницата, поставени таму од каде што потекнуваат.',
       en: 'The dances, costumes, crafts and embroidery on this site, placed where they come from.',
@@ -155,31 +155,29 @@ export const EXTRA = {
     body: karta,
   },
   obicai: {
-    parent: 'kultura',
-    t: { mk: 'Обичаи низ годината', en: 'Customs through the year' },
+    ...M.obicai,
     intro: CUSTOMS_INTRO,
     body: customs,
     src: () => src(CUSTOMS_SRC),
   },
   nosii: {
-    parent: 'kultura',
-    t: { mk: 'Народни носии', en: 'Folk costumes' },
+    ...M.nosii,
     intro: COST_INTRO,
     body: costumes,
     src: () => src(COST_SRC),
   },
   izrazi: {
-    parent: 'recnik',
-    t: { mk: 'Изрази, поговорки и стари зборови', en: 'Sayings and old words' },
+    ...M.izrazi,
     intro: SAY_INTRO,
     body: sayings,
     src: () => src(SAY_SRC),
   },
   manastiri: {
-    parent: 'religija',
-    t: { mk: 'Манастирите на Македонија', en: 'Monasteries of Macedonia' },
+    ...M.manastiri,
     intro: MON_INTRO,
     body: monasteries,
     src: () => src(MON_SRC),
   },
 };
+
+export { bindKarta } from './karta.js';

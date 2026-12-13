@@ -1,18 +1,16 @@
 import { resetCredits } from './data/credits.js';
 import { ARTS } from './data/articles.js';
 import { SUBPAGES } from './data/culture.js';
-import { EXTRA, bindSayings } from './views/extra.js';
-import { humanost } from './views/humanost.js';
+import { EXTRA_META as EXTRA } from './views/extra-meta.js';
 import { MORE } from './views/more.js';
 import { bindOro, oroById, oroPage } from './views/oro.js';
 import { bindZan, zanById, zanPage } from './views/zanaeti.js';
-import { bindKarta } from './views/karta.js';
 import { L, lang, sec, t } from './lib/i18n.js';
 import { svg, toast } from './lib/util.js';
 import { reveal } from './lib/motion.js';
 import { st } from './state.js';
+import { currentId, pathFor } from './lib/paths.js';
 import { drawDay, drawKal, drawMonthList, kalendar, todayUTC, wirePosti } from './views/calendar.js';
-import { bindBoenki, boenki } from './views/coloring.js';
 import { bindDict, recnik } from './views/dictionary.js';
 import { ambasada } from './views/embassy.js';
 import { bindEv, nastani } from './views/events.js';
@@ -30,13 +28,30 @@ import { bindPrayers, molitvenik } from './views/prayers.js';
 import { cuisine, rec, recipe } from './views/recipes.js';
 
 // Addresses of pages that were retired or merged; old links still land somewhere useful.
-const MOVED = { vesti: 'lugje', galerija: 'kultura', radio: 'nastani', fc: 'detsko' };
+export const MOVED = { vesti: 'lugje', galerija: 'kultura', radio: 'nastani', fc: 'detsko' };
 
-export function route() {
-  let id = (location.hash || '#home').slice(1);
+/** True when an id names a page of the site (including retired ones that now redirect). */
+export function isPage(id) {
+  if (!id) return false;
+  if (id === 'home' || MOVED[id] || sec(id) || rec(id) || MORE[id] || SUBPAGES[id] || EXTRA[id]) return true;
+  if (['umetnost-zanaeti', 'boenki', 'prikazni', 'kalendar', 'molitvenik', 'parohii', 'detsko'].includes(id)) return true;
+  return !!((id.startsWith('int-') && ARTS[id.slice(4)]) || zanById(id) || (id.startsWith('oro-') && oroById(id)) || heroById(id) || storyById(id));
+}
+
+// Pages whose code loads only when they are opened (the rest of the site never needs it).
+const LAZY = {
+  extra: () => import('./views/extra.js'),
+  boenki: () => import('./views/coloring.js'),
+  humanost: () => import('./views/humanost.js'),
+};
+let seq = 0;
+
+export async function route() {
+  const my = ++seq;
+  let id = currentId();
   if (MOVED[id]) {
     const to = MOVED[id];
-    history.replaceState(null, '', '#' + to);
+    history.replaceState(null, '', pathFor(to) + location.hash);
     id = to;
     if (to === 'detsko') setTimeout(() => document.getElementById('fc')?.scrollIntoView({ behavior: 'smooth' }), 300);
   }
@@ -55,11 +70,16 @@ export function route() {
   if (!sec(id) && !r && !um && !hr && !kb && !sl && !sr && !kl && !ml && !pa && !art && !zn && !od) {
     // A broken or outdated link: say so instead of silently showing the homepage under a dead address.
     if (id && id !== 'home') {
-      history.replaceState(null, '', '#home');
+      history.replaceState(null, '', pathFor('home'));
       setTimeout(() => toast(lang === 'en' ? 'That page no longer exists, so here is the homepage.' : 'Таа страница не постои, ве однесовме на почетната.'), 300);
     }
     id = 'home';
   }
+  // Load the page's own code first if it has some; a newer click in the meantime wins.
+  const lz = EXTRA[id] ? await LAZY.extra() : kb ? await LAZY.boenki() : id === 'humanost' ? await LAZY.humanost() : null;
+  // English texts of interviews and recipes are only fetched for those pages in English.
+  const tr = lang !== 'en' ? {} : art ? (await import('./data/articles-en.js')).ARTS_EN : r ? (await import('./data/recipes-en.js')).REC_EN : {};
+  if (my !== seq) return;
   renderNav(
     art ? 'lugje' : r ? 'zivot' : zn || od ? 'kultura' : um ? ((MORE[um] || EXTRA[um])?.parent || 'kultura') : hr || kb || sl || sr ? 'detsko' : kl || ml || pa ? 'religija' : id,
   );
@@ -70,7 +90,7 @@ export function route() {
     : sl
       ? storiesPage()
       : art
-    ? artPage(art)
+    ? artPage(art, tr)
     : pa
       ? parohii()
       : ml
@@ -80,7 +100,7 @@ export function route() {
           : hr
             ? heroPage(hr)
             : kb
-              ? boenki()
+              ? lz.boenki()
               : id === 'detsko'
                 ? detsko()
                 : od
@@ -88,9 +108,9 @@ export function route() {
                 : zn
                   ? zanPage(id)
                 : um
-                  ? subpage(um)
+                  ? subpage(um, EXTRA[um] && lz.EXTRA[um])
                   : r
-                    ? recipe(r)
+                    ? recipe(r, tr)
                     : id === 'home'
                       ? home()
                       : id === 'organizacija'
@@ -98,7 +118,7 @@ export function route() {
                         : id === 'poddrska'
                         ? support()
                         : id === 'humanost'
-                        ? humanost()
+                        ? lz.humanost()
                         : id === 'lugje'
                         ? lugje()
                         : id === 'ambasada'
@@ -151,11 +171,12 @@ export function route() {
                         ? L(r.t)
                         : L(sec(id))) + ' · Етно Македонија';
   if (lang === 'en') document.title = document.title.replace('Етно Македонија', 'Etno Macedonia');
+  setHead(id);
   drawer(false);
   bind(id);
   if (id === 'zanaeti') bindZan();
-  if (id === 'izrazi') bindSayings();
-  if (id === 'karta') bindKarta();
+  if (id === 'izrazi') lz.bindSayings();
+  if (id === 'karta') lz.bindKarta();
   if (id === 'ora' || od) bindOro();
   // Old words on the sayings page open the dictionary at that word.
   if (EXTRA[id])
@@ -181,7 +202,7 @@ export function route() {
         (f) => (f.onclick = () => f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true')),
       );
   }
-  if (kb) bindBoenki();
+  if (kb) lz.bindBoenki();
   if (sr) bindStory(sr);
   if (sl) bindShelf();
   const sn = document.getElementById('sup-news');
@@ -227,8 +248,10 @@ export function route() {
       drawMonthList();
     });
   }
+  linkify(document);
   window.scrollTo({ top: 0 });
   requestAnimationFrame(reveal);
+  document.dispatchEvent(new Event('em:route'));
   // A link from the regions map can point at one item further down the page.
   if (st.jump) {
     const el = document.getElementById(st.jump);
@@ -311,4 +334,41 @@ export function bind(id) {
 export function setPlay(pb) {
   document.getElementById('radio').classList.toggle('playing', st.playing);
   pb.innerHTML = svg(st.playing ? 'pause' : 'play');
+}
+
+/** Turns #page links inside `root` into real addresses (/kultura, /en/kultura); in-page #anchors stay. */
+export function linkify(root) {
+  root.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (id && isPage(id) && !document.getElementById(id)) a.setAttribute('href', pathFor(id));
+  });
+}
+
+/** Keeps the canonical address, language alternates and description in step with the page shown. */
+function setHead(id) {
+  const origin = 'https://etnomacedonia.com';
+  const set = (sel, make, attr, val) => {
+    let el = document.head.querySelector(sel);
+    if (!el) {
+      el = make();
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, val);
+  };
+  const link = (rel, hl) => () => {
+    const l = document.createElement('link');
+    l.rel = rel;
+    if (hl) l.hreflang = hl;
+    return l;
+  };
+  set('link[rel="canonical"]', link('canonical'), 'href', origin + pathFor(id));
+  set('link[hreflang="mk"]', link('alternate', 'mk'), 'href', origin + pathFor(id, 'mk'));
+  set('link[hreflang="en"]', link('alternate', 'en'), 'href', origin + pathFor(id, 'en'));
+  set('link[hreflang="x-default"]', link('alternate', 'x-default'), 'href', origin + pathFor(id, 'mk'));
+  const og = () => {
+    const m = document.createElement('meta');
+    m.setAttribute('property', 'og:url');
+    return m;
+  };
+  set('meta[property="og:url"]', og, 'content', origin + pathFor(id));
 }

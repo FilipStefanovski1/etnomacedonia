@@ -6,6 +6,70 @@
   "regions": [
     "syd1"
   ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/home",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/vesti",
+      "destination": "/lugje",
+      "permanent": true
+    },
+    {
+      "source": "/en/vesti",
+      "destination": "/en/lugje",
+      "permanent": true
+    },
+    {
+      "source": "/galerija",
+      "destination": "/kultura",
+      "permanent": true
+    },
+    {
+      "source": "/en/galerija",
+      "destination": "/en/kultura",
+      "permanent": true
+    },
+    {
+      "source": "/radio",
+      "destination": "/nastani",
+      "permanent": true
+    },
+    {
+      "source": "/en/radio",
+      "destination": "/en/nastani",
+      "permanent": true
+    },
+    {
+      "source": "/fc",
+      "destination": "/detsko",
+      "permanent": true
+    },
+    {
+      "source": "/en/fc",
+      "destination": "/en/detsko",
+      "permanent": true
+    },
+    {
+      "source": "/umetnost-zanaeti",
+      "destination": "/umetnost",
+      "permanent": true
+    },
+    {
+      "source": "/en/umetnost-zanaeti",
+      "destination": "/en/umetnost",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",

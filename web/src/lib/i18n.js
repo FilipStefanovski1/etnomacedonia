@@ -9,8 +9,9 @@ export function setLang(v) {
   } catch {}
 }
 
+// An /en/… address always opens in English; otherwise the visitor's last choice, then Macedonian.
 try {
-  lang = localStorage.getItem('em-lang') || 'mk';
+  lang = (typeof location !== 'undefined' && /^\/en(\/|$)/.test(location.pathname) && 'en') || localStorage.getItem('em-lang') || 'mk';
 } catch (e) {}
 
 export const t = (k) => T[lang][k] ?? T.mk[k] ?? k;
