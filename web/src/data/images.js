@@ -46,4 +46,5 @@ export const IMG = {
 /** Where to anchor the crop for photos whose subject is off-centre (CSS background-position). */
 export const IMG_POS = {
   mlad_card: '22% 30%',
+  saint: 'center 28%', // a tall icon: keep the face in wide frames
 };
