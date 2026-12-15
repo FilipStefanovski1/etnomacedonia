@@ -38,3 +38,19 @@ export const MOL_CHAPTERS = [
   'Благодарни молитви и молитва за мир',
   'Тропари на поголемите празници',
 ];
+
+/** English names of the same chapters, shown under the Macedonian ones on the English page. */
+export const MOL_CHAPTERS_EN = [
+  'Basic prayers',
+  'Morning prayers',
+  'Prayers for every day',
+  'Before and after work, meals, study and travel',
+  'Evening prayers',
+  'For the living and the departed',
+  'Before and after Holy Communion',
+  'Psalm 50, prayers of repentance and confession',
+  'Akathist to the Most Holy Theotokos',
+  'For various needs',
+  'Prayers of thanksgiving and a prayer for peace',
+  'Troparia of the great feasts',
+];

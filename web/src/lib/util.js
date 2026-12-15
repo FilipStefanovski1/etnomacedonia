@@ -110,3 +110,10 @@ export function toast(msg) {
   clearTimeout(st.toastT);
   st.toastT = setTimeout(() => (el.hidden = true), 3200);
 }
+
+/** Shortens text to about n characters, ending at a whole word with "…" (never mid-word). */
+export const clip = (s, n) => {
+  if (!s || s.length <= n) return s;
+  const cut = s.slice(0, n);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:–—-]+$/, '') + '…';
+};

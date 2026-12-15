@@ -4,7 +4,7 @@ import { CRAFT_MEDIA } from '../data/culture-media.js';
 import { VEZ_PAGE, VEZ_REG, VEZ_SRC } from '../data/vez.js';
 import { ZAN, ZAN_CAT, ZAN_CHK, ZAN_SRC, ZAN_ST, zanPub } from '../data/zanaeti.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
-import { esc, norm } from '../lib/util.js';
+import { clip, esc, norm } from '../lib/util.js';
 import { lk, shareRow, srcLine } from './layout.js';
 
 const en = () => lang === 'en';
@@ -39,7 +39,7 @@ export function zanCard(z) {
       <h3><a href="${href(z)}">${esc(L(z.n))}</a></h3>
       <p class="zan-other" lang="${en() ? 'mk' : 'en'}">${esc(other)}</p>
       <p class="zan-meta">${meta}${z.st ? ` · <span class="zan-st zan-st-${z.st}">${L(ZAN_ST[z.st])}</span>` : ''}</p>
-      ${z.hist ? `<p class="zan-hist">${L(z.hist)}</p>` : ''}
+      ${z.hist ? `<p class="zan-hist">${clip(L(z.hist), 150)}</p>` : ''}
     </div></li>`;
 }
 

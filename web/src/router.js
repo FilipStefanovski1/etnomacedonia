@@ -85,7 +85,7 @@ export async function route() {
   );
   const v = document.getElementById('view');
   resetCredits();
-  v.innerHTML = sr
+  const html = sr
     ? storyPage(sr)
     : sl
       ? storiesPage()
@@ -132,6 +132,8 @@ export async function route() {
                                 : id === 'recnik'
                                   ? recnik()
                                   : generic(sec(id));
+  // Sources in Macedonian keep their titles; English readers are told which Wikipedia they lead to.
+  v.innerHTML = lang === 'en' ? html.replaceAll('>Википедија: ', '>Macedonian Wikipedia: ') : html;
   document.title =
     id === 'home'
       ? 'Етно Македонија'

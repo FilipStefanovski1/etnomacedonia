@@ -855,35 +855,6 @@ a.mz-t:hover::before {
   line-height: 1;
   cursor: pointer;
 }
-#rprint {
-  display: none;
-}
-@media print {
-  body.print-rec > * {
-    display: none !important;
-  }
-  body.print-rec > #rprint {
-    display: block !important;
-    color: var(--ink);
-  }
-  #rprint .recipe {
-    display: block;
-  }
-  #rprint .ing {
-    position: static;
-    border: 0;
-    padding: 0;
-  }
-  #rprint .rp-tools,
-  #rprint .note-en,
-  #rprint .crumb {
-    display: none !important;
-  }
-  #rprint li {
-    opacity: 1 !important;
-    text-decoration: none !important;
-  }
-}
 .art-share {
   display: flex;
   flex-wrap: wrap;

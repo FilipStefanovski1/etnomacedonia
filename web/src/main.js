@@ -110,7 +110,7 @@ document.addEventListener('submit', async (e) => {
         'Almost done: please confirm via the link we sent to your email.',
         'Уште еден чекор: потврдете преку врската што ви ја испративме на е-пошта.',
       ],
-      active: ["You're on the list. The next letter comes at the start of the month.", 'Пријавени сте. Следното писмо стигнува на почетокот на месецот.'],
+      active: ["You're on the list. The next newsletter arrives at the start of the month.", 'Пријавени сте. Следното писмо стигнува на почетокот на месецот.'],
       already: ['This address is already subscribed.', 'Оваа адреса е веќе пријавена.'],
     }[j.status] || ['Thank you!', 'Ви благодариме!'];
     toast(lang === 'en' ? msg[0] : msg[1]);
@@ -254,6 +254,7 @@ loadEvents();
       lb.querySelector('img').src = im.currentSrc || im.src;
       lb.querySelector('img').alt = im.alt;
       lb.querySelector('figcaption').textContent = fc ? fc.textContent : '';
+      lb.querySelector('button').setAttribute('aria-label', lang === 'en' ? 'Close' : 'Затвори');
       lb.classList.add('on');
       document.body.style.overflow = 'hidden';
       return;
@@ -263,32 +264,21 @@ loadEvents();
       li.classList.toggle('done');
       return;
     }
-    if (e.target.closest('[data-rprint]')) {
-      let pr = document.getElementById('rprint');
-      if (pr) pr.remove();
-      pr = document.createElement('div');
-      pr.id = 'rprint';
-      const h = document.querySelector('.rhead'),
-        rc = document.querySelector('.recipe');
-      if (h) pr.appendChild(h.cloneNode(true));
-      if (rc) pr.appendChild(rc.cloneNode(true));
-      pr.insertAdjacentHTML('beforeend', '<p style="margin-top:18px;font-size:12px">etnomacedonia.com</p>');
-      document.body.appendChild(pr);
-      document.body.classList.add('print-rec');
-      const done = () => {
-        document.body.classList.remove('print-rec');
-        pr.remove();
-        window.removeEventListener('afterprint', done);
-      };
-      window.addEventListener('afterprint', done);
-      try {
-        window.print();
-      } catch (err) {
-        done();
-      }
+    const pb = e.target.closest('[data-rprint]');
+    if (pb) {
+      // The print style (styles/print.css) leaves only the page itself: no menu, footer or buttons.
+      // data-rprint="pr" / "ch" narrows the prayer book to the three prayers or the open chapter.
+      document.body.dataset.print = pb.dataset.rprint || '';
+      window.print();
     }
   });
 })();
+
+// Printed pages end with their address, so a printout can be found again.
+window.addEventListener('afterprint', () => delete document.body.dataset.print);
+window.addEventListener('beforeprint', () => {
+  document.getElementById('view').dataset.url = location.host + decodeURIComponent(location.pathname);
+});
 
 // Copy-link buttons in share rows.
 document.addEventListener('click', (e) => {
@@ -302,3 +292,4 @@ document.addEventListener('click', (e) => {
     toast(u);
   }
 });
+

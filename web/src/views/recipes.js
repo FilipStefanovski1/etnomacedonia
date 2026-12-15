@@ -51,7 +51,7 @@ export function recipe(r0, REC_EN = {}) {
   const s = sec('zivot');
   // English mode swaps in the translated text; title, region and photos stay as they are.
   const r = lang === 'en' && REC_EN[r0.id] ? { ...r0, ...REC_EN[r0.id] } : r0;
-  return `<div class="wrap"><div class="rhead">
+  return `<div class="wrap rec-page"><div class="rhead">
     <div class="crumb"><a href="#home">${t('home')}</a> / <a href="#zivot">${L(s)}</a> / ${L(r.t)}</div>
     <div class="region">${L(r.region)}</div><h1>${L(r.t)}</h1>
     <p class="lead">${r.lead}</p><div class="by">${r.steps.length} ${lang === 'en' ? 'steps' : 'чекори'} · ${Math.max(1, Math.round((r.lead + r.serve + r.steps.flat().join(' ') + r.ing.map((g) => g[1].join(' ')).join(' ')).split(/\s+/).length / 200))} ${lang === 'en' ? 'min read' : 'мин читање'}</div><div class="rp-tools"><button type="button" class="rp-btn" data-rprint>⎙ ${lang === 'en' ? 'Print recipe' : 'Печати рецепт'}</button><span class="rp-hint">${lang === 'en' ? 'Tip: tap an ingredient or step to tick it off while you cook.' : 'Совет: допрете состојка или чекор за да го прецртате додека готвите.'}</span></div></div>

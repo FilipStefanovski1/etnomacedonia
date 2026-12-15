@@ -202,10 +202,11 @@ export function kalendar() {
     st.calY = ty < 2026 ? 2026 : ty > 2027 ? 2027 : ty;
     st.calM = ty === st.calY ? new Date(td).getUTCMonth() : 0;
   }
-  return `<div class="wrap"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#religija">${L(s)}</a> / ${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</div>
+  return `<div class="wrap kal-page"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#religija">${L(s)}</a> / ${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</div>
    <h1 style="font-size:clamp(32px,4.2vw,46px)">${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h1>
    <p class="intro" style="max-width:68ch">${lang === 'en' ? 'Great feasts, holy days, memorial Saturdays and fasting periods of the Macedonian Orthodox Church for 2026 and 2027. Dates follow the Julian church calendar, shown in the civil (new-style) calendar.' : 'Големите празници, црвените букви, задушниците и постите на Македонската православна црква за 2026 и 2027 година. Датумите се по Јулијанскиот црковен календар, прикажани по граѓанскиот (новиот) календар.'}</p>
    ${postiChart(td)}
+   <div class="rp-tools"><button type="button" class="rp-btn" data-rprint>⎙ ${lang === 'en' ? 'Print this month' : 'Печати го месецот'}</button><span class="rp-hint">${lang === 'en' ? 'Prints the month shown below, with its feasts and fasts, on one page.' : 'Го печати месецот прикажан подолу, со празниците и постите, на една страница.'}</span></div>
    <div class="kal-wrap"><div><div class="kal" id="kal"></div>
    <div class="kal-legend"><span><i class="lg great"></i>${lang === 'en' ? 'Great feast' : 'Голем празник'}</span><span><i class="lg red"></i>${lang === 'en' ? 'Holy day (red letter)' : 'Црвена буква'}</span><span><i class="lg zad"></i>${lang === 'en' ? 'Memorial Saturday' : 'Задушница'}</span><span><i class="lg fast"></i>${lang === 'en' ? 'Fasting day' : 'Постен ден'}</span>${postiChart(td) ? ['strict', 'oil', 'fish'].map((k) => `<span><i class="lg fast k-${k}"></i>${L(FASTK[k])}</span>`).join('') : ''}</div>
    </div><div id="kal-day"></div></div>

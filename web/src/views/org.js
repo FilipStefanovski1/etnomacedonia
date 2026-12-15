@@ -30,7 +30,7 @@ export function about() {
     ['#zivot', 'c_food', X('Кујна', 'Kitchen'), X('Регионални рецепти на шеф Бобан Билбиловски.', 'Regional recipes by chef Boban Bilbilovski.')],
     ['#religija', 'c_church', X('Вера', 'Faith'), X('Црковен календар, молитвеник и парохиите во Австралија.', 'Church calendar, prayer book and the parishes in Australia.')],
     ['#recnik', 'c_dict', X('Речник', 'Dictionary'), X('Македонско-англиски речник со изговор.', 'A Macedonian–English dictionary with pronunciation.')],
-    ['#detsko', 'c_kids', X('Детско катче', "Kids' corner"), X('Херои, приказни со пасош, азбука и боенки.', 'Heroes, stories with a passport, the alphabet and colouring pages.')],
+    ['#detsko', 'c_kids', X('Детско катче', 'Kids’ Corner'), X('Херои, приказни со пасош, азбука и боенки.', 'Heroes, stories with a passport, the alphabet and colouring pages.')],
   ];
   const pillars = [
     ['#kultura', 'brush', X('Култура', 'Culture'), X('Ги чуваме носиите, ората, занаетите и обичаите од секој крај.', 'We keep the costumes, dances, crafts and customs of every region.')],
@@ -143,8 +143,8 @@ export function support() {
       )
       .join('')}
       <div class="way"><span class="itile">${svg('swap')}</span><h2>${X('Пренесете понатаму', 'Spread the word')}</h2>
-        <p>${X('Испратете го сајтот на роднини и пријатели, или пријавете се на месечното писмо.', 'Send the site to family and friends, or sign up for the monthly letter.')}</p>
-        <div class="way-share"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent('Etno Macedonia: ' + location.origin)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin)}" target="_blank" rel="noopener">Facebook</a><button type="button" class="btn ghost" id="sup-news">${X('Месечно писмо', 'Monthly letter')}</button></div></div>
+        <p>${X('Испратете го сајтот на роднини и пријатели, или пријавете се на месечното писмо.', 'Send the site to family and friends, or sign up for the monthly newsletter.')}</p>
+        <div class="way-share"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent('Etno Macedonia: ' + location.origin)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin)}" target="_blank" rel="noopener">Facebook</a><button type="button" class="btn ghost" id="sup-news">${X('Месечно писмо', 'Monthly newsletter')}</button></div></div>
     </div>
     <div style="height:30px"></div></div>`;
 }

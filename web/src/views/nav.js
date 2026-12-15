@@ -75,7 +75,7 @@ const SPACES = [
     links: [
       ['#recnik', 'abc', X('Речник', 'Dictionary'), X('Македонски и англиски, со изговор', 'Macedonian and English, with sound')],
       ['#izrazi', 'book', X('Изрази и стари зборови', 'Sayings and old words'), X('Поговорки и зборовите на бабите', 'Proverbs and the words of our grandparents')],
-      ['#detsko', 'heart', X('Детско катче', "Kids' corner"), X('Херои, приказни и картички', 'Heroes, stories and cards')],
+      ['#detsko', 'heart', X('Детско катче', 'Kids’ Corner'), X('Херои, приказни и картички', 'Heroes, stories and cards')],
       ['#prikazni', 'book', X('Приказни за деца', "Children's stories"), X('Читај, учи зборови, собирај печати', 'Read, learn words, collect stamps')],
       ['#boenki', 'brush', X('Боенки', 'Colouring pages'), X('За печатење или боење на екран', 'Print them or colour on screen')],
     ],

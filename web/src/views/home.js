@@ -8,7 +8,7 @@ import { IMG } from '../data/images.js';
 import { HEROES } from '../data/kids.js';
 import { REC } from '../data/recipes.js';
 import { L, lang, t } from '../lib/i18n.js';
-import { bg, esc, svg } from '../lib/util.js';
+import { bg, clip, esc, svg } from '../lib/util.js';
 import { DAY, dayRows, fastOf, homeFeastLine, shortFeast, todayUTC } from './calendar.js';
 import { wotd } from './dictionary.js';
 import { evMon, evNext, evT, LS } from './events.js';
@@ -61,11 +61,6 @@ function greeting(en) {
 
 const monthName = (m) => monthLc(m);
 /** Shorten at a whole word and end with an ellipsis, never mid-word. */
-const clip = (s, n) => {
-  if (!s || s.length <= n) return s;
-  const cut = s.slice(0, n);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:–—-]+$/, '') + '…';
-};
 
 function todayHead(en) {
   const td = todayUTC(),
@@ -75,7 +70,7 @@ function todayHead(en) {
     main = fs.find((f) => f.lvl === 'great' || f.lvl === 'red') || fs.find((f) => f.lvl === 'saint' || f.lvl === 'zad'),
     fast = fastOf(td);
   const date = `${DOW[en ? 'en' : 'mk'][d.getUTCDay()]}, ${d.getUTCDate()} ${monthName(d.getUTCMonth())} ${d.getUTCFullYear()}`;
-  const church = `${en ? 'Church calendar' : 'Црковен календар'}: ${jul.getUTCDate()} ${monthName(jul.getUTCMonth())}`;
+  const church = `${en ? 'Old (Julian) church calendar' : 'Црковен календар'}: ${jul.getUTCDate()} ${monthName(jul.getUTCMonth())}`;
   const chips = [
     main ? `<a class="tchip feast" href="#kalendar">${svg('church')}${esc(shortFeast(L(main)))}</a>` : '',
     `<a class="tchip ${fast === 'fast' ? 'fast' : ''}" href="#kalendar">${svg('cal')}${en ? 'Today: ' : 'Денес: '}${L(FASTL[fast] || FASTL.free)}</a>`,
@@ -84,7 +79,7 @@ function todayHead(en) {
     ['#recnik', 'abc', en ? 'Dictionary' : 'Речник'],
     ['#zivot', 'pot', en ? 'Recipes' : 'Рецепти'],
     ['#nastani', 'people', en ? 'Events' : 'Настани'],
-    ['#detsko', 'heart', en ? "Kids' corner" : 'Детско катче'],
+    ['#detsko', 'heart', en ? 'Kids’ Corner' : 'Детско катче'],
   ];
   return `<section class="today-head">
     <figure class="th-ph"><img src="${IMG.h_kaneo_full}" alt="${en ? 'The church of St John at Kaneo above Lake Ohrid' : 'Црквата Св. Јован Канео над Охридското Езеро'}" fetchpriority="high"><figcaption>${en ? 'St John at Kaneo, Ohrid' : 'Св. Јован Канео, Охрид'}<span>${en ? 'Photo: kallerna, CC BY-SA 4.0' : 'Фото: Калерна, CC BY-SA 4.0'}</span></figcaption></figure>

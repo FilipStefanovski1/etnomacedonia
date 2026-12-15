@@ -1,0 +1,332 @@
+/* Printing. Any page prints as just its content: no menu, search, newsletter, footer, share
+   buttons or "more" lists. Recipes, the church calendar (one month) and the prayers are laid out
+   to fit on paper; recipes and a calendar month aim for a single A4 page.
+   Loaded last, so it wins over the screen styles. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm 13mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  /* Everything around the page itself. */
+  #appbar,
+  #mega,
+  #scrim,
+  #gs,
+  #drawer,
+  .news,
+  #foot,
+  #rprog,
+  #lbx,
+  .crumb,
+  .divorn,
+  .rp-tools,
+  .art-share,
+  .share,
+  .shead:has(+ .rgrid),
+  .rgrid,
+  .srcl,
+  video,
+  iframe {
+    display: none !important;
+  }
+
+  /* Blocks that ease in on scroll must be visible on paper. */
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #view {
+    padding: 0;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--wine-ink);
+    break-after: avoid;
+  }
+  h1 {
+    font-size: 20pt;
+    margin: 0 0 3mm;
+  }
+  li,
+  figure,
+  blockquote {
+    break-inside: avoid;
+  }
+  img {
+    filter: none !important;
+  }
+
+  /* The page's address at the end, so a printout can be found again. */
+  #view[data-url]::after {
+    content: attr(data-url);
+    display: block;
+    margin-top: 6mm;
+    padding-top: 2mm;
+    border-top: 0.5pt solid #bbb;
+    font: 8.5pt var(--ui);
+    color: #555;
+  }
+
+  /* ---------- Recipes: one page, photo beside the title, ingredients beside the method ---------- */
+  .rec-page {
+    position: relative;
+  }
+  .rec-page .rhead {
+    padding: 0 50mm 0 0;
+    margin: 0 0 2mm;
+    min-height: 30mm;
+  }
+  .rec-page .rhead h1 {
+    font-size: 18pt;
+    line-height: 1.15;
+    margin: 0.5mm 0 1.5mm;
+  }
+  .rec-page .lead {
+    font-size: 10pt;
+    margin: 0 0 1.5mm;
+  }
+  .rec-page .by {
+    font-size: 8.5pt;
+  }
+  .rec-page .rfig {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48mm;
+    margin: 0;
+  }
+  .rec-page .rfig img {
+    width: 100%;
+    height: 30mm;
+    object-fit: cover;
+    border-radius: 2mm;
+  }
+  .rec-page .rfig figcaption {
+    font-size: 6.5pt;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .rec-page .recipe {
+    display: grid !important;
+    grid-template-columns: 33% 1fr;
+    gap: 7mm;
+    margin-top: 2mm;
+  }
+  .rec-page .ing {
+    position: static !important;
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .rec-page .recipe h2 {
+    font-size: 12pt;
+    margin: 0 0 1.5mm;
+  }
+  .rec-page .recipe h3 {
+    font-size: 9.5pt;
+    margin: 2.5mm 0 0.5mm;
+  }
+  .rec-page .ing li,
+  .rec-page .steps li {
+    opacity: 1 !important;
+    text-decoration: none !important;
+  }
+  .rec-page .ing li {
+    padding: 0.8mm 0 0.8mm 4mm;
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+  .rec-page .ing li::before {
+    left: 0.5mm;
+    top: 2.1mm;
+    width: 1.6mm;
+    height: 1.6mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .rec-page .steps ol {
+    gap: 1.6mm;
+  }
+  .rec-page .steps li {
+    grid-template-columns: 6mm minmax(0, 1fr);
+    gap: 2.5mm;
+  }
+  .rec-page .steps li::before {
+    width: 5.5mm;
+    height: 5.5mm;
+    font-size: 8pt;
+    border-width: 0.8pt;
+  }
+  .rec-page .steps b {
+    font-size: 10pt;
+    margin: 0;
+  }
+  .rec-page .steps p {
+    font-size: 9.5pt;
+    line-height: 1.3;
+    max-width: none;
+  }
+  .rec-page .serve {
+    margin-top: 2.5mm;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .rec-page .serve h2 {
+    font-size: 10.5pt;
+  }
+  .rec-page .serve p,
+  .rec-page .sign {
+    font-size: 9pt;
+    margin: 0.5mm 0 0;
+  }
+
+  /* ---------- Church calendar: the month shown, with its feasts ---------- */
+  .kal-page > .intro,
+  .kal-page .posti,
+  .kal-page #kal-day,
+  .kal-page #kal-note,
+  .kal-page .kal-h button {
+    display: none !important;
+  }
+  .kal-page h1 {
+    font-size: 16pt;
+  }
+  .kal-page .kal-wrap {
+    display: block;
+    margin: 0;
+  }
+  .kal-page .kal {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .kal-page .kd {
+    min-height: 19mm;
+    padding: 1mm 1.2mm;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .kal-page .kd .kf {
+    -webkit-line-clamp: 4;
+  }
+  .kal-page .kal-legend {
+    font-size: 8.5pt;
+    margin-top: 2mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .kal-page .kal-list {
+    margin-top: 4mm;
+    columns: 2;
+    column-gap: 8mm;
+  }
+  .kal-page .kl-h {
+    column-span: all;
+    font-size: 12pt;
+    margin: 0 0 2mm;
+  }
+  .kal-page .kl-row {
+    break-inside: avoid;
+    padding: 1mm 0;
+    font-size: 9.5pt;
+    background: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* ---------- Prayers: the text only ---------- */
+  .mol-page .mol-toc,
+  .mol-page .mb-toc-w,
+  .mol-page .mb-nav,
+  .mol-page details > summary {
+    display: none !important;
+  }
+  .mol-page > .intro {
+    font-size: 10pt;
+  }
+  .mol-page .prayer {
+    break-inside: avoid;
+    margin: 0 0 5mm;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .mol-page .prayer h2 {
+    font-size: 13pt;
+  }
+  .mol-page .pr-mk,
+  .mol-page .pr-en,
+  .mol-page .mb-read p {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .mol-page .mb-read {
+    border: 0;
+    padding: 0;
+    margin-top: 4mm;
+    background: none;
+    box-shadow: none;
+  }
+  .mol-page .mb-read h3 {
+    break-after: avoid;
+  }
+  .mol-page .mb-read p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* "Print the three prayers": leave out the prayer book. */
+  body[data-print='pr'] .mol-page :is(.mb-shead, .mb-lead, .mb-toc-w, #molbook) {
+    display: none !important;
+  }
+  /* "Print this chapter": only the open chapter, in two columns to save paper. */
+  body[data-print='ch'] .mol-page :is(.prayer, .mol-toc, .mb-shead, .mb-lead, h1, .intro) {
+    display: none !important;
+  }
+  body[data-print='ch'] .mol-page .mb-read {
+    margin: 0;
+    columns: 2;
+    column-gap: 8mm;
+  }
+  body[data-print='ch'] .mol-page .mb-ct {
+    column-span: all;
+    font-size: 16pt;
+    margin: 0 0 3mm;
+  }
+  body[data-print='ch'] .mol-page .mb-read h3 {
+    font-size: 11pt;
+    margin: 3mm 0 1mm;
+  }
+  body[data-print='ch'] .mol-page .mb-read p {
+    font-size: 10pt;
+    line-height: 1.4;
+    margin: 0 0 1.5mm;
+    max-width: none;
+  }
+
+  /* Today's ring belongs on screen, not on a printed month. */
+  .kal-page .kd.today,
+  .kal-page .kd.sel {
+    outline: 0;
+    box-shadow: none;
+  }
+}

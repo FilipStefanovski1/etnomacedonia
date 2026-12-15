@@ -1,4 +1,4 @@
-import { MOL_CHAPTERS, PRAYERS } from '../data/prayers.js';
+import { MOL_CHAPTERS, MOL_CHAPTERS_EN, PRAYERS } from '../data/prayers.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
 import { esc, svg } from '../lib/util.js';
 import { lk, srcLine } from './layout.js';
@@ -45,7 +45,8 @@ function chapterHtml(n) {
   const prev = c.n > 1 ? MOL_CHAPTERS[c.n - 2] : null;
   const next = c.n < N ? MOL_CHAPTERS[c.n] : null;
   const en = lang === 'en';
-  return `<h2 class="mb-ct" tabindex="-1"><span>${c.n}.</span> ${esc(c.t)}</h2>${c.b.map(block).join('')}
+  return `<h2 class="mb-ct" tabindex="-1"><span>${c.n}.</span> ${esc(c.t)}</h2>
+    <div class="rp-tools" lang="${en ? 'en' : 'mk'}"><button type="button" class="rp-btn" data-rprint="ch">⎙ ${en ? 'Print this chapter' : 'Печати го поглавјето'}</button></div>${c.b.map(block).join('')}
     <nav class="mb-nav" aria-label="${en ? 'Chapters' : 'Поглавја'}">${
       prev
         ? `<button type="button" class="mb-btn" data-ch="${c.n - 1}"><span class="mb-dir">${en ? 'Previous' : 'Претходно'}</span>${esc(prev)}</button>`
@@ -74,7 +75,8 @@ function showChapter(n, move) {
 function bookHtml() {
   const en = lang === 'en';
   return `<nav class="mb-toc-w" aria-label="${en ? 'Contents' : 'Содржина'}" lang="mk"><ol class="mb-toc">${MOL_CHAPTERS.map(
-    (c, i) => `<li><a href="#molitvenik" data-ch="${i + 1}"><b>${i + 1}.</b> ${esc(c)}</a></li>`,
+    (c, i) =>
+      `<li><a href="#molitvenik" data-ch="${i + 1}"><b>${i + 1}.</b> <span>${esc(c)}${en ? `<span class="mb-toc-en" lang="en">${MOL_CHAPTERS_EN[i]}</span>` : ''}</span></a></li>`,
   ).join('')}</ol></nav>
     <section id="molbook" class="mb-read" lang="mk" aria-live="polite"><p class="mb-wait">${en ? 'Loading…' : 'Се вчитува…'}</p></section>`;
 }
@@ -85,7 +87,8 @@ function head() {
   return `<div class="crumb"><a href="#home">${t('home')}</a> / <a href="#religija">${L(s)}</a> / ${en ? 'Prayer book' : 'Молитвеник'}</div>
     <h1>${en ? 'Prayer book' : 'Молитвеник'}</h1>
     <p class="intro">${en ? 'Everyday Orthodox prayers in Macedonian, with an English translation.' : 'Молитвеник на македонски јазик во 12 поглавја: од основните и утринските молитви до акатистот и тропарите на празниците.'}</p>
-    <div class="divorn">${svg('orn')}</div>`;
+    <div class="divorn">${svg('orn')}</div>
+    ${en ? `<div class="rp-tools"><button type="button" class="rp-btn" data-rprint="pr">⎙ Print the three prayers</button><span class="rp-hint">Fits on one page. Each chapter of the full prayer book has its own print button.</span></div>` : ''}`;
 }
 
 const sources = () => srcLine([lk('https://preminportal.mk/polezno-i-potrebno/309-molitvenik', 'Молитвеник (preminportal.mk)')]);

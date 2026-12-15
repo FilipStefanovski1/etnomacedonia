@@ -30,6 +30,7 @@
   border-radius: var(--r-sm);
 }
 .mb-toc a b { font: 500 var(--fs-2)/1.6 var(--ui); color: var(--gold-ink); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.mb-toc-en { display: block; font: var(--fs-2)/1.4 var(--body); color: var(--muted); }
 .mb-toc a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
 .mb-toc a[aria-current='true'] { background: var(--sand); }
 
