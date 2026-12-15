@@ -28,6 +28,7 @@ export function applyLang() {
   document.querySelectorAll('[data-al-en]').forEach((el) => {
     el.dataset.alMk ??= el.getAttribute('aria-label');
     el.setAttribute('aria-label', lang === 'en' ? el.dataset.alEn : el.dataset.alMk);
+    if (el.hasAttribute('title')) el.title = el.getAttribute('aria-label');
   });
   document.querySelectorAll('[data-tx-en]').forEach((el) => {
     el.dataset.txMk ??= el.textContent;

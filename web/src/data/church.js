@@ -32,6 +32,7 @@ export const FIXED = [
   ['02-27', 'Св. Кирил Филозоф', 'St Cyril the Philosopher', 'saint', 'kiril'],
   ['04-19', 'Упокоение на Св. Методиј', 'Repose of St Methodius', 'saint', 'kiril'],
   ['04-30', 'Св. свештеномаченик Кипријан Слепченски', 'St Cyprian of Slepče', 'saint'],
+  ['06-03', 'Св. цар Константин и царица Елена', 'Sts Constantine and Helen', 'saint'],
   [
     '07-03',
     'Пренесување на моштите на Св. Наум Охридски',

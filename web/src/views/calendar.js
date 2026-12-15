@@ -1,7 +1,9 @@
 import { FAST_FROM, FAST_KIND, FAST_TO, FASTK, FASTL, FEAST_INFO, FIXED, KDOW, KMON, MOVABLE, SUNNAMES } from '../data/church.js';
 // Macedonian writes month names in lower case mid-sentence; English keeps the capital.
 const monthLc = (m) => (lang === 'en' ? KMON.en[m] : KMON.mk[m].toLowerCase());
+import { ALL_SAINTS, NAMEDAYS } from '../data/namedays.js';
 import { L, lang, sec, t } from '../lib/i18n.js';
+import { esc } from '../lib/util.js';
 import { st } from '../state.js';
 import { lk, srcLine } from './layout.js';
 
@@ -205,6 +207,7 @@ export function kalendar() {
   return `<div class="wrap kal-page"><div class="crumb" style="margin-top:24px"><a href="#home">${t('home')}</a> / <a href="#religija">${L(s)}</a> / ${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</div>
    <h1 style="font-size:clamp(32px,4.2vw,46px)">${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h1>
    <p class="intro" style="max-width:68ch">${lang === 'en' ? 'Great feasts, holy days, memorial Saturdays and fasting periods of the Macedonian Orthodox Church for 2026 and 2027. Dates follow the Julian church calendar, shown in the civil (new-style) calendar.' : 'Големите празници, црвените букви, задушниците и постите на Македонската православна црква за 2026 и 2027 година. Датумите се по Јулијанскиот црковен календар, прикажани по граѓанскиот (новиот) календар.'}</p>
+   ${nameDayBox()}
    ${postiChart(td)}
    <div class="rp-tools"><button type="button" class="rp-btn" data-rprint>⎙ ${lang === 'en' ? 'Print this month' : 'Печати го месецот'}</button><span class="rp-hint">${lang === 'en' ? 'Prints the month shown below, with its feasts and fasts, on one page.' : 'Го печати месецот прикажан подолу, со празниците и постите, на една страница.'}</span></div>
    <div class="kal-wrap"><div><div class="kal" id="kal"></div>
@@ -384,4 +387,95 @@ export function homeFeastLine() {
   return n
     ? `${lang === 'en' ? 'Next feast' : 'Следен празник'}: ${shortFeast(L(n.f))}, ${fmtDate(n.t)}`
     : '';
+}
+
+// ---------- Name days (имендени) ----------
+const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ѓ: 'g', е: 'e', ж: 'z', з: 'z', ѕ: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'l', м: 'm', н: 'n', њ: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ќ: 'k', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'c', џ: 'd', ш: 's' };
+// One spelling for Cyrillic, Latin with or without diacritics, and digraphs: "Ѓорѓи", "Gjorgji" and "Đorđi" all become "gorgi".
+const fold = (s) =>
+  s
+    .toLowerCase()
+    .trim()
+    .replace(/[а-џ]/g, (c) => CYR[c] ?? c)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'g')
+    .replace(/(g|k|d)j/g, '$1')
+    .replace(/(s|c|z)h/g, '$1')
+    .replace(/dz/g, 'z')
+    .replace(/[^a-z]/g, '');
+const ND = NAMEDAYS.flatMap((e) => [...e.mk.map((n) => ({ n, k: fold(n), e })), ...e.en.map((n) => ({ n, k: fold(n), e, en: true }))]);
+
+// Next date (UTC ms) on or after `from` for a fixed 'MM-DD' or an Easter offset.
+function nextOf(d, from) {
+  const y0 = new Date(from).getUTCFullYear();
+  for (const y of [y0, y0 + 1]) {
+    const tt = typeof d === 'number' ? pascha(y) + d * DAY : Date.UTC(y, +d.slice(0, 2) - 1, +d.slice(3));
+    if (tt >= from) return tt;
+  }
+}
+function feastName(d) {
+  const f = typeof d === 'number' ? MOVABLE.find((m) => m[0] === d) : FIXED.find((x) => x[0] === d);
+  return f ? (lang === 'en' ? f[2] : f[1]) : '';
+}
+const longDate = (tt) => {
+  const dt = new Date(tt);
+  const wd = dt.toLocaleDateString(lang === 'en' ? 'en-AU' : 'mk', { weekday: 'long', timeZone: 'UTC' });
+  return `${wd[0].toUpperCase() + wd.slice(1)}, ${dt.getUTCDate()} ${monthLc(dt.getUTCMonth())} ${dt.getUTCFullYear()}`;
+};
+
+function nameDayBox() {
+  const en = lang === 'en';
+  return `<section class="nd" id="imendeni" aria-labelledby="nd-h">
+    <div class="nd-copy"><h2 id="nd-h">${en ? 'When is my name day?' : 'Кога ми е имен ден?'}</h2>
+    <p>${en ? 'Type a name in Macedonian or English, like Nikola, Elena or George.' : 'Напишете име на македонски или англиски, на пример Никола, Елена или George.'}</p></div>
+    <div class="nd-form"><label class="vh" for="nd-q">${en ? 'Name' : 'Име'}</label>
+    <input id="nd-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="${en ? 'Your name' : 'Вашето име'}" lang="${en ? 'en' : 'mk'}">
+    <div class="nd-out" id="nd-out" aria-live="polite"></div></div>
+  </section>`;
+}
+
+function nameDayResult(q) {
+  const en = lang === 'en',
+    k = fold(q);
+  if (k.length < 2) return '';
+  const td = todayUTC();
+  const hits = ND.filter((x) => x.k === k);
+  const pool = hits.length ? hits : ND.filter((x) => x.k.startsWith(k) && k.length >= 3);
+  const seen = new Set(),
+    list = pool.filter((x) => !seen.has(x.e) && seen.add(x.e)).slice(0, 3);
+  if (!list.length) {
+    const as = nextOf(ALL_SAINTS, td);
+    return `<p class="nd-none">${
+      en
+        ? `We don’t have “${esc(q.trim())}” in our list yet. By custom, people whose name has no saint of its own celebrate on <b>All Saints’ Sunday</b>: ${longDate(as)}.`
+        : `Името „${esc(q.trim())}“ сè уште го немаме во списокот. Според обичајот, оние чие име нема свој светител слават на <b>Недела на сите светии</b>: ${longDate(as)}.`
+    }</p>`;
+  }
+  return list
+    .map((x) => {
+      const tt = nextOf(x.e.d, td),
+        days = Math.round((tt - td) / DAY),
+        when =
+          days === 0
+            ? en ? 'Today! Happy name day! <span lang="mk">Честит имен ден!</span>' : 'Денес! Честит имен ден!'
+            : days === 1 ? (en ? 'Tomorrow' : 'Утре')
+            : en ? `In ${days} days` : `За ${days} дена`;
+      return `<div class="nd-hit${days === 0 ? ' today' : ''}"><div class="nd-date"><b>${new Date(tt).getUTCDate()}</b><span>${L(KMON)[new Date(tt).getUTCMonth()].slice(0, 3)}</span></div>
+        <div><p class="nd-name" lang="${x.en ? 'en' : 'mk'}">${esc(x.n)}</p>
+        <p class="nd-feast">${esc(feastName(x.e.d))}</p>
+        <p class="nd-when">${longDate(tt)} · <b>${when}</b></p></div></div>`;
+    })
+    .join('');
+}
+
+export function wireNameDay() {
+  const q = document.getElementById('nd-q'),
+    out = document.getElementById('nd-out');
+  if (!q || !out) return;
+  let tm;
+  q.oninput = () => {
+    clearTimeout(tm);
+    tm = setTimeout(() => (out.innerHTML = nameDayResult(q.value)), 120);
+  };
 }

@@ -10,7 +10,7 @@ import { svg, toast } from './lib/util.js';
 import { reveal } from './lib/motion.js';
 import { st } from './state.js';
 import { currentId, pathFor } from './lib/paths.js';
-import { drawDay, drawKal, drawMonthList, kalendar, todayUTC, wirePosti } from './views/calendar.js';
+import { drawDay, drawKal, drawMonthList, kalendar, todayUTC, wireNameDay, wirePosti } from './views/calendar.js';
 import { bindDict, recnik } from './views/dictionary.js';
 import { ambasada } from './views/embassy.js';
 import { bindEv, nastani } from './views/events.js';
@@ -244,6 +244,7 @@ export async function route() {
     drawKal();
     drawDay();
     drawMonthList();
+    wireNameDay();
     wirePosti(() => {
       drawKal();
       drawDay();

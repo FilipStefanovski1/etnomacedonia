@@ -840,3 +840,108 @@ button.pt:focus-visible {
   font-style: italic;
   color: var(--muted);
 }
+
+/* Name-day finder on the church calendar page. */
+.nd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px 32px;
+  align-items: start;
+  margin: 24px 0 8px;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.nd h2 {
+  margin: 0 0 4px;
+  font-size: var(--fs-5);
+  color: var(--wine-ink);
+}
+.nd-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+}
+.nd-form input {
+  width: 100%;
+  font: inherit;
+  font-size: var(--fs-4);
+  padding: 12px 16px;
+  border: 1.5px solid var(--gold-soft);
+  border-radius: var(--r);
+  background: var(--white);
+  color: var(--ink);
+}
+.nd-form input:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wine) 12%, transparent);
+}
+.nd-out:not(:empty) {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.nd-hit {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.nd-hit.today {
+  border-color: var(--gold);
+  background: var(--sand);
+}
+.nd-date {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  color: var(--wine);
+}
+.nd-date b {
+  font: 700 28px/1 var(--display);
+}
+.nd-date span {
+  margin-top: 4px;
+  font-size: var(--fs-1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.nd-hit p {
+  margin: 0;
+}
+.nd-name {
+  font: 700 var(--fs-4) / 1.2 var(--display);
+  color: var(--wine-ink);
+}
+.nd-feast,
+.nd-when {
+  font-size: var(--fs-2);
+}
+.nd-when {
+  color: var(--muted);
+}
+.nd-when b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nd-none {
+  margin: 0;
+  font-size: var(--fs-2);
+}
+@media (max-width: 720px) {
+  .nd {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
+@media print {
+  .nd {
+    display: none !important;
+  }
+}

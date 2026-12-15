@@ -197,6 +197,38 @@ kbd {
   text-align: left;
 }
 
+/* Larger-text toggle: a small and a big A. Pressed = larger text is on. */
+.ab-text {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+  color: var(--wine);
+  cursor: pointer;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.ab-text span {
+  font: 600 13px/1 var(--display);
+  letter-spacing: 0.02em;
+}
+.ab-text b {
+  font-size: 19px;
+  font-weight: 700;
+}
+.ab-text:hover {
+  border-color: var(--gold-soft);
+}
+.ab-text[aria-pressed='true'] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--white);
+}
+
 .ab-lang {
   display: flex;
   padding: 4px;
@@ -905,4 +937,45 @@ body.sheet-on {
 /* the palette itself is the focus context; no ring around its own field */
 .pal-bar input:focus-visible {
   outline: none;
+}
+
+/* Narrow phones: five header controls must fit beside the logo. */
+@media (max-width: 420px) {
+  .ab-in {
+    gap: 8px;
+  }
+  .ab-tools {
+    gap: 4px;
+  }
+  .ab-search,
+  .ab-text,
+  .ab-menu {
+    width: 36px;
+    height: 36px;
+  }
+  .ab-lang {
+    padding: 3px;
+  }
+  .ab-lang button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 370px) {
+  .ab-in {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+
+/* Larger text: scales the page itself, not the header, so the layout reflows like browser zoom. */
+html.big :is(#view, .news, #foot) {
+  zoom: 1.2;
+}
+@media print {
+  html.big #view {
+    zoom: 1;
+  }
 }

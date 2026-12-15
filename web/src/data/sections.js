@@ -176,6 +176,10 @@ export const S = [
         n: { mk: 'Ангел Стиновски-Бојс', en: 'Angel Stinovski-Boys' },
         r: { mk: 'Фотограф', en: 'Photographer' },
       },
+      {
+        n: { mk: 'Филип Стефановски', en: 'Filip Stefanovski' },
+        r: { mk: 'Соработник', en: 'Contributor' },
+      },
     ],
   },
   {

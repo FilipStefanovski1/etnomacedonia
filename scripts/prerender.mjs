@@ -142,6 +142,7 @@ for (const id of ids) {
       p = p.replace(/data-i18n-ph="([a-zA-Z]+)" placeholder="[^"]*"/g, (mm, k) => `data-i18n-ph="${k}" placeholder="${esc(t(k))}"`);
       // English labels, keeping the Macedonian ones where the language switch looks for them.
       p = p.replace(/aria-label="([^"]*)" data-al-en="([^"]*)"/g, (mm, mk, v) => `aria-label="${v}" data-al-mk="${mk}" data-al-en="${v}"`);
+      p = p.replace(/data-al-en="([^"]*)" title="[^"]*"/g, (mm, v) => `data-al-en="${v}" title="${v}"`);
       p = p.replace(/data-tx-en="([^"]*)">([^<]*)</g, (mm, v, mk) => `data-tx-mk="${mk}" data-tx-en="${v}">${v}<`);
       p = p.replace('id="lang-mk" type="button" aria-pressed="true"', 'id="lang-mk" type="button" aria-pressed="false"');
       p = p.replace('id="lang-en" type="button" aria-pressed="false"', 'id="lang-en" type="button" aria-pressed="true"');

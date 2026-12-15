@@ -32,6 +32,19 @@ document.getElementById('lang-en').onclick = () => {
   route();
 };
 
+// Larger text: one tap makes the page text bigger and the choice is remembered.
+const textBtn = document.getElementById('btn-text');
+const syncText = () => textBtn.setAttribute('aria-pressed', String(document.documentElement.classList.contains('big')));
+syncText();
+textBtn.onclick = () => {
+  const big = document.documentElement.classList.toggle('big');
+  try {
+    localStorage.setItem('em-text', big ? 'big' : '');
+  } catch (e) {}
+  syncText();
+  toast(big ? (lang === 'en' ? 'Larger text is on' : 'Поголем текст е вклучен') : lang === 'en' ? 'Normal text size' : 'Нормална големина на текстот');
+};
+
 bindNav();
 bindSearchKeys();
 
