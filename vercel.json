@@ -68,6 +68,26 @@
       "source": "/en/umetnost-zanaeti",
       "destination": "/en/umetnost",
       "permanent": true
+    },
+    {
+      "source": "/recept-hachapuri",
+      "destination": "/zivot",
+      "permanent": true
+    },
+    {
+      "source": "/en/recept-hachapuri",
+      "destination": "/en/zivot",
+      "permanent": true
+    },
+    {
+      "source": "/recept-mus-avokado",
+      "destination": "/zivot",
+      "permanent": true
+    },
+    {
+      "source": "/en/recept-mus-avokado",
+      "destination": "/en/zivot",
+      "permanent": true
     }
   ],
   "rewrites": [

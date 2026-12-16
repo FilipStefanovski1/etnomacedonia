@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { db, now } from '../db.js';
 import { config } from '../config.js';
 import { sendMail, notifyEditors, mailEnabled } from '../lib/mail.js';
-import { calendar } from '../lib/ics.js';
+import { calendar, churchCalendar } from '../lib/ics.js';
 import { field, isEmail, langOf, ok, fail, isBot, rateLimit, escapeHtml } from '../lib/http.js';
 import { EV_CATS, EV_ST } from '../../web/src/data/events.js';
 import { checkAll } from '../lib/watch.js';
@@ -235,6 +235,13 @@ api.get('/calendar.ics', async (c) => {
   c.header('Content-Type', 'text/calendar; charset=utf-8');
   c.header('Cache-Control', 'public, max-age=900');
   return c.body(calendar(await approved(), config.siteUrl));
+});
+
+// The church calendar to subscribe to: /api/church.ics (Macedonian) or /api/church.ics?lang=en.
+api.get('/church.ics', (c) => {
+  c.header('Content-Type', 'text/calendar; charset=utf-8');
+  c.header('Cache-Control', 'public, max-age=86400');
+  return c.body(churchCalendar(c.req.query('lang') === 'en' ? 'en' : 'mk', config.siteUrl));
 });
 
 api.get('/events/:file', async (c) => {

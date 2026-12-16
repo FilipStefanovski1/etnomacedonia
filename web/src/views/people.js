@@ -82,13 +82,13 @@ export function artPage(m, ARTS_EN = {}) {
       const key = k[0] === 'h' ? 'h:' + k[1] : k[0] === 'q' ? 'q:' + k[1] : k[0] === 'rh' ? 'rh:' + k[1] : '';
       const pq = (a.pulls || [])
         .filter((x) => key && (key === x.before || (x.before.startsWith('h:') && key.startsWith(x.before))))
-        .map((x) => `<blockquote class="art-pull"><p>${x.q}</p><cite>${lang === 'en' ? m.nameEn : a.pullBy}</cite></blockquote>`)
+        .map((x) => `<blockquote class="art-pull${x.long ? ' long' : ''}"><p>${x.q}</p><cite>${lang === 'en' ? m.nameEn : a.pullBy}</cite></blockquote>`)
         .join('');
-      if (b[0] === 'h') return pq + `<h2 class="art-h${b[1] === b[1].toUpperCase() ? ' caps' : ''}">${b[1]}</h2>`;
       const fg = (a.figs || []).filter((x) => key && key === x.before);
       const fh = fg.length
         ? `<div class="art-figs n${fg.length}">${fg.map((x) => `<figure class="art-fig${x.wide ? ' wide' : ''}"><img src="${IMG[x.img]}" alt="${L(x.cap)}" loading="lazy"><figcaption>${L(x.cap)}</figcaption></figure>`).join('')}</div>`
         : '';
+      if (b[0] === 'h') return pq + fh + `<h2 class="art-h${b[1] === b[1].toUpperCase() ? ' caps' : ''}">${b[1]}</h2>`;
       if (b[0] === 'q') return fh + pq + `<p class="art-q"><span>${b[1]}</span>${b[2]}</p>`;
       if (b[0] === 'rh') return fh + `<h3 class="art-rh">${b[1]}</h3>`;
       if (b[0] === 'lbl') return `<p class="art-lbl">${b[1]}</p>`;

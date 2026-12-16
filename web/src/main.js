@@ -306,3 +306,8 @@ document.addEventListener('click', (e) => {
   }
 });
 
+
+// Offline support (dist/sw.js is written by scripts/prerender.mjs; not used in development).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}

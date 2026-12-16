@@ -10,29 +10,28 @@ export const REC_EN = {
     ],
     serve: '',
   },
-  hachapuri: {
-    lead: 'Boat-shaped breads filled with cheese, kashkaval and eggs, or with chard and ricotta.',
-    ing: [
-      ['For the dough (two khachapuri):', ['300 g flour', '100 ml lukewarm milk', '100 ml lukewarm water', '5 g dry yeast', '½ teaspoon salt', '3 tablespoons oil']],
-      ['For the filling:', ['150 g white cheese (sirenje)', '150 g kashkaval', '50 ml milk', '2 eggs', 'Butter, for brushing']],
-      ['Alternative filling:', ['2 bunches of chard', 'Ricotta, to taste']],
-    ],
+  'pecheni-krofni': {
+    lead: 'Soft homemade doughnuts, baked in the oven and filled with cream or jam if you like.',
+    ing: [[null, ['800 g flour', '4 eggs', '300 ml yoghurt', '200 ml water', '150 g sugar', '1 cube fresh yeast (42 g)', '150 g melted butter', '½ teaspoon cinnamon', 'Cream or jam, to taste', 'Icing sugar, for dusting']]],
     steps: [
-      ['Make the dough.', 'Knead the flour, milk, water, yeast, salt and oil into a dough and leave it to rise.'],
-      ['Shape the khachapuri.', 'Divide the dough in two and shape each half into a boat. Spread the filling of cheese, kashkaval, milk and eggs inside.'],
-      ['Alternative filling.', 'For the chard version, sauté the chard and mix it with ricotta.'],
-      ['Bake.', 'Bake at 200°C for about 12–15 minutes, until the edges are golden. Brush with butter straight out of the oven.'],
+      ['Make the dough.', 'Knead a dough from the ingredients above and leave it to rise.'],
+      ['Shape.', 'When the dough has doubled in size, knead it again and roll it out. Cut out rounds of the size you like with a glass or a cup.'],
+      ['Second rise.', 'Arrange the rounds in a floured tray, cover them with a cloth and leave them to rise again.'],
+      ['Bake and serve.', 'Bake in a well-heated oven at 180°C for 15–20 minutes. If you like, fill them with cream or jam, and dust them with icing sugar.'],
     ],
     serve: '',
   },
-  'mus-avokado': {
-    lead: 'A light, no-bake chocolate dessert made with avocado, cocoa and coconut cream.',
-    ing: [[null, ['1 large, ripe avocado', '30 g cocoa powder', '300 ml coconut cream', '20 g sugar', 'Vanilla extract', 'Raspberries, strawberries and mint leaves, to decorate']]],
+  'slavski-kolach': {
+    lead: 'A traditional ritual bread with dough decorations, made for the family slava, the feast of the family’s patron saint.',
+    ing: [[null, ['600 g flour', '300 ml water', '100 ml oil', '1 cube fresh yeast (42 g)', '½ teaspoon baking powder', '1 teaspoon salt', '1 teaspoon sugar', 'For the decorations: a little flour and water', 'For sticking them on: a thinner mix of flour and water']]],
     steps: [
-      ['Blend.', 'Put everything except the fruit and mint in a blender and blend until smooth and creamy.'],
-      ['Chill.', 'Spoon the mousse into small dessert bowls and chill in the fridge for a few hours.'],
+      ['Make the dough.', 'In a deep bowl, knead all the ingredients for the bread. Leave the dough to rise to double its size.'],
+      ['Into the tin.', 'Knead the dough again, put it in a baking tin and leave it to rise once more.'],
+      ['Make the decorations.', 'Knead a stiff dough from a little flour and water, without yeast, and shape the decorations. In a cup, mix a thinner paste of flour and water.'],
+      ['Stick them on.', 'Brush the underside of each decoration with the thin paste and press it onto the bread.'],
+      ['Bake.', 'Bake at 230°C until the bread is golden.'],
     ],
-    serve: 'Before serving, decorate with fresh raspberries, strawberries and mint leaves.',
+    serve: '',
   },
   'babina-chorba': {
     lead: 'A home-style soup (čorba) with veal, spinach and vegetables, cooked slowly over a low heat. It’s served with a spoonful of sour cream.',

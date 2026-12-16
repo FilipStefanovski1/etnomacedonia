@@ -178,5 +178,20 @@ const sm =
   urls.map((u) => `  <url><loc>${u.url}</loc><lastmod>${today}</lastmod>${alt(u.id)}</url>`).join('\n') +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sm);
-console.log(`prerendered ${n} pages (${ids.length} × 2 languages) and sitemap.xml`);
+/* ---- Offline support: dist/sw.js with the files every phone saves on its first visit. ---- */
+const keep = ['home', 'kalendar', 'molitvenik', 'zivot', ...ids.filter((id) => id.startsWith('recept-'))];
+const precache = [
+  ...keep.flatMap((id) => ['mk', 'en'].map((l) => pathFor(id, l))),
+  ...fs.readdirSync(path.join(dist, 'static')).map((f) => '/static/' + f),
+  '/data/molitvenik.json',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+];
+const version = (await import('node:crypto')).createHash('sha1').update(precache.join() + Date.now()).digest('hex').slice(0, 10);
+fs.writeFileSync(
+  path.join(dist, 'sw.js'),
+  fs.readFileSync(path.join(root, 'scripts/sw.js'), 'utf8').replace("'__VERSION__'", `'${version}'`).replace('__PRECACHE__', JSON.stringify(precache)),
+);
+
+console.log(`prerendered ${n} pages (${ids.length} × 2 languages), sitemap.xml and sw.js (${precache.length} files saved for offline)`);
 process.exit(0);

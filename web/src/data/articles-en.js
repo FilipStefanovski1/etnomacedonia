@@ -189,25 +189,270 @@ export const ARTS_EN = {
       ['a', 'Then add the rest of the flour, the boiled and mashed potato, the olives, the olive oil and the salt. Knead into a dough and leave it to rise again.'],
       ['a', 'Shape the dough into six balls, arrange them in a floured baking tin and leave them to rise once more.'],
       ['a', 'Bake for about 25 minutes at 210°C.'],
-      ['rh', '2. Khachapuri: bread boats with white cheese and kashkaval'],
-      ['lbl', 'Ingredients for two khachapuri:'],
-      ['ul', ['300 g flour', '100 ml lukewarm milk', '100 ml lukewarm water', '5 g dry yeast', '½ teaspoon salt', '3 tablespoons oil']],
-      ['lbl', 'For the filling:'],
-      ['ul', ['150 g white cheese (sirenje, similar to feta)', '150 g kashkaval (yellow cheese)', '50 ml milk', '2 eggs', 'Butter for brushing']],
-      ['lbl', 'Alternative filling:'],
-      ['ul', ['2 bunches of chard', 'Ricotta-style curd cheese (urda), to taste']],
-      ['lbl', 'Method:'],
-      ['a', 'Knead a dough from the flour, milk, water, yeast, salt and oil, and leave it to rise.'],
-      ['a', 'Then divide it in two and shape each half into a boat, filling it with the cheese, kashkaval, milk and egg mixture.'],
-      ['a', 'For the alternative version, lightly fry the chard and mix it with the curd cheese.'],
-      ['a', 'Bake at 200°C for about 12–15 minutes, until the edges turn golden. Brush with butter straight after baking.'],
-      ['rh', '3. Chocolate avocado mousse'],
-      ['lbl', 'Ingredients:'],
-      ['ul', ['1 large, ripe avocado', '30 g cocoa powder', '300 ml coconut cream', '20 g sugar', 'Vanilla extract', 'Raspberries, strawberries and mint leaves to decorate']],
-      ['lbl', 'Method:'],
-      ['a', 'Put all the ingredients except the fruit and mint into a blender and blend until smooth and creamy.'],
-      ['a', 'Spoon the mousse into small dessert bowls and chill in the fridge for a few hours.'],
-      ['a', 'Before serving, decorate with fresh raspberries, strawberries and mint leaves.'],
+      ["rh", "2. Baked doughnuts"],
+      ["lbl", "Ingredients:"],
+      ["ul", ["800 g flour", "4 eggs", "300 ml yoghurt", "200 ml water", "150 g sugar", "1 cube fresh yeast (42 g)", "150 g melted butter", "½ teaspoon cinnamon", "Cream or jam, to taste", "Icing sugar, for dusting"]],
+      ["lbl", "Method:"],
+      ["a", "Knead a dough from the ingredients above and leave it to rise."],
+      ["a", "When the dough has doubled in size, knead it again and roll it out. Cut out rounds of the size you like with a glass or a cup."],
+      ["a", "Arrange the rounds in a floured tray, cover them with a cloth and leave them to rise again."],
+      ["a", "Bake in a well-heated oven at 180°C for 15–20 minutes. If you like, fill them with cream or jam, and dust them with icing sugar."],
+      ["rh", "3. Slava bread (slavski kolač)"],
+      ["lbl", "Ingredients:"],
+      ["ul", ["600 g flour", "300 ml water", "100 ml oil", "1 cube fresh yeast (42 g)", "½ teaspoon baking powder", "1 teaspoon salt", "1 teaspoon sugar", "For the decorations: a little flour and water", "For sticking them on: a thinner mix of flour and water"]],
+      ["lbl", "Method:"],
+      ["a", "In a deep bowl, knead all the ingredients for the bread, and leave the dough to rise to double its size."],
+      ["a", "Then knead it again, put it in a baking tin and leave it to rise once more."],
+      ["a", "Knead a stiff dough from a little flour and water, without yeast, and shape the decorations. In a cup, mix a thinner paste of flour and water."],
+      ["a", "Brush the underside of each decoration with the thin paste and press it onto the bread."],
+      ["a", "Bake at 230°C until the bread is golden."],
     ],
+  },
+  gavril: {
+    "kick": "Interview",
+    "intro": [
+      "There are people whose spirituality shows not only in the words they speak, but in the peace, joy and warmth they bring to every encounter. For me, Archimandrite Gavril is one of those people.",
+      "Whenever we talk, I am struck by his sincere, almost childlike joy, his simplicity, and his gift for finding the spiritual side of even the most ordinary things in life.",
+      "His monastic path began in Macedonia, under the spiritual guidance of Metropolitan Naum. In 2006 he came to Australia, where his spiritual mission continued among the Macedonian community. In this conversation for Etno Macedonia he talks about life in the monasteries, his first challenges in Australia, the Macedonian community and the young people of MOYA."
+    ],
+    "by": "Maja Vukicevic",
+    "pullBy": "Archimandrite Gavril (Galev)",
+    "pulls": [
+      {
+        "before": "h:II. МИСИЈАТА ВО АВСТРАЛИЈА: ВЕРА, ТАТКОВИНА И ЗАЕДНИШТВО",
+        "q": "Bishop Naum often told us that the Holy Mountain is not a place but a way of life. Or more precisely, it is a life of personal experience and encounter with God in our hearts, through His uncreated energies. Through the struggle of purifying the heart and the ascetic, hesychastic practice of the Jesus Prayer, “Lord Jesus Christ, have mercy on me, a sinner”, the heart is slowly cleansed of the passions, and we build on the whole Athonite and Orthodox tradition.",
+        "long": 1
+      },
+      {
+        "before": "q:6",
+        "q": "The monastery of St Clement of Ohrid in Kinglake is the first Macedonian monastery not only in Australia but in the whole diaspora, and it has its own indelible place in the history and survival of the Macedonian people here.",
+        "long": 1
+      },
+      {
+        "before": "h:III. ПО ПЛОДОВИТЕ ЌЕ ГИ ПОЗНАЕТЕ: МЛАДИТЕ И MOYA",
+        "q": "The Church has been and will remain the guardian and the strongest force in preserving our Macedonian identity. It is a fundamental pillar and guardian of our language, tradition, cultural identity and sense of belonging. So it has been, and so it will remain in the future.",
+        "long": 1
+      }
+    ],
+    "blocks": [
+      [
+        "q",
+        "1",
+        "Father Gavril, how did you experience your monastic calling? Was there a moment when you felt it was not only your personal choice, but a path God was calling you to?"
+      ],
+      [
+        "a",
+        "Our generation grew up in a time of great change. Every change that could happen in society happened precisely in our youth. Like any young person who explores, questions, searches and experiments a little with life and the future, I too was looking for the meaning of life and for answers to the eternal, “accursed” questions: who am I, why am I here, what should I be, where do I stand in society? To these I would add the question of the young man in the Gospel: “What must I do to inherit eternal life?” (Mark 10:17) To my mind, that is the most essential question, and everyone has to find their own answer to it. Because whatever you do and whatever you become in life, if you do not gain eternal life, everything is meaningless and without purpose."
+      ],
+      [
+        "a",
+        "At that time I did not know God. I was born and grew up in an atheist, communist era, when schools taught us that God does not exist and that the Church is a delusion and the opium of the people. But the end of that era could already be seen."
+      ],
+      [
+        "a",
+        "From my parents I had inherited a basic faith in God and the Orthodox tradition: going to church when needed and on the great feasts, but not a regular Orthodox spiritual life in the Church. Because of the meaninglessness of that social order (although something worse has come since), as a young man looking for answers you wander, at times you lose your way, you even lose your faith, but you don’t give up; you keep fighting, and so it goes round in circles. But the Lord said: “The kingdom of heaven suffereth violence, and the violent take it by force.” (Matthew 11:12) That means we have to strive and persevere and not give up, because the Lord never gives up on us, and in His own time He reveals Himself to us. And when you come to know Him, you are filled with light, joy and lightness, and you want to keep that state of grace."
+      ],
+      [
+        "a",
+        "So it was with me. When I came to know God, my whole life found its meaning in Christ. I realised that this was what I had always been looking for, and I found myself. Especially later, when I discovered monasticism and accepted that path, I felt as if I had found the missing piece of the mosaic. So it is not only our personal choice, but also God’s calling and providence."
+      ],
+      [
+        "q",
+        "2",
+        "You began your monastic life in Macedonia, at the time monasticism was being revived, under the guidance of Metropolitan Naum, whose monastic experience comes from Mount Athos. What from those years and from the Athonite spiritual tradition do you still carry deep within you, and how do you keep your monastic peace amid your ministry and your meetings with people?"
+      ],
+      [
+        "a",
+        "When I remember that time and look at our monasteries today, and at others across Orthodoxy, I can only conclude how much God was with us then. We lived at a time when our abandoned old monasteries had nothing but a church, a place of prayer, and some makeshift living quarters."
+      ],
+      [
+        "a",
+        "In those days people knew nothing about monks; we were something new, almost a taboo subject in society. But our sincere and pure desire guided us, and, supported by God’s great mercy and His grace, it made up for all our shortcomings, so that it was as if we lived in the finest palaces and the most splendid surroundings."
+      ],
+      [
+        "a",
+        "Bishop Naum often told us that the Holy Mountain is not a place but a way of life. Or more precisely, it is a life of personal experience and encounter with God in our hearts, through His uncreated energies. Through the struggle of purifying the heart and the ascetic, hesychastic practice of the Jesus Prayer, “Lord Jesus Christ, have mercy on me, a sinner”, the heart is slowly cleansed of the passions, and we build on the whole Athonite and Orthodox tradition."
+      ],
+      [
+        "a",
+        "As for how I keep my monastic peace amid my ministry and my meetings with people, I will answer with the words of a spiritual father, spoken in reply to his disciple: “Wherever I went, I always had the Lord at my right hand. Repentance rang constantly in my ears. In my mind was prayer, and in my heart great love and humble respect for everyone. At times I also remembered hell and its torments. My attention was always on keeping God’s grace, so that it would not leave my heart through any deed, word or thought of mine.” Little by little, I try to be guided by his words."
+      ],
+      [
+        "h",
+        "II. THE MISSION IN AUSTRALIA: FAITH, HOMELAND AND COMMUNITY"
+      ],
+      [
+        "q",
+        "3",
+        "Your monastic path brought you to the other side of the world, among the Macedonians in Australia. How did you experience this spiritual mission, and what does it mean to you to be a monk and spiritual father so far from your homeland?"
+      ],
+      [
+        "a",
+        "The whole earth is the Lord’s. I remember once confessing to my spiritual father that I wished to go on mission to Africa, and he replied that our own people need a mission too. At the time I did not imagine that this mission would actually come true here, in Australia."
+      ],
+      [
+        "a",
+        "Honestly, it is not easy to be a monk in Australia, above all because you miss your spiritual father, the brotherhood, monastic conversation and atmosphere, and also a proper understanding of monasticism and the right conditions for it. But through obedience and the prayers of one’s spiritual father, God makes up for all of that."
+      ],
+      [
+        "a",
+        "When I was told I had to go to Australia, I was in shock, with mixed feelings. Although I am a patriot, love my country very much and never planned to leave Macedonia, I accepted the call without a second thought. I accepted it readily and dealt with homesickness early on, convinced that God wanted me here and that this is most likely where I will end my days, God knows."
+      ],
+      [
+        "a",
+        "As for the spiritual mission, I noticed that people here suffered from mistrust, because of strained relationships among them. I felt this was the greatest obstacle to progress, so I decided to change that first, and I was not wrong. I gave them my complete trust, and they gave it back many times over."
+      ],
+      [
+        "a",
+        "People here had almost no idea of monasticism, and there were no conditions even for a basic monastic life. My first monastery was St Prochorus of Pčinja in Donnybrook, which had once been a picnic ground with a few small huts: one had been adapted as a church, and after I arrived another was turned into my monastic cell. I thank God that our people sincerely accepted me and that, with God’s blessing, things changed quickly. A very warm spiritual community grew there, and a great deal was built, both materially and spiritually. Today I am at the monastery of St Clement of Ohrid in Kinglake, where conditions are far better."
+      ],
+      [
+        "a",
+        "I am very grateful to our Macedonian people here. I simply came to love them, and they became my care."
+      ],
+      [
+        "q",
+        "4",
+        "In two decades you have met many people, and you must have witnessed many human stories. Is there a meeting or a life story that has stayed especially deep in your heart?"
+      ],
+      [
+        "a",
+        "There have been many such meetings and life stories. I can’t single one out; each is precious in its own way. I am happy when I help someone solve their “unsolvable” problem, and for Christ there is no unsolvable problem. You only need to look for the answer in the right place, in the Church, and to follow the advice you are given."
+      ],
+      [
+        "a",
+        "It is a big mistake to look for the solution to our problems in the wrong place and to “solve” them the wrong way. Let us turn our thinking so that we see temptations not as problems but as challenges, which first make us humble and then make us wiser and bring us closer to God."
+      ],
+      [
+        "a",
+        "I often say: “Problems exist to be solved.” Just like equations in mathematics, they all have a solution; you only need to set them out correctly, follow the instructions and solve them step by step, with patience. If one of these conditions is broken, the result will be wrong."
+      ],
+      [
+        "a",
+        "My soul fills with joy when I hear of someone’s success, or when someone says “thank you”. That encourages me to try even harder and to devote myself to our people here."
+      ],
+      [
+        "q",
+        "5",
+        "The monastery of St Clement of Ohrid in Kinglake is one of the most important spiritual homes of Macedonians in Australia. With your arrival as abbot, a new chapter begins in its spiritual life. How have you approached the challenge of developing the monastery as a living centre of prayer and community? What would you like every person to take away after visiting this spiritual refuge?"
+      ],
+      [
+        "a",
+        "The monastery of St Clement of Ohrid in Kinglake is the first Macedonian monastery not only in Australia but in the whole diaspora, and it has its own indelible place in the history and survival of the Macedonian people here."
+      ],
+      [
+        "a",
+        "It is a beautiful place, right next to Kinglake National Park, and it borders the park so closely that it looks like part of it. The monastery used to be surrounded by many pines and other trees, but sadly, after the Black Saturday fires of 2009, everything burned except one chestnut and one oak. The monastery house burned down and the church was destroyed. The monastery was later rebuilt, and today, with us settling here, it is beginning a new chapter, as you say."
+      ],
+      [
+        "a",
+        "Although the monastery has existed for so long, it has never functioned as a true monastery. The grounds were used for big picnics, where Macedonians met and socialised. In its day, 10,000 people or more would gather here, but there was no regular order of services."
+      ],
+      [
+        "a",
+        "Today we live in a very fast consumer society, where we have everything except time (for ourselves). In my view, time is the most precious thing in Australia. That is why the monastery should be a place of spiritual rest, where people can stop in the middle of everyday life, feel the peace and quiet, and take them home."
+      ],
+      [
+        "a",
+        "I want everyone who comes to the monastery to feel at home, in Macedonia."
+      ],
+      [
+        "q",
+        "6",
+        "Besides their spiritual mission, Macedonian Orthodox churches in Australia have another precious role: they are guardians of our language, traditions, cultural identity and sense of belonging. I felt this especially one Easter in Sydney. How important is the Church as a guardian of our roots and as a spiritual and cultural bridge between generations of Macedonians living far from their homeland?"
+      ],
+      [
+        "a",
+        "We should be proud to be Macedonians, keep our Macedonian tradition and pass it on from generation to generation, especially here, in this faraway land. We must not let ourselves become just history, just people who adorned Australia with their buildings."
+      ],
+      [
+        "a",
+        "We are fortunate that Australian society accepts all ethnic groups equally, including us Macedonians. So we are free to promote our centuries-old tradition, because it is rich and beautiful and there is much that others can learn from us. We only need, first of all, to value ourselves, and to work and grow together."
+      ],
+      [
+        "a",
+        "The Church has been and will remain the guardian and the strongest force in preserving our Macedonian identity. It is a fundamental pillar and guardian of our language, tradition, cultural identity and sense of belonging. So it has been, and so it will remain in the future."
+      ],
+      [
+        "a",
+        "And not only the Church: each of us and every Macedonian organisation should do this. I am very glad about your project, Etno Macedonia. I wish you a long life and great success. I sincerely value your work; you have my full support, and I am here to help in any way I can. We need more projects like this, like the initiative of Nasha Makedonija to open a Macedonian museum in Australia."
+      ],
+      [
+        "h",
+        "III. BY THEIR FRUITS YOU SHALL KNOW THEM: YOUNG PEOPLE AND MOYA"
+      ],
+      [
+        "q",
+        "7",
+        "Twenty years ago, with your arrival in Australia, MOYA (Macedonian Orthodox Youth of Australia) came to life. Today, with two decades of work behind that mission, which fruits bring you the greatest joy? What fulfils you most when you look back on the road you have travelled?"
+      ],
+      [
+        "a",
+        "MOYA was founded in 2006 as a group for Macedonian Orthodox young people in Australia. It was created to preserve and promote the Orthodox Christian faith, Macedonian cultural heritage and a sense of belonging for future generations: so that young Macedonians from all over Australia can come together, socialise, share opinions and ideas, organise events and promotions, and together build the future of the Macedonian community in Australia."
+      ],
+      [
+        "a",
+        "Over these 20 years I have met wonderful children and young people who later became friends for life, and more than that, we became one family. I have also had the joy of watching many of them grow into adults and start families of their own. Their children are now part of the younger group, “MOYA Juniors”, and they raise them in the spirit of Orthodoxy, to love God and the Church and to respect their Macedonian Orthodox identity and culture. It is truly a blessing, and the feeling of witnessing all this is special and indescribable."
+      ],
+      [
+        "a",
+        "I am very glad that our young Macedonians have a shared idea around which they gather, socialise and help each other grow. A foundation has been laid, a platform on which they can build their lives."
+      ],
+      [
+        "a",
+        "Not long ago we marked the jubilee, 20 years of MOYA. About 500 young people came to the celebration, and the event was perfectly organised by the young people themselves. Nothing like it had happened in our community for decades. That evening, what touched me most, made me reflect and stirred deep feelings, was the moment when photographs of activities and events from every year of MOYA played on the screen on the stage. You notice your own changes, and the changes in everyone who has taken part, sacrificed and given themselves to the organisation over two decades. In a way, that is when you become aware of all the work and the results of those 20 years. Glory to God!"
+      ],
+      [
+        "q",
+        "8",
+        "Young generations are growing up in a world of technology, fast information and many different influences. How can we bring the Orthodox faith closer to them in a way they understand and feel close to, without their experiencing it as a duty or an inheritance they are obliged to carry?"
+      ],
+      [
+        "a",
+        "It is sad, but true, that today’s generations avoid responsibility and see basic needs as burdens and obligations that are hard to fulfil. That is why the approach to them needs to be different from the approach to earlier generations."
+      ],
+      [
+        "a",
+        "First of all, everything should start at home. Parents should lead by example and make a greater effort to devote attention to raising their children and spending time with them, instead of being busy themselves and losing hours on social media or in front of screens."
+      ],
+      [
+        "a",
+        "The Church is always called to guide children rightly and to protect them from all modern temptations and deviations. It should always be contemporary. It should use modern forms of communication and education, but without getting lost in their labyrinth. The meaninglessness of our times prompts us to offer young people what they lack: peace and quiet, patience, respect and all the other basic virtues. We should put more emphasis on gatherings, conversations, events in nature and the like. The child should be freed from captivity to technology and from that unnatural way of functioning and living."
+      ],
+      [
+        "q",
+        "9",
+        "How important is it for the spiritual message to reach people through websites, the magazine Pravoslavie and social media? What is your role in these activities, and do you think the digital space is becoming a new field of monastic spiritual warfare?"
+      ],
+      [
+        "a",
+        "As the Church, we should be present wherever modern people are. Since the Church’s concern is the healing and salvation of the faithful, its voice should be heard everywhere, because it brings salvation, and especially where today’s people are interested and actively involved. Today, that is social media."
+      ],
+      [
+        "a",
+        "Mission on social media is part of the Church’s activity, so we too should be more active in it. They say the internet and social media are a space where the devil is at work. But should we leave him that much room to influence people badly? That is why I believe the Church should also be present in these spaces and have a good, positive influence on people. Still, we should not go so far into this virtual world of communication that we neglect our primary activities: the services, confession, prayer and every virtue. But if all this is understood as obedience and used in moderation, it can be of benefit."
+      ],
+      [
+        "a",
+        "Monasticism and monasteries have always been a leading force in the cultural progress of humanity, and especially in Macedonia. Missionary and pastoral service belongs more to the parish clergy, while monks are devoted more to prayer. As St Gabriel the Athonite, Bishop of Velika, said: “The priest is Christ on mission (among the people), and the monk is Christ in prayer (in the monastery, in the cell).” But because there are not enough priests, today monks sometimes take on that missionary role among the people too."
+      ],
+      [
+        "q",
+        "10",
+        "Do you believe that a sincere spiritual message, read on a phone or on social media, can be the beginning of someone’s deeper spiritual journey? And how does one go from a first encounter with faith to community and prayer?"
+      ],
+      [
+        "a",
+        "Every spiritual message spoken with good intent and coming from a pure heart carries grace with it, God’s energy, which changes a person. But such messages cannot replace the real liturgical, sacramental and ascetic-hesychastic life of the Church. They can encourage a more zealous practice of the Orthodox life: starting to go to church, asking a priest for a talk and confession, beginning to fast, and so on. But first of all one must keep the daily rule of prayer, the fasts according to the rules of the Church, prayer, the Liturgy and Holy Communion, and nothing can replace that."
+      ],
+      [
+        "a",
+        "We also need to be very careful. There are messages that do not come from the Orthodox, God-inspired tradition, which seem good and useful but in fact do the soul more harm than good."
+      ],
+      [
+        "a",
+        "That is why, first of all, we must live as Christians: live with Christ, in Christ and for Christ."
+      ]
+    ]
   },
 };

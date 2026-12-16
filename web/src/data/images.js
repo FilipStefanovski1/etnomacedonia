@@ -25,8 +25,13 @@ export const IMG = {
   mlad_card: '/assets/img/int/mladenovski.jpg',
   mlad_wide: '/assets/img/int/mladenovski-wide.jpg',
   mlad_semejstvo: '/assets/img/int/mladenovski-semejstvo.jpg',
-  mlad_hachapuri: '/assets/img/int/mladenovski-hachapuri.jpg',
-  mlad_mus: '/assets/img/int/mladenovski-mus.jpg',
+  mlad_lepchinja: '/img/rec/lepchinja-maslinki.jpg',
+  mlad_krofni: '/img/rec/pecheni-krofni.jpg',
+  mlad_kolach: '/img/rec/slavski-kolach.jpg',
+  gav_hero: '/assets/img/int/gavril-child-light.jpg',
+  gav_portrait: '/assets/img/int/gavril-portrait.jpg',
+  gav_chalice: '/assets/img/int/gavril-chalice.jpg',
+  gav_moya: '/assets/img/int/gavril-moya.jpg',
   h_kaneo: '/assets/img/img-28.jpg',
   h_kaneo_full: '/assets/img/img-29.jpg',
   rel_t0: '/assets/img/img-30.jpg',
@@ -46,5 +51,7 @@ export const IMG = {
 /** Where to anchor the crop for photos whose subject is off-centre (CSS background-position). */
 export const IMG_POS = {
   mlad_card: '22% 30%',
+  gav_hero: 'center 35%',
+  gav_portrait: 'center 20%',
   saint: 'center 28%', // a tall icon: keep the face in wide frames
 };

@@ -1,4 +1,5 @@
 import { EV_ST } from '../../web/src/data/events.js';
+import { DAY, churchYear, fastPeriods, ymd } from '../../web/src/lib/church-year.js';
 
 /** Builds iCalendar (RFC 5545) files for events. Times are local to the event's state (TZID). */
 
@@ -67,4 +68,65 @@ export function calendar(events, siteUrl, name = 'Etno Macedonia') {
     'END:VCALENDAR',
     '',
   ].join('\r\n');
+}
+
+/* ---------- Church calendar feed (subscribe once, updates itself) ---------- */
+
+const LEVELS = { great: '✦ ', red: '', zad: '' };
+const stamp = () => new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+
+function allDay(uid, from, to, summary, desc) {
+  return [
+    'BEGIN:VEVENT',
+    `UID:${uid}@etnomacedonia-church`,
+    `DTSTAMP:${stamp()}`,
+    `DTSTART;VALUE=DATE:${ymd(from).replace(/-/g, '')}`,
+    `DTEND;VALUE=DATE:${ymd(to + DAY).replace(/-/g, '')}`,
+    `SUMMARY:${esc(summary)}`,
+    desc ? `DESCRIPTION:${esc(desc)}` : '',
+    'TRANSP:TRANSPARENT',
+    'END:VEVENT',
+  ]
+    .filter(Boolean)
+    .map(fold)
+    .join('\r\n');
+}
+
+/** Great feasts, red-letter days, memorial Saturdays and the four long fasts, this year and the next two. */
+export function churchCalendar(lang, siteUrl, from = new Date().getUTCFullYear()) {
+  const en = lang === 'en';
+  const page = `${siteUrl}${en ? '/en' : ''}/kalendar`;
+  const out = [];
+  for (let y = from; y <= from + 2; y++) {
+    const { days } = churchYear(y);
+    for (const [d, list] of Object.entries(days)) {
+      for (const f of list) {
+        if (!(f.lvl in LEVELS)) continue;
+        const t = Date.parse(d + 'T00:00:00Z');
+        out.push(allDay(`${d}-${slug(f.en)}`, t, t, LEVELS[f.lvl] + (en ? f.en : f.mk), page));
+      }
+    }
+    for (const p of fastPeriods(y)) {
+      if (y === from + 2 && p.to > Date.UTC(y, 11, 31)) continue;
+      out.push(allDay(`${ymd(p.from)}-fast-${slug(p.en)}`, p.from, p.to, (en ? p.en : p.mk), page));
+    }
+  }
+  const name = en ? 'Macedonian Orthodox church calendar' : 'Македонски православен црковен календар';
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Etno Macedonia//Church calendar//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${esc(name)}`,
+    `X-WR-CALDESC:${esc(en ? 'Feasts, holy days, memorial Saturdays and fasts, from etnomacedonia.com' : 'Празници, црвени букви, задушници и пости, од etnomacedonia.com')}`,
+    'REFRESH-INTERVAL;VALUE=DURATION:P7D',
+    'X-PUBLISHED-TTL:P7D',
+    ...out,
+    'END:VCALENDAR',
+    '',
+  ]
+    .map((l) => (l.includes('\r\n') ? l : fold(l)))
+    .join('\r\n');
 }

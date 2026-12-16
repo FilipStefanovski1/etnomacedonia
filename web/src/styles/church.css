@@ -945,3 +945,60 @@ button.pt:focus-visible {
     display: none !important;
   }
 }
+
+/* Subscribe to the church calendar. */
+.ksub {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0 24px;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--sand);
+}
+.ksub > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--wine);
+}
+.ksub h2 {
+  margin: 0 0 2px;
+  font-size: var(--fs-4);
+  color: var(--wine-ink);
+}
+.ksub p {
+  margin: 0;
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.ksub-b {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ksub-b .evbtn {
+  font-size: var(--fs-2);
+  padding: 8px 16px;
+}
+@media (max-width: 720px) {
+  .ksub {
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 16px;
+  }
+  .ksub > svg {
+    width: 28px;
+    height: 28px;
+    align-self: start;
+    margin-top: 2px;
+  }
+  .ksub-b {
+    grid-column: 1 / -1;
+  }
+}
+@media print {
+  .ksub {
+    display: none !important;
+  }
+}

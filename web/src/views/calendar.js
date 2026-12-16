@@ -7,40 +7,8 @@ import { esc } from '../lib/util.js';
 import { st } from '../state.js';
 import { lk, srcLine } from './layout.js';
 
-export const DAY = 864e5;
-
-export function pascha(y) {
-  const a = y % 4,
-    b = y % 7,
-    c = y % 19,
-    d = (19 * c + 15) % 30,
-    e = (2 * a + 4 * b - d + 34) % 7,
-    m = Math.floor((d + e + 114) / 31),
-    dd = ((d + e + 114) % 31) + 1;
-  return Date.UTC(y, m - 1, dd + 13);
-}
-
-export function ymd(t) {
-  return new Date(t).toISOString().slice(0, 10);
-}
-
-export function churchYear(y) {
-  const P = pascha(y),
-    out = {};
-  const add = (t, o) => {
-    const k = ymd(t);
-    (out[k] = out[k] || []).push(o);
-  };
-  FIXED.forEach((f) =>
-    add(Date.UTC(y, +f[0].slice(0, 2) - 1, +f[0].slice(3)), { mk: f[1], en: f[2], lvl: f[3], info: f[4] }),
-  );
-  MOVABLE.forEach((m) => add(P + m[0] * DAY, { mk: m[1], en: m[2], lvl: m[3], info: m[4] }));
-  const mit = Date.UTC(y, 10, 8);
-  let z = mit - DAY;
-  while (new Date(z).getUTCDay() !== 6) z -= DAY;
-  add(z, { mk: 'Митровденска задушница', en: 'Memorial Saturday before St Demetrius', lvl: 'zad' });
-  return { P, days: out };
-}
+import { DAY, churchYear, pascha, ymd } from '../lib/church-year.js';
+export { DAY, churchYear, pascha, ymd };
 
 export function fastOf(t) {
   const d = new Date(t),
@@ -208,6 +176,7 @@ export function kalendar() {
    <h1 style="font-size:clamp(32px,4.2vw,46px)">${lang === 'en' ? 'Church calendar' : 'Црковен календар'}</h1>
    <p class="intro" style="max-width:68ch">${lang === 'en' ? 'Great feasts, holy days, memorial Saturdays and fasting periods of the Macedonian Orthodox Church for 2026 and 2027. Dates follow the Julian church calendar, shown in the civil (new-style) calendar.' : 'Големите празници, црвените букви, задушниците и постите на Македонската православна црква за 2026 и 2027 година. Датумите се по Јулијанскиот црковен календар, прикажани по граѓанскиот (новиот) календар.'}</p>
    ${nameDayBox()}
+   ${subscribeBox()}
    ${postiChart(td)}
    <div class="rp-tools"><button type="button" class="rp-btn" data-rprint>⎙ ${lang === 'en' ? 'Print this month' : 'Печати го месецот'}</button><span class="rp-hint">${lang === 'en' ? 'Prints the month shown below, with its feasts and fasts, on one page.' : 'Го печати месецот прикажан подолу, со празниците и постите, на една страница.'}</span></div>
    <div class="kal-wrap"><div><div class="kal" id="kal"></div>
@@ -478,4 +447,17 @@ export function wireNameDay() {
     clearTimeout(tm);
     tm = setTimeout(() => (out.innerHTML = nameDayResult(q.value)), 120);
   };
+}
+
+// ---------- Subscribe: the church calendar in the phone's own calendar ----------
+function subscribeBox() {
+  const en = lang === 'en';
+  const feed = `${location.host}/api/church.ics${en ? '?lang=en' : ''}`;
+  const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://' + feed)}`;
+  return `<section class="ksub" aria-labelledby="ksub-h">
+    <svg aria-hidden="true"><use href="#i-calstar"/></svg>
+    <div><h2 id="ksub-h">${en ? 'Put the feasts in your phone’s calendar' : 'Празниците во календарот на вашиот телефон'}</h2>
+    <p>${en ? 'Great feasts, red-letter days, memorial Saturdays and fasts appear next to your own plans, three years ahead, and update by themselves.' : 'Големите празници, црвените букви, задушниците и постите се појавуваат покрај вашите обврски, три години напред, и сами се ажурираат.'}</p></div>
+    <div class="ksub-b"><a class="evbtn" href="webcal://${feed}">${en ? 'iPhone, Mac, Outlook' : 'iPhone, Mac, Outlook'}</a><a class="evbtn" href="${google}" target="_blank" rel="noopener">Google ${en ? 'Calendar' : 'Календар'}</a></div>
+  </section>`;
 }
