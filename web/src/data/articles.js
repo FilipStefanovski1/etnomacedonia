@@ -37,11 +37,27 @@ export const ARTS = {
     "enS": "Macedonian roots on Australian soil — and a Christmas tree in the middle of summer",
     "figs": [
       {
+        "before": "h:„Ја имав работата од моите соништа во Македонија, а ја имам и тука“",
+        "img": "mlad_elka",
+        "cap": {
+          "mk": "Синовите на Биљана пред новогодишна елка — среде австралиското лето",
+          "en": "Biljana’s sons by a Christmas tree, in the middle of the Australian summer"
+        }
+      },
+      {
         "before": "q:7",
         "img": "mlad_semejstvo",
         "cap": {
           "mk": "Со сопругот, отец Игор Младеновски, и синовите",
           "en": "With her husband, Father Igor Mladenovski, and their sons"
+        }
+      },
+      {
+        "before": "h:„Жената отсекогаш била главната нишка што ги поврзува верата и традицијата со семејството“",
+        "img": "mlad_igor",
+        "cap": {
+          "mk": "Отец Игор Младеновски за време на богослужба",
+          "en": "Father Igor Mladenovski during a service"
         }
       },
       {
