@@ -26,7 +26,7 @@ export const IMG = {
   mlad_wide: '/assets/img/int/mladenovski-wide.jpg',
   mlad_semejstvo: '/assets/img/int/mladenovski-semejstvo.jpg',
   mlad_elka: '/assets/img/int/mladenovski-elka.jpg',
-  mlad_igor: '/assets/img/int/mladenovski-igor.jpg',
+  mlad_igor: '/assets/img/int/mladenovski-igor-hd.jpg',
   mlad_lepchinja: '/img/rec/lepchinja-maslinki.jpg',
   mlad_krofni: '/img/rec/pecheni-krofni.jpg',
   mlad_kolach: '/img/rec/slavski-kolach.jpg',
